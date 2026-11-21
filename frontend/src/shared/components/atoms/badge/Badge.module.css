@@ -1,0 +1,19 @@
+.warning {
+    background-color: var(--warning);
+}
+
+.error {
+    background-color: var(--error);
+}
+
+.okay {
+    background-color: var(--okay);
+}
+
+.info {
+    background-color: var(--info);
+}
+
+.no-important {
+    background-color: var(--no-important);
+}

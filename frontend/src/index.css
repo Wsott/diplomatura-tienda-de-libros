@@ -35,6 +35,12 @@
   --color-light: #f4efe6;
   --color-light-border: #e2d9c8;
   --color-text: #3b3b3b;
+
+  --warning: #b7791f;
+  --error: #c0392b;
+  --okay: #2f855a;
+  --info: #2b6cb0;
+  --no-important: #7a7480;
 }
 /* 
 @media (prefers-color-scheme: dark) {
