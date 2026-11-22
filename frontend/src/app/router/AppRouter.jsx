@@ -1,4 +1,5 @@
 import PrivateInicio from "../../pages/private/PrivateInicio"
+import PrivatePlaceholder from "../../pages/private/PrivatePlaceholder"
 import PrivateLayout from "../layout/PrivateLayout"
 import { RUTAS } from "./rutas"
 import { Routes, Route } from "react-router"
@@ -10,13 +11,13 @@ export default function AppRouter () {
             {/* <Route element = {<RequireAuth/>}> */}
                 <Route element = {<PrivateLayout/>}>
                     <Route path = {RUTAS.panelInicio} element = {<PrivateInicio/>}/>
-                    <Route path = {RUTAS.panelStock} element = {<PrivateInicio/>}/>
-                    <Route path = {RUTAS.panelDeposito} element = {<PrivateInicio/>}/>
-                    <Route path = {RUTAS.panelPedidos} element = {<PrivateInicio/>}/>
-                    <Route path = {RUTAS.panelAdminReportes} element = {<PrivateInicio/>}/>
-                    <Route path = {RUTAS.panelAdminGastos} element = {<PrivateInicio/>}/>
-                    <Route path = {RUTAS.panelAdminRoles} element = {<PrivateInicio/>}/>
-                    <Route path = {RUTAS.panelAdminPromociones} element = {<PrivateInicio/>}/>
+                    <Route path = {RUTAS.panelStock} element = {<PrivatePlaceholder/>}/>
+                    <Route path = {RUTAS.panelDeposito} element = {<PrivatePlaceholder/>}/>
+                    <Route path = {RUTAS.panelPedidos} element = {<PrivatePlaceholder/>}/>
+                    <Route path = {RUTAS.panelAdminReportes} element = {<PrivatePlaceholder/>}/>
+                    <Route path = {RUTAS.panelAdminGastos} element = {<PrivatePlaceholder/>}/>
+                    <Route path = {RUTAS.panelAdminRoles} element = {<PrivatePlaceholder/>}/>
+                    <Route path = {RUTAS.panelAdminPromociones} element = {<PrivatePlaceholder/>}/>
                 </Route>
             {/* </Route> */}
         </Routes>

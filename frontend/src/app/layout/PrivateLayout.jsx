@@ -32,7 +32,7 @@ export default function PrivateLayout ({}) {
                         botonesDe(MENU_ADMIN)
                     }
                 </Offcanvas>
-                <main className="flex-grow-1">
+                <main className="flex-grow-1 p-4">
                     <Outlet/>
                 </main>
             </div>
