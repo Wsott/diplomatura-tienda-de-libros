@@ -1,6 +1,5 @@
 import Logo from "../../atoms/logo/Logo";
 import Badge from "../../atoms/badge/Badge";
-import Navlink from "../../atoms/navlink/Navlink";
 import Button from "../../atoms/button/Button"
 import styles from './PrivateNavBar.module.css';
 import Text from "../../atoms/text/Text";
