@@ -36,12 +36,22 @@
   --color-light-border: #e2d9c8;
   --color-text: #3b3b3b;
 
+  --private-navbar: #bae;
+
   --warning: #b7791f;
   --error: #c0392b;
   --okay: #2f855a;
   --info: #2b6cb0;
   --no-important: #7a7480;
 }
+
+/* Offcanvas responsive: al volverse estático (Bootstrap) actúa como sidebar de
+   ancho fijo. El contenedor padre debe ser flex desde ese mismo breakpoint. */
+@media (min-width: 576px)  { .offcanvas-sidebar-sm  { flex: 0 0 var(--sidebar-width, 240px); width: var(--sidebar-width, 240px) !important; border-right: 1px solid var(--color-light-border); } }
+@media (min-width: 768px)  { .offcanvas-sidebar-md  { flex: 0 0 var(--sidebar-width, 240px); width: var(--sidebar-width, 240px) !important; border-right: 1px solid var(--color-light-border); } }
+@media (min-width: 992px)  { .offcanvas-sidebar-lg  { flex: 0 0 var(--sidebar-width, 240px); width: var(--sidebar-width, 240px) !important; border-right: 1px solid var(--color-light-border); } }
+@media (min-width: 1200px) { .offcanvas-sidebar-xl  { flex: 0 0 var(--sidebar-width, 240px); width: var(--sidebar-width, 240px) !important; border-right: 1px solid var(--color-light-border); } }
+@media (min-width: 1400px) { .offcanvas-sidebar-xxl { flex: 0 0 var(--sidebar-width, 240px); width: var(--sidebar-width, 240px) !important; border-right: 1px solid var(--color-light-border); } }
 /* 
 @media (prefers-color-scheme: dark) {
   :root {
