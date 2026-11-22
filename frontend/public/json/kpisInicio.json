@@ -1,0 +1,6 @@
+[
+  { "id": "pedidosPorAtender", "titulo": "Pedidos por atender",   "valor": 5 },
+  { "id": "stockBajo",         "titulo": "Libros con stock bajo", "valor": 4 },
+  { "id": "reclamosAbiertos",  "titulo": "Reclamos abiertos",     "valor": 1 },
+  { "id": "reservasPreventa",  "titulo": "Reservas de preventa",  "valor": 0 }
+]
