@@ -4,6 +4,7 @@ import Button from '../../shared/components/atoms/button/Button';
 import PanelKpi from '../../features/PanelKpi/component/PanelKpi';
 import { RUTAS } from "../../app/router/rutas"
 import PanelPedidosResumen from '../../features/PanelPedidosResumen/component/PanelPedidosResumen';
+import PanelAlertasStock from '../../features/PanelAlertasStock/component/PanelAlertasStock';
 
 export default function PrivateInicio ({}) {
 
@@ -20,10 +21,13 @@ export default function PrivateInicio ({}) {
                     <Button url={RUTAS.panelPedidos} variante="outline">Ver pedidos</Button>
                 </div>
             </Card>
-            {/* Pedidos ocupa 8 de 12 columnas; el resto queda para las alertas de stock */}
+            {/* Pedidos ocupa 8 de 12 columnas y las alertas de stock las 4 restantes */}
             <div className="row g-4">
                 <div className="col-lg-8">
                     <PanelPedidosResumen/>
+                </div>
+                <div className="col-lg-4">
+                    <PanelAlertasStock />
                 </div>
             </div>
         </div>

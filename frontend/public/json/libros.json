@@ -1,0 +1,1262 @@
+[
+  {
+    "id": 1,
+    "titulo": "Cien años de soledad",
+    "autorId": 1,
+    "editorialId": 1,
+    "categoriaId": 1,
+    "isbn": "9789877624039",
+    "idioma": "Español",
+    "paginas": 496,
+    "fechaPublicacion": "1967-11-02",
+    "sinopsis": "Sinopsis de ejemplo de «Cien años de soledad». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=1",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=1-1",
+      "https://picsum.photos/300/450?random=1-2",
+      "https://picsum.photos/300/450?random=1-3"
+    ],
+    "precio": 24500,
+    "precioOferta": 20800,
+    "promocionId": 1,
+    "stock": {
+      "actual": 10,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Pasillo A",
+        "estante": "1"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": true,
+    "fechaCreacion": "2026-02-11T12:00:00Z"
+  },
+  {
+    "id": 2,
+    "titulo": "El amor en los tiempos del cólera",
+    "autorId": 1,
+    "editorialId": 2,
+    "categoriaId": 1,
+    "isbn": "9789871973060",
+    "idioma": "Español",
+    "paginas": 464,
+    "fechaPublicacion": "1985-09-07",
+    "sinopsis": "Sinopsis de ejemplo de «El amor en los tiempos del cólera». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=2",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=2-1",
+      "https://picsum.photos/300/450?random=2-2",
+      "https://picsum.photos/300/450?random=2-3"
+    ],
+    "precio": 22800,
+    "precioOferta": 19400,
+    "promocionId": 1,
+    "stock": {
+      "actual": 16,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Pasillo B",
+        "estante": "1"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-09-29T12:00:00Z"
+  },
+  {
+    "id": 3,
+    "titulo": "Ficciones",
+    "autorId": 2,
+    "editorialId": 3,
+    "categoriaId": 1,
+    "isbn": "9789872171979",
+    "idioma": "Español",
+    "paginas": 224,
+    "fechaPublicacion": "1944-04-03",
+    "sinopsis": "Sinopsis de ejemplo de «Ficciones». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=3",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=3-1",
+      "https://picsum.photos/300/450?random=3-2",
+      "https://picsum.photos/300/450?random=3-3"
+    ],
+    "precio": 17900,
+    "precioOferta": 15200,
+    "promocionId": 1,
+    "stock": {
+      "actual": 19,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Pasillo C",
+        "estante": "5"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-04-09T12:00:00Z"
+  },
+  {
+    "id": 4,
+    "titulo": "Rayuela",
+    "autorId": 3,
+    "editorialId": 4,
+    "categoriaId": 1,
+    "isbn": "9789873077052",
+    "idioma": "Español",
+    "paginas": 600,
+    "fechaPublicacion": "1963-04-21",
+    "sinopsis": "Sinopsis de ejemplo de «Rayuela». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=4",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=4-1",
+      "https://picsum.photos/300/450?random=4-2",
+      "https://picsum.photos/300/450?random=4-3"
+    ],
+    "precio": 26900,
+    "precioOferta": 22900,
+    "promocionId": 1,
+    "stock": {
+      "actual": 23,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Pasillo D",
+        "estante": "6"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": true,
+    "fechaCreacion": "2026-10-12T12:00:00Z"
+  },
+  {
+    "id": 5,
+    "titulo": "El túnel",
+    "autorId": 4,
+    "editorialId": 5,
+    "categoriaId": 1,
+    "isbn": "9789877655194",
+    "idioma": "Español",
+    "paginas": 168,
+    "fechaPublicacion": "1948-01-08",
+    "sinopsis": "Sinopsis de ejemplo de «El túnel». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=5",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=5-1",
+      "https://picsum.photos/300/450?random=5-2",
+      "https://picsum.photos/300/450?random=5-3"
+    ],
+    "precio": 15200,
+    "precioOferta": 12900,
+    "promocionId": 1,
+    "stock": {
+      "actual": 0,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Depósito trasero",
+        "estante": "1"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-01-31T12:00:00Z"
+  },
+  {
+    "id": 6,
+    "titulo": "La casa de los espíritus",
+    "autorId": 5,
+    "editorialId": 6,
+    "categoriaId": 1,
+    "isbn": "9789878031986",
+    "idioma": "Español",
+    "paginas": 448,
+    "fechaPublicacion": "1982-03-18",
+    "sinopsis": "Sinopsis de ejemplo de «La casa de los espíritus». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=6",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=6-1",
+      "https://picsum.photos/300/450?random=6-2",
+      "https://picsum.photos/300/450?random=6-3"
+    ],
+    "precio": 23400,
+    "precioOferta": 19900,
+    "promocionId": 1,
+    "stock": {
+      "actual": 14,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Vitrina del local",
+        "estante": "1"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-06-08T12:00:00Z"
+  },
+  {
+    "id": 7,
+    "titulo": "Crónica de una muerte anunciada",
+    "autorId": 1,
+    "editorialId": 7,
+    "categoriaId": 1,
+    "isbn": "9789874032085",
+    "idioma": "Español",
+    "paginas": 144,
+    "fechaPublicacion": "1981-02-19",
+    "sinopsis": "Sinopsis de ejemplo de «Crónica de una muerte anunciada». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=7",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=7-1",
+      "https://picsum.photos/300/450?random=7-2",
+      "https://picsum.photos/300/450?random=7-3"
+    ],
+    "precio": 14900,
+    "precioOferta": 12700,
+    "promocionId": 1,
+    "stock": {
+      "actual": 28,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Pasillo A",
+        "estante": "5"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-08-08T12:00:00Z"
+  },
+  {
+    "id": 8,
+    "titulo": "Fahrenheit 451",
+    "autorId": 6,
+    "editorialId": 8,
+    "categoriaId": 2,
+    "isbn": "9789872053424",
+    "idioma": "Español",
+    "paginas": 208,
+    "fechaPublicacion": "1953-10-02",
+    "sinopsis": "Sinopsis de ejemplo de «Fahrenheit 451». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=8",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=8-1",
+      "https://picsum.photos/300/450?random=8-2",
+      "https://picsum.photos/300/450?random=8-3"
+    ],
+    "precio": 16800,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 9,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Pasillo B",
+        "estante": "5"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": true,
+    "masVendido": false,
+    "fechaCreacion": "2026-07-30T12:00:00Z"
+  },
+  {
+    "id": 9,
+    "titulo": "Crónicas marcianas",
+    "autorId": 6,
+    "editorialId": 1,
+    "categoriaId": 2,
+    "isbn": "9789879920785",
+    "idioma": "Español",
+    "paginas": 256,
+    "fechaPublicacion": "1950-07-25",
+    "sinopsis": "Sinopsis de ejemplo de «Crónicas marcianas». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=9",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=9-1",
+      "https://picsum.photos/300/450?random=9-2",
+      "https://picsum.photos/300/450?random=9-3"
+    ],
+    "precio": 17400,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 2,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Pasillo C",
+        "estante": "3"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-03-19T12:00:00Z"
+  },
+  {
+    "id": 10,
+    "titulo": "Fundación",
+    "autorId": 7,
+    "editorialId": 2,
+    "categoriaId": 2,
+    "isbn": "9789877066345",
+    "idioma": "Español",
+    "paginas": 320,
+    "fechaPublicacion": "1951-05-08",
+    "sinopsis": "Sinopsis de ejemplo de «Fundación». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=10",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=10-1",
+      "https://picsum.photos/300/450?random=10-2",
+      "https://picsum.photos/300/450?random=10-3"
+    ],
+    "precio": 19800,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 21,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Pasillo D",
+        "estante": "2"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-07-11T12:00:00Z"
+  },
+  {
+    "id": 11,
+    "titulo": "Yo, Robot",
+    "autorId": 7,
+    "editorialId": 3,
+    "categoriaId": 2,
+    "isbn": "9789876037344",
+    "idioma": "Español",
+    "paginas": 272,
+    "fechaPublicacion": "1950-09-16",
+    "sinopsis": "Sinopsis de ejemplo de «Yo, Robot». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=11",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=11-1",
+      "https://picsum.photos/300/450?random=11-2",
+      "https://picsum.photos/300/450?random=11-3"
+    ],
+    "precio": 18600,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 23,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Depósito trasero",
+        "estante": "3"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-03-28T12:00:00Z"
+  },
+  {
+    "id": 12,
+    "titulo": "Dune",
+    "autorId": 8,
+    "editorialId": 4,
+    "categoriaId": 2,
+    "isbn": "9789872228106",
+    "idioma": "Español",
+    "paginas": 688,
+    "fechaPublicacion": "1965-02-17",
+    "sinopsis": "Sinopsis de ejemplo de «Dune». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=12",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=12-1",
+      "https://picsum.photos/300/450?random=12-2",
+      "https://picsum.photos/300/450?random=12-3"
+    ],
+    "precio": 31500,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 25,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Vitrina del local",
+        "estante": "4"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": true,
+    "masVendido": true,
+    "fechaCreacion": "2026-08-20T12:00:00Z"
+  },
+  {
+    "id": 13,
+    "titulo": "Matilda",
+    "autorId": 9,
+    "editorialId": 5,
+    "categoriaId": 3,
+    "isbn": "9789879203439",
+    "idioma": "Español",
+    "paginas": 240,
+    "fechaPublicacion": "1988-07-02",
+    "sinopsis": "Sinopsis de ejemplo de «Matilda». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=13",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=13-1",
+      "https://picsum.photos/300/450?random=13-2",
+      "https://picsum.photos/300/450?random=13-3"
+    ],
+    "precio": 14200,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 1,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Pasillo A",
+        "estante": "6"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-10-04T12:00:00Z"
+  },
+  {
+    "id": 14,
+    "titulo": "Charlie y la fábrica de chocolate",
+    "autorId": 9,
+    "editorialId": 6,
+    "categoriaId": 3,
+    "isbn": "9789876263809",
+    "idioma": "Español",
+    "paginas": 208,
+    "fechaPublicacion": "1964-06-23",
+    "sinopsis": "Sinopsis de ejemplo de «Charlie y la fábrica de chocolate». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=14",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=14-1",
+      "https://picsum.photos/300/450?random=14-2",
+      "https://picsum.photos/300/450?random=14-3"
+    ],
+    "precio": 13800,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 25,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Pasillo B",
+        "estante": "3"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-03-03T12:00:00Z"
+  },
+  {
+    "id": 15,
+    "titulo": "Manuelita, ¿dónde vas?",
+    "autorId": 10,
+    "editorialId": 7,
+    "categoriaId": 3,
+    "isbn": "9789872153650",
+    "idioma": "Español",
+    "paginas": 48,
+    "fechaPublicacion": "1960-02-09",
+    "sinopsis": "Sinopsis de ejemplo de «Manuelita, ¿dónde vas?». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=15",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=15-1",
+      "https://picsum.photos/300/450?random=15-2",
+      "https://picsum.photos/300/450?random=15-3"
+    ],
+    "precio": 11500,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 21,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Pasillo C",
+        "estante": "4"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-10-10T12:00:00Z"
+  },
+  {
+    "id": 16,
+    "titulo": "El Principito",
+    "autorId": 11,
+    "editorialId": 8,
+    "categoriaId": 3,
+    "isbn": "9789876194349",
+    "idioma": "Español",
+    "paginas": 96,
+    "fechaPublicacion": "1943-11-19",
+    "sinopsis": "Sinopsis de ejemplo de «El Principito». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=16",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=16-1",
+      "https://picsum.photos/300/450?random=16-2",
+      "https://picsum.photos/300/450?random=16-3"
+    ],
+    "precio": 12900,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 28,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Pasillo D",
+        "estante": "6"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-03-29T12:00:00Z"
+  },
+  {
+    "id": 17,
+    "titulo": "Las venas abiertas de América Latina",
+    "autorId": 12,
+    "editorialId": 1,
+    "categoriaId": 4,
+    "isbn": "9789877472506",
+    "idioma": "Español",
+    "paginas": 400,
+    "fechaPublicacion": "1971-11-12",
+    "sinopsis": "Sinopsis de ejemplo de «Las venas abiertas de América Latina». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=17",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=17-1",
+      "https://picsum.photos/300/450?random=17-2",
+      "https://picsum.photos/300/450?random=17-3"
+    ],
+    "precio": 21900,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 28,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Depósito trasero",
+        "estante": "1"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-03-21T12:00:00Z"
+  },
+  {
+    "id": 18,
+    "titulo": "Memoria del fuego",
+    "autorId": 12,
+    "editorialId": 2,
+    "categoriaId": 4,
+    "isbn": "9789872964541",
+    "idioma": "Español",
+    "paginas": 1200,
+    "fechaPublicacion": "1982-08-02",
+    "sinopsis": "Sinopsis de ejemplo de «Memoria del fuego». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=18",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=18-1",
+      "https://picsum.photos/300/450?random=18-2",
+      "https://picsum.photos/300/450?random=18-3"
+    ],
+    "precio": 38900,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 11,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Vitrina del local",
+        "estante": "2"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-06-18T12:00:00Z"
+  },
+  {
+    "id": 19,
+    "titulo": "Sapiens: de animales a dioses",
+    "autorId": 13,
+    "editorialId": 3,
+    "categoriaId": 4,
+    "isbn": "9789875154287",
+    "idioma": "Español",
+    "paginas": 496,
+    "fechaPublicacion": "2011-07-13",
+    "sinopsis": "Sinopsis de ejemplo de «Sapiens: de animales a dioses». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=19",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=19-1",
+      "https://picsum.photos/300/450?random=19-2",
+      "https://picsum.photos/300/450?random=19-3"
+    ],
+    "precio": 27800,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 28,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Pasillo A",
+        "estante": "4"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": true,
+    "masVendido": true,
+    "fechaCreacion": "2026-10-02T12:00:00Z"
+  },
+  {
+    "id": 20,
+    "titulo": "Homo Deus",
+    "autorId": 13,
+    "editorialId": 4,
+    "categoriaId": 4,
+    "isbn": "9789877738472",
+    "idioma": "Español",
+    "paginas": 464,
+    "fechaPublicacion": "2015-09-09",
+    "sinopsis": "Sinopsis de ejemplo de «Homo Deus». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=20",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=20-1",
+      "https://picsum.photos/300/450?random=20-2",
+      "https://picsum.photos/300/450?random=20-3"
+    ],
+    "precio": 26400,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 19,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Pasillo B",
+        "estante": "2"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": true,
+    "masVendido": false,
+    "fechaCreacion": "2026-04-06T12:00:00Z"
+  },
+  {
+    "id": 21,
+    "titulo": "Clean Code",
+    "autorId": 16,
+    "editorialId": 5,
+    "categoriaId": 5,
+    "isbn": "9789877967519",
+    "idioma": "Español",
+    "paginas": 464,
+    "fechaPublicacion": "2008-06-22",
+    "sinopsis": "Sinopsis de ejemplo de «Clean Code». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=21",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=21-1",
+      "https://picsum.photos/300/450?random=21-2",
+      "https://picsum.photos/300/450?random=21-3"
+    ],
+    "precio": 48500,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 15,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Pasillo C",
+        "estante": "4"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": true,
+    "masVendido": true,
+    "fechaCreacion": "2026-07-17T12:00:00Z"
+  },
+  {
+    "id": 22,
+    "titulo": "Clean Architecture",
+    "autorId": 16,
+    "editorialId": 6,
+    "categoriaId": 5,
+    "isbn": "9789873956442",
+    "idioma": "Español",
+    "paginas": 432,
+    "fechaPublicacion": "2017-03-08",
+    "sinopsis": "Sinopsis de ejemplo de «Clean Architecture». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=22",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=22-1",
+      "https://picsum.photos/300/450?random=22-2",
+      "https://picsum.photos/300/450?random=22-3"
+    ],
+    "precio": 46900,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 0,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Pasillo D",
+        "estante": "6"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-07-16T12:00:00Z"
+  },
+  {
+    "id": 23,
+    "titulo": "El lenguaje de programación C",
+    "autorId": 17,
+    "editorialId": 7,
+    "categoriaId": 5,
+    "isbn": "9789874059205",
+    "idioma": "Español",
+    "paginas": 272,
+    "fechaPublicacion": "1978-05-10",
+    "sinopsis": "Sinopsis de ejemplo de «El lenguaje de programación C». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=23",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=23-1",
+      "https://picsum.photos/300/450?random=23-2",
+      "https://picsum.photos/300/450?random=23-3"
+    ],
+    "precio": 39800,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 20,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Depósito trasero",
+        "estante": "1"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-08-30T12:00:00Z"
+  },
+  {
+    "id": 24,
+    "titulo": "Poemas escogidos",
+    "autorId": 14,
+    "editorialId": 8,
+    "categoriaId": 6,
+    "isbn": "9789877195046",
+    "idioma": "Español",
+    "paginas": 180,
+    "fechaPublicacion": "1938-10-19",
+    "sinopsis": "Sinopsis de ejemplo de «Poemas escogidos». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=24",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=24-1",
+      "https://picsum.photos/300/450?random=24-2",
+      "https://picsum.photos/300/450?random=24-3"
+    ],
+    "precio": 13200,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 23,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Vitrina del local",
+        "estante": "3"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-09-09T12:00:00Z"
+  },
+  {
+    "id": 25,
+    "titulo": "Árbol de Diana",
+    "autorId": 15,
+    "editorialId": 1,
+    "categoriaId": 6,
+    "isbn": "9789871905850",
+    "idioma": "Español",
+    "paginas": 96,
+    "fechaPublicacion": "1962-08-28",
+    "sinopsis": "Sinopsis de ejemplo de «Árbol de Diana». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=25",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=25-1",
+      "https://picsum.photos/300/450?random=25-2",
+      "https://picsum.photos/300/450?random=25-3"
+    ],
+    "precio": 12400,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 2,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Pasillo A",
+        "estante": "6"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-01-30T12:00:00Z"
+  },
+  {
+    "id": 26,
+    "titulo": "Extracción de la piedra de locura",
+    "autorId": 15,
+    "editorialId": 2,
+    "categoriaId": 6,
+    "isbn": "9789877693754",
+    "idioma": "Español",
+    "paginas": 88,
+    "fechaPublicacion": "1968-07-04",
+    "sinopsis": "Sinopsis de ejemplo de «Extracción de la piedra de locura». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=26",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=26-1",
+      "https://picsum.photos/300/450?random=26-2",
+      "https://picsum.photos/300/450?random=26-3"
+    ],
+    "precio": 12900,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 18,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Pasillo B",
+        "estante": "4"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-04-21T12:00:00Z"
+  },
+  {
+    "id": 27,
+    "titulo": "Mafalda 1",
+    "autorId": 18,
+    "editorialId": 3,
+    "categoriaId": 7,
+    "isbn": "9789872129905",
+    "idioma": "Español",
+    "paginas": 120,
+    "fechaPublicacion": "1966-04-15",
+    "sinopsis": "Sinopsis de ejemplo de «Mafalda 1». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=27",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=27-1",
+      "https://picsum.photos/300/450?random=27-2",
+      "https://picsum.photos/300/450?random=27-3"
+    ],
+    "precio": 16500,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 1,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Pasillo C",
+        "estante": "2"
+      }
+    },
+    "estado": "baja",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-09-17T12:00:00Z"
+  },
+  {
+    "id": 28,
+    "titulo": "Mafalda 2",
+    "autorId": 18,
+    "editorialId": 4,
+    "categoriaId": 7,
+    "isbn": "9789871882072",
+    "idioma": "Español",
+    "paginas": 120,
+    "fechaPublicacion": "1967-02-01",
+    "sinopsis": "Sinopsis de ejemplo de «Mafalda 2». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=28",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=28-1",
+      "https://picsum.photos/300/450?random=28-2",
+      "https://picsum.photos/300/450?random=28-3"
+    ],
+    "precio": 16500,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 25,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Pasillo D",
+        "estante": "5"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-08-27T12:00:00Z"
+  },
+  {
+    "id": 29,
+    "titulo": "One Piece Vol. 1",
+    "autorId": 19,
+    "editorialId": 5,
+    "categoriaId": 7,
+    "isbn": "9789877100362",
+    "idioma": "Español",
+    "paginas": 200,
+    "fechaPublicacion": "1997-10-01",
+    "sinopsis": "Sinopsis de ejemplo de «One Piece Vol. 1». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=29",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=29-1",
+      "https://picsum.photos/300/450?random=29-2",
+      "https://picsum.photos/300/450?random=29-3"
+    ],
+    "precio": 9800,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 10,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Depósito trasero",
+        "estante": "1"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-07-29T12:00:00Z"
+  },
+  {
+    "id": 30,
+    "titulo": "One Piece Vol. 2",
+    "autorId": 19,
+    "editorialId": 6,
+    "categoriaId": 7,
+    "isbn": "9789873492263",
+    "idioma": "Español",
+    "paginas": 200,
+    "fechaPublicacion": "1998-11-09",
+    "sinopsis": "Sinopsis de ejemplo de «One Piece Vol. 2». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=30",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=30-1",
+      "https://picsum.photos/300/450?random=30-2",
+      "https://picsum.photos/300/450?random=30-3"
+    ],
+    "precio": 9800,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 19,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Vitrina del local",
+        "estante": "3"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-05-10T12:00:00Z"
+  },
+  {
+    "id": 31,
+    "titulo": "Hábitos atómicos",
+    "autorId": 20,
+    "editorialId": 7,
+    "categoriaId": 8,
+    "isbn": "9789872935310",
+    "idioma": "Español",
+    "paginas": 320,
+    "fechaPublicacion": "2018-08-15",
+    "sinopsis": "Sinopsis de ejemplo de «Hábitos atómicos». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=31",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=31-1",
+      "https://picsum.photos/300/450?random=31-2",
+      "https://picsum.photos/300/450?random=31-3"
+    ],
+    "precio": 25900,
+    "precioOferta": 22900,
+    "promocionId": 4,
+    "stock": {
+      "actual": 9,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Pasillo A",
+        "estante": "4"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": true,
+    "masVendido": true,
+    "fechaCreacion": "2026-03-10T12:00:00Z"
+  },
+  {
+    "id": 32,
+    "titulo": "Pequeños cambios, grandes hábitos",
+    "autorId": 20,
+    "editorialId": 8,
+    "categoriaId": 8,
+    "isbn": "9789873417890",
+    "idioma": "Español",
+    "paginas": 288,
+    "fechaPublicacion": "2019-02-24",
+    "sinopsis": "Sinopsis de ejemplo de «Pequeños cambios, grandes hábitos». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=32",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=32-1",
+      "https://picsum.photos/300/450?random=32-2",
+      "https://picsum.photos/300/450?random=32-3"
+    ],
+    "precio": 21500,
+    "precioOferta": 18500,
+    "promocionId": 4,
+    "stock": {
+      "actual": 8,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Pasillo B",
+        "estante": "3"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": false,
+    "fechaSalida": null,
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-06-30T12:00:00Z"
+  },
+  {
+    "id": 33,
+    "titulo": "Dune: edición ilustrada",
+    "autorId": 8,
+    "editorialId": 1,
+    "categoriaId": 2,
+    "isbn": "9789873708490",
+    "idioma": "Español",
+    "paginas": 720,
+    "fechaPublicacion": null,
+    "sinopsis": "Sinopsis de ejemplo de «Dune: edición ilustrada». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=33",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=33-1",
+      "https://picsum.photos/300/450?random=33-2",
+      "https://picsum.photos/300/450?random=33-3"
+    ],
+    "precio": 42500,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 0,
+      "minimo": 4,
+      "ubicacion": {
+        "zona": "Depósito trasero",
+        "estante": "5"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": true,
+    "fechaSalida": "2027-02-15",
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-11-01T12:00:00Z"
+  },
+  {
+    "id": 34,
+    "titulo": "Cuentos completos",
+    "autorId": 2,
+    "editorialId": 2,
+    "categoriaId": 1,
+    "isbn": "9789879862688",
+    "idioma": "Español",
+    "paginas": 640,
+    "fechaPublicacion": null,
+    "sinopsis": "Sinopsis de ejemplo de «Cuentos completos». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=34",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=34-1",
+      "https://picsum.photos/300/450?random=34-2",
+      "https://picsum.photos/300/450?random=34-3"
+    ],
+    "precio": 34900,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 0,
+      "minimo": 3,
+      "ubicacion": {
+        "zona": "Depósito trasero",
+        "estante": "3"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": true,
+    "fechaSalida": "2027-03-10",
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-08-29T12:00:00Z"
+  },
+  {
+    "id": 35,
+    "titulo": "Clean Code (2.ª edición)",
+    "autorId": 16,
+    "editorialId": 3,
+    "categoriaId": 5,
+    "isbn": "9789871453697",
+    "idioma": "Español",
+    "paginas": 520,
+    "fechaPublicacion": null,
+    "sinopsis": "Sinopsis de ejemplo de «Clean Code (2.ª edición)». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=35",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=35-1",
+      "https://picsum.photos/300/450?random=35-2",
+      "https://picsum.photos/300/450?random=35-3"
+    ],
+    "precio": 52000,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 0,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Depósito trasero",
+        "estante": "5"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": true,
+    "fechaSalida": "2027-04-05",
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-06-13T12:00:00Z"
+  },
+  {
+    "id": 36,
+    "titulo": "One Piece Vol. 3",
+    "autorId": 19,
+    "editorialId": 4,
+    "categoriaId": 7,
+    "isbn": "9789872526903",
+    "idioma": "Español",
+    "paginas": 200,
+    "fechaPublicacion": null,
+    "sinopsis": "Sinopsis de ejemplo de «One Piece Vol. 3». Texto de relleno para probar la vista de detalle: un párrafo breve que describe el argumento y el tono de la obra.",
+    "portadaUrl": "https://picsum.photos/300/450?random=36",
+    "imagenesUrl": [
+      "https://picsum.photos/300/450?random=36-1",
+      "https://picsum.photos/300/450?random=36-2",
+      "https://picsum.photos/300/450?random=36-3"
+    ],
+    "precio": 9800,
+    "precioOferta": null,
+    "promocionId": null,
+    "stock": {
+      "actual": 0,
+      "minimo": 5,
+      "ubicacion": {
+        "zona": "Depósito trasero",
+        "estante": "6"
+      }
+    },
+    "estado": "publicado",
+    "enPreventa": true,
+    "fechaSalida": "2027-01-25",
+    "esNovedad": false,
+    "masVendido": false,
+    "fechaCreacion": "2026-07-02T12:00:00Z"
+  }
+]

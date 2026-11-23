@@ -1,0 +1,9 @@
+/* Hover de fila (table-hover de Bootstrap) con un gris muy suave. "table.tabla" gana en especificidad a .table */
+table.tabla {
+    --bs-table-hover-bg: rgba(0, 0, 0, 0.035);
+}
+
+/* La ultima fila no lleva linea inferior: ya la cierra el borde redondeado del contenedor */
+.tabla tbody tr:last-child td {
+    border-bottom-width: 0;
+}
