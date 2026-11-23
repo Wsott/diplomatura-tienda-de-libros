@@ -5,6 +5,7 @@ import PanelKpi from '../../features/PanelKpi/component/PanelKpi';
 import { RUTAS } from "../../app/router/rutas"
 import PanelPedidosResumen from '../../features/PanelPedidosResumen/component/PanelPedidosResumen';
 import PanelAlertasStock from '../../features/PanelAlertasStock/component/PanelAlertasStock';
+import PanelVentas from '../../features/PanelVentas/component/PanelVentas';
 
 export default function PrivateInicio ({}) {
 
@@ -28,6 +29,9 @@ export default function PrivateInicio ({}) {
                 </div>
                 <div className="col-lg-4">
                     <PanelAlertasStock />
+                </div>
+                <div className="col-12">
+                    <PanelVentas />
                 </div>
             </div>
         </div>

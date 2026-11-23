@@ -1,0 +1,1770 @@
+[
+  {
+    "fecha": "2026-08-31",
+    "total": 41700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Cómics y manga",
+        "total": 20900
+      },
+      {
+        "categoria": "Poesía",
+        "total": 14900
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 5900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-01",
+    "total": 28000,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Cómics y manga",
+        "total": 13300
+      },
+      {
+        "categoria": "Poesía",
+        "total": 8700
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 6000
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-02",
+    "total": 27600,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 13700
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 7900
+      },
+      {
+        "categoria": "Poesía",
+        "total": 6000
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-03",
+    "total": 44300,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Autoayuda",
+        "total": 22500
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 8600
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 7400
+      },
+      {
+        "categoria": "Historia",
+        "total": 5800
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-04",
+    "total": 53700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Autoayuda",
+        "total": 24000
+      },
+      {
+        "categoria": "Novela",
+        "total": 20400
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 9300
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-05",
+    "total": 72600,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 24100
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 19400
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 17500
+      },
+      {
+        "categoria": "Historia",
+        "total": 11600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-06",
+    "total": 32000,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 16300
+      },
+      {
+        "categoria": "Novela",
+        "total": 9600
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 6100
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-07",
+    "total": 43700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Cómics y manga",
+        "total": 18900
+      },
+      {
+        "categoria": "Novela",
+        "total": 8600
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 8200
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 8000
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-08",
+    "total": 44400,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Poesía",
+        "total": 14500
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 12600
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 11900
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 5400
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-09",
+    "total": 28700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 9700
+      },
+      {
+        "categoria": "Poesía",
+        "total": 7600
+      },
+      {
+        "categoria": "Novela",
+        "total": 6700
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 4700
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-10",
+    "total": 33100,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Historia",
+        "total": 12200
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 10800
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 7200
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 2900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-11",
+    "total": 50500,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 27800
+      },
+      {
+        "categoria": "Poesía",
+        "total": 12800
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 9900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-12",
+    "total": 75100,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Historia",
+        "total": 27000
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 22300
+      },
+      {
+        "categoria": "Poesía",
+        "total": 20400
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 5400
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-13",
+    "total": 20700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Poesía",
+        "total": 13200
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 4900
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 2600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-14",
+    "total": 32800,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 10700
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 10400
+      },
+      {
+        "categoria": "Historia",
+        "total": 8900
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 2800
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-15",
+    "total": 44100,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Cómics y manga",
+        "total": 21000
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 12900
+      },
+      {
+        "categoria": "Novela",
+        "total": 10200
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-16",
+    "total": 42600,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Autoayuda",
+        "total": 18900
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 18700
+      },
+      {
+        "categoria": "Novela",
+        "total": 5000
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-17",
+    "total": 30300,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 16700
+      },
+      {
+        "categoria": "Poesía",
+        "total": 7000
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 6600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-18",
+    "total": 38400,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 14700
+      },
+      {
+        "categoria": "Historia",
+        "total": 13400
+      },
+      {
+        "categoria": "Poesía",
+        "total": 10300
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-19",
+    "total": 81800,
+    "cantidadPedidos": 3,
+    "porCategoria": [
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 29900
+      },
+      {
+        "categoria": "Novela",
+        "total": 20000
+      },
+      {
+        "categoria": "Poesía",
+        "total": 18100
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 13800
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-20",
+    "total": 29700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 14400
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 9500
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 5800
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-21",
+    "total": 26900,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Cómics y manga",
+        "total": 9000
+      },
+      {
+        "categoria": "Novela",
+        "total": 6800
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 6300
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 4800
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-22",
+    "total": 27700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Autoayuda",
+        "total": 10400
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 9600
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 7700
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-23",
+    "total": 37500,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 22600
+      },
+      {
+        "categoria": "Novela",
+        "total": 8700
+      },
+      {
+        "categoria": "Poesía",
+        "total": 6200
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-24",
+    "total": 46500,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Historia",
+        "total": 24500
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 11400
+      },
+      {
+        "categoria": "Poesía",
+        "total": 10600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-25",
+    "total": 39200,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Historia",
+        "total": 17800
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 12400
+      },
+      {
+        "categoria": "Novela",
+        "total": 9000
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-26",
+    "total": 75100,
+    "cantidadPedidos": 3,
+    "porCategoria": [
+      {
+        "categoria": "Cómics y manga",
+        "total": 24300
+      },
+      {
+        "categoria": "Poesía",
+        "total": 22700
+      },
+      {
+        "categoria": "Historia",
+        "total": 18900
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 9200
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-27",
+    "total": 31800,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 10600
+      },
+      {
+        "categoria": "Novela",
+        "total": 9400
+      },
+      {
+        "categoria": "Poesía",
+        "total": 7200
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 4600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-28",
+    "total": 41500,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 16600
+      },
+      {
+        "categoria": "Historia",
+        "total": 13300
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 11600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-29",
+    "total": 44000,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 13000
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 12900
+      },
+      {
+        "categoria": "Poesía",
+        "total": 11800
+      },
+      {
+        "categoria": "Historia",
+        "total": 6300
+      }
+    ]
+  },
+  {
+    "fecha": "2026-09-30",
+    "total": 42300,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 16800
+      },
+      {
+        "categoria": "Historia",
+        "total": 16000
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 9500
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-01",
+    "total": 50000,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Autoayuda",
+        "total": 20100
+      },
+      {
+        "categoria": "Novela",
+        "total": 19600
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 10300
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-02",
+    "total": 41900,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 21600
+      },
+      {
+        "categoria": "Historia",
+        "total": 13600
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 6700
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-03",
+    "total": 67700,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 30700
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 22800
+      },
+      {
+        "categoria": "Poesía",
+        "total": 14200
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-04",
+    "total": 21700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Cómics y manga",
+        "total": 9000
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 7000
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 3500
+      },
+      {
+        "categoria": "Historia",
+        "total": 2200
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-05",
+    "total": 36400,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 16200
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 11800
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 4500
+      },
+      {
+        "categoria": "Historia",
+        "total": 3900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-06",
+    "total": 26800,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Autoayuda",
+        "total": 10100
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 8400
+      },
+      {
+        "categoria": "Historia",
+        "total": 8300
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-07",
+    "total": 37400,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 10800
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 10100
+      },
+      {
+        "categoria": "Novela",
+        "total": 9600
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 6900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-08",
+    "total": 49300,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 23200
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 18600
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 7500
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-09",
+    "total": 36700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 11700
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 11200
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 8900
+      },
+      {
+        "categoria": "Poesía",
+        "total": 4900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-10",
+    "total": 64700,
+    "cantidadPedidos": 3,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 28300
+      },
+      {
+        "categoria": "Historia",
+        "total": 25500
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 10900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "total": 32400,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 11900
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 11700
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 8800
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-12",
+    "total": 37600,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 17500
+      },
+      {
+        "categoria": "Novela",
+        "total": 12000
+      },
+      {
+        "categoria": "Poesía",
+        "total": 8100
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-13",
+    "total": 41800,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 12800
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 10100
+      },
+      {
+        "categoria": "Novela",
+        "total": 10000
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 8900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-14",
+    "total": 41600,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 18800
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 16300
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 6500
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-15",
+    "total": 31700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 13100
+      },
+      {
+        "categoria": "Novela",
+        "total": 7800
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 6700
+      },
+      {
+        "categoria": "Poesía",
+        "total": 4100
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-16",
+    "total": 37600,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 10900
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 9800
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 8900
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 8000
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-17",
+    "total": 47300,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 21800
+      },
+      {
+        "categoria": "Poesía",
+        "total": 17600
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 7900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-18",
+    "total": 24700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Poesía",
+        "total": 9400
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 6900
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 4400
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 4000
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-19",
+    "total": 32400,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Poesía",
+        "total": 11600
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 10500
+      },
+      {
+        "categoria": "Novela",
+        "total": 10300
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-20",
+    "total": 38700,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Autoayuda",
+        "total": 12600
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 11900
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 9300
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 4900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-21",
+    "total": 28800,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 10900
+      },
+      {
+        "categoria": "Historia",
+        "total": 10500
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 7400
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-22",
+    "total": 30300,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Cómics y manga",
+        "total": 8400
+      },
+      {
+        "categoria": "Historia",
+        "total": 7700
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 7700
+      },
+      {
+        "categoria": "Novela",
+        "total": 6500
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-23",
+    "total": 45200,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Autoayuda",
+        "total": 16700
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 13600
+      },
+      {
+        "categoria": "Historia",
+        "total": 11200
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 3700
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-24",
+    "total": 77700,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 24600
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 20900
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 16600
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 15600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-25",
+    "total": 25900,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 9900
+      },
+      {
+        "categoria": "Poesía",
+        "total": 7700
+      },
+      {
+        "categoria": "Historia",
+        "total": 4300
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 4000
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-26",
+    "total": 30500,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Historia",
+        "total": 10600
+      },
+      {
+        "categoria": "Novela",
+        "total": 9700
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 8300
+      },
+      {
+        "categoria": "Poesía",
+        "total": 1900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-27",
+    "total": 47800,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 15700
+      },
+      {
+        "categoria": "Novela",
+        "total": 14200
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 14000
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 3900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-28",
+    "total": 41700,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 16800
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 10100
+      },
+      {
+        "categoria": "Historia",
+        "total": 8700
+      },
+      {
+        "categoria": "Poesía",
+        "total": 6100
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-29",
+    "total": 36600,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 12700
+      },
+      {
+        "categoria": "Historia",
+        "total": 11200
+      },
+      {
+        "categoria": "Novela",
+        "total": 8100
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 4600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-30",
+    "total": 65200,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 30000
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 29400
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 5800
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-31",
+    "total": 48100,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 16600
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 16300
+      },
+      {
+        "categoria": "Novela",
+        "total": 10600
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 4600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-01",
+    "total": 31300,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Poesía",
+        "total": 10900
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 7900
+      },
+      {
+        "categoria": "Novela",
+        "total": 7700
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 4800
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-02",
+    "total": 35900,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 11000
+      },
+      {
+        "categoria": "Novela",
+        "total": 10700
+      },
+      {
+        "categoria": "Historia",
+        "total": 9300
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 4900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-03",
+    "total": 45300,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Poesía",
+        "total": 16600
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 16200
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 8200
+      },
+      {
+        "categoria": "Historia",
+        "total": 4300
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-04",
+    "total": 31100,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Historia",
+        "total": 13300
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 9100
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 8700
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-05",
+    "total": 48900,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Historia",
+        "total": 25700
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 14000
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 9200
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-06",
+    "total": 61100,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 19200
+      },
+      {
+        "categoria": "Poesía",
+        "total": 18100
+      },
+      {
+        "categoria": "Historia",
+        "total": 12300
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 11500
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-07",
+    "total": 64200,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 26500
+      },
+      {
+        "categoria": "Poesía",
+        "total": 17300
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 11100
+      },
+      {
+        "categoria": "Novela",
+        "total": 9300
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-08",
+    "total": 21300,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Novela",
+        "total": 7900
+      },
+      {
+        "categoria": "Historia",
+        "total": 6400
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 4100
+      },
+      {
+        "categoria": "Poesía",
+        "total": 2900
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-09",
+    "total": 43600,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Cómics y manga",
+        "total": 18300
+      },
+      {
+        "categoria": "Novela",
+        "total": 14600
+      },
+      {
+        "categoria": "Historia",
+        "total": 10700
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-10",
+    "total": 47500,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 19300
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 14700
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 7500
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 6000
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-11",
+    "total": 31100,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Historia",
+        "total": 13600
+      },
+      {
+        "categoria": "Poesía",
+        "total": 11500
+      },
+      {
+        "categoria": "Novela",
+        "total": 6000
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-12",
+    "total": 38200,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Poesía",
+        "total": 17900
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 12000
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 8300
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-13",
+    "total": 38800,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Poesía",
+        "total": 15900
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 15300
+      },
+      {
+        "categoria": "Historia",
+        "total": 7600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-14",
+    "total": 77900,
+    "cantidadPedidos": 2,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 30700
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 21600
+      },
+      {
+        "categoria": "Poesía",
+        "total": 13900
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 11700
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-15",
+    "total": 28400,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 11200
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 7400
+      },
+      {
+        "categoria": "Historia",
+        "total": 6000
+      },
+      {
+        "categoria": "Novela",
+        "total": 3800
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-16",
+    "total": 41400,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Historia",
+        "total": 15100
+      },
+      {
+        "categoria": "Ciencia ficción",
+        "total": 13700
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 12600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-17",
+    "total": 30900,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 9600
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 8800
+      },
+      {
+        "categoria": "Historia",
+        "total": 6900
+      },
+      {
+        "categoria": "Poesía",
+        "total": 5600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-18",
+    "total": 30600,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Cómics y manga",
+        "total": 16300
+      },
+      {
+        "categoria": "Historia",
+        "total": 8200
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 6100
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-19",
+    "total": 36400,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Poesía",
+        "total": 17100
+      },
+      {
+        "categoria": "Técnicos y universitarios",
+        "total": 7500
+      },
+      {
+        "categoria": "Autoayuda",
+        "total": 7300
+      },
+      {
+        "categoria": "Historia",
+        "total": 4500
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-20",
+    "total": 46900,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Ciencia ficción",
+        "total": 25300
+      },
+      {
+        "categoria": "Historia",
+        "total": 13500
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 8100
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-21",
+    "total": 79900,
+    "cantidadPedidos": 3,
+    "porCategoria": [
+      {
+        "categoria": "Poesía",
+        "total": 40200
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 21100
+      },
+      {
+        "categoria": "Novela",
+        "total": 18600
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-22",
+    "total": 26800,
+    "cantidadPedidos": 1,
+    "porCategoria": [
+      {
+        "categoria": "Autoayuda",
+        "total": 9100
+      },
+      {
+        "categoria": "Cómics y manga",
+        "total": 8000
+      },
+      {
+        "categoria": "Poesía",
+        "total": 5200
+      },
+      {
+        "categoria": "Infantil y juvenil",
+        "total": 4500
+      }
+    ]
+  }
+]
