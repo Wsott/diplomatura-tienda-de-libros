@@ -1,0 +1,704 @@
+[
+  {
+    "id": 1001,
+    "usuarioId": 6,
+    "contacto": {
+      "nombre": "Ana",
+      "apellido": "Pérez",
+      "email": "ana@mail.test",
+      "telefono": "3624111111"
+    },
+    "items": [
+      {
+        "libroId": 1,
+        "titulo": "Cien años de soledad",
+        "autor": "Gabriel García Márquez",
+        "portadaUrl": "https://placehold.co/300x450?text=Cien+años+de+soledad",
+        "cantidad": 1,
+        "precioUnitario": 20800
+      },
+      {
+        "libroId": 8,
+        "titulo": "Fahrenheit 451",
+        "autor": "Ray Bradbury",
+        "portadaUrl": "https://placehold.co/300x450?text=Fahrenheit+451",
+        "cantidad": 2,
+        "precioUnitario": 16800
+      }
+    ],
+    "entrega": {
+      "tipo": "retiro",
+      "direccion": null
+    },
+    "pago": {
+      "metodo": "tarjeta",
+      "estado": "pagado"
+    },
+    "resumen": {
+      "subtotal": 54400,
+      "descuento": 0,
+      "envio": 0,
+      "total": 54400
+    },
+    "codigoDescuento": null,
+    "estado": "entregado",
+    "historialEstados": [
+      {
+        "estado": "recibido",
+        "fecha": "2026-10-13T12:00:00Z",
+        "usuarioId": null
+      },
+      {
+        "estado": "en_preparacion",
+        "fecha": "2026-10-13T18:00:00Z",
+        "usuarioId": 4
+      },
+      {
+        "estado": "listo_enviado",
+        "fecha": "2026-10-14T00:00:00Z",
+        "usuarioId": 4
+      },
+      {
+        "estado": "entregado",
+        "fecha": "2026-10-14T06:00:00Z",
+        "usuarioId": 4
+      }
+    ],
+    "fecha": "2026-10-13T12:00:00Z",
+    "ultimaActualizacion": "2026-10-14T06:00:00Z"
+  },
+  {
+    "id": 1002,
+    "usuarioId": 6,
+    "contacto": {
+      "nombre": "Ana",
+      "apellido": "Pérez",
+      "email": "ana@mail.test",
+      "telefono": "3624111111"
+    },
+    "items": [
+      {
+        "libroId": 19,
+        "titulo": "Sapiens: de animales a dioses",
+        "autor": "Yuval Noah Harari",
+        "portadaUrl": "https://placehold.co/300x450?text=Sapiens:+de+animales+a+dioses",
+        "cantidad": 1,
+        "precioUnitario": 27800
+      }
+    ],
+    "entrega": {
+      "tipo": "domicilio",
+      "direccion": {
+        "calle": "Av. Sarmiento 1234",
+        "ciudad": "Resistencia",
+        "codigoPostal": "3500"
+      }
+    },
+    "pago": {
+      "metodo": "transferencia",
+      "estado": "pagado"
+    },
+    "resumen": {
+      "subtotal": 27800,
+      "descuento": 0,
+      "envio": 2500,
+      "total": 30300
+    },
+    "codigoDescuento": null,
+    "estado": "entregado",
+    "historialEstados": [
+      {
+        "estado": "recibido",
+        "fecha": "2026-10-23T11:00:00Z",
+        "usuarioId": null
+      },
+      {
+        "estado": "en_preparacion",
+        "fecha": "2026-10-23T17:00:00Z",
+        "usuarioId": 4
+      },
+      {
+        "estado": "listo_enviado",
+        "fecha": "2026-10-23T23:00:00Z",
+        "usuarioId": 4
+      },
+      {
+        "estado": "entregado",
+        "fecha": "2026-10-24T05:00:00Z",
+        "usuarioId": 4
+      }
+    ],
+    "fecha": "2026-10-23T11:00:00Z",
+    "ultimaActualizacion": "2026-10-24T05:00:00Z"
+  },
+  {
+    "id": 1003,
+    "usuarioId": 7,
+    "contacto": {
+      "nombre": "Lucas",
+      "apellido": "Gómez",
+      "email": "lucas@mail.test",
+      "telefono": "3624222222"
+    },
+    "items": [
+      {
+        "libroId": 21,
+        "titulo": "Clean Code",
+        "autor": "Robert C. Martin",
+        "portadaUrl": "https://placehold.co/300x450?text=Clean+Code",
+        "cantidad": 1,
+        "precioUnitario": 48500
+      },
+      {
+        "libroId": 23,
+        "titulo": "El lenguaje de programación C",
+        "autor": "Brian Kernighan",
+        "portadaUrl": "https://placehold.co/300x450?text=El+lenguaje+de+programación+C",
+        "cantidad": 1,
+        "precioUnitario": 39800
+      }
+    ],
+    "entrega": {
+      "tipo": "domicilio",
+      "direccion": {
+        "calle": "Mitre 89",
+        "ciudad": "Barranqueras",
+        "codigoPostal": "3503"
+      }
+    },
+    "pago": {
+      "metodo": "tarjeta",
+      "estado": "pagado"
+    },
+    "resumen": {
+      "subtotal": 88300,
+      "descuento": 8830,
+      "envio": 2500,
+      "total": 81970
+    },
+    "codigoDescuento": "BIENVENIDA10",
+    "estado": "entregado",
+    "historialEstados": [
+      {
+        "estado": "recibido",
+        "fecha": "2026-10-28T10:00:00Z",
+        "usuarioId": null
+      },
+      {
+        "estado": "en_preparacion",
+        "fecha": "2026-10-28T16:00:00Z",
+        "usuarioId": 4
+      },
+      {
+        "estado": "listo_enviado",
+        "fecha": "2026-10-28T22:00:00Z",
+        "usuarioId": 4
+      },
+      {
+        "estado": "entregado",
+        "fecha": "2026-10-29T04:00:00Z",
+        "usuarioId": 4
+      }
+    ],
+    "fecha": "2026-10-28T10:00:00Z",
+    "ultimaActualizacion": "2026-10-29T04:00:00Z"
+  },
+  {
+    "id": 1004,
+    "usuarioId": 8,
+    "contacto": {
+      "nombre": "Valentina",
+      "apellido": "Acosta",
+      "email": "vale@mail.test",
+      "telefono": "3624333333"
+    },
+    "items": [
+      {
+        "libroId": 16,
+        "titulo": "El Principito",
+        "autor": "Antoine de Saint-Exupéry",
+        "portadaUrl": "https://placehold.co/300x450?text=El+Principito",
+        "cantidad": 1,
+        "precioUnitario": 12900
+      },
+      {
+        "libroId": 14,
+        "titulo": "Charlie y la fábrica de chocolate",
+        "autor": "Roald Dahl",
+        "portadaUrl": "https://placehold.co/300x450?text=Charlie+y+la+fábrica+de+chocolate",
+        "cantidad": 2,
+        "precioUnitario": 13800
+      }
+    ],
+    "entrega": {
+      "tipo": "retiro",
+      "direccion": null
+    },
+    "pago": {
+      "metodo": "efectivo",
+      "estado": "pagado"
+    },
+    "resumen": {
+      "subtotal": 40500,
+      "descuento": 0,
+      "envio": 0,
+      "total": 40500
+    },
+    "codigoDescuento": null,
+    "estado": "entregado",
+    "historialEstados": [
+      {
+        "estado": "recibido",
+        "fecha": "2026-11-04T09:00:00Z",
+        "usuarioId": null
+      },
+      {
+        "estado": "en_preparacion",
+        "fecha": "2026-11-04T15:00:00Z",
+        "usuarioId": 4
+      },
+      {
+        "estado": "listo_enviado",
+        "fecha": "2026-11-04T21:00:00Z",
+        "usuarioId": 4
+      },
+      {
+        "estado": "entregado",
+        "fecha": "2026-11-05T03:00:00Z",
+        "usuarioId": 4
+      }
+    ],
+    "fecha": "2026-11-04T09:00:00Z",
+    "ultimaActualizacion": "2026-11-05T03:00:00Z"
+  },
+  {
+    "id": 1005,
+    "usuarioId": 6,
+    "contacto": {
+      "nombre": "Ana",
+      "apellido": "Pérez",
+      "email": "ana@mail.test",
+      "telefono": "3624111111"
+    },
+    "items": [
+      {
+        "libroId": 12,
+        "titulo": "Dune",
+        "autor": "Frank Herbert",
+        "portadaUrl": "https://placehold.co/300x450?text=Dune",
+        "cantidad": 1,
+        "precioUnitario": 31500
+      }
+    ],
+    "entrega": {
+      "tipo": "retiro",
+      "direccion": null
+    },
+    "pago": {
+      "metodo": "tarjeta",
+      "estado": "pagado"
+    },
+    "resumen": {
+      "subtotal": 31500,
+      "descuento": 0,
+      "envio": 0,
+      "total": 31500
+    },
+    "codigoDescuento": null,
+    "estado": "listo_enviado",
+    "historialEstados": [
+      {
+        "estado": "recibido",
+        "fecha": "2026-11-16T08:00:00Z",
+        "usuarioId": null
+      },
+      {
+        "estado": "en_preparacion",
+        "fecha": "2026-11-16T14:00:00Z",
+        "usuarioId": 4
+      },
+      {
+        "estado": "listo_enviado",
+        "fecha": "2026-11-16T20:00:00Z",
+        "usuarioId": 4
+      }
+    ],
+    "fecha": "2026-11-16T08:00:00Z",
+    "ultimaActualizacion": "2026-11-16T20:00:00Z"
+  },
+  {
+    "id": 1006,
+    "usuarioId": 7,
+    "contacto": {
+      "nombre": "Lucas",
+      "apellido": "Gómez",
+      "email": "lucas@mail.test",
+      "telefono": "3624222222"
+    },
+    "items": [
+      {
+        "libroId": 27,
+        "titulo": "Mafalda 1",
+        "autor": "Quino",
+        "portadaUrl": "https://placehold.co/300x450?text=Mafalda+1",
+        "cantidad": 1,
+        "precioUnitario": 16500
+      },
+      {
+        "libroId": 28,
+        "titulo": "Mafalda 2",
+        "autor": "Quino",
+        "portadaUrl": "https://placehold.co/300x450?text=Mafalda+2",
+        "cantidad": 1,
+        "precioUnitario": 16500
+      },
+      {
+        "libroId": 29,
+        "titulo": "One Piece Vol. 1",
+        "autor": "Eiichiro Oda",
+        "portadaUrl": "https://placehold.co/300x450?text=One+Piece+Vol.+1",
+        "cantidad": 2,
+        "precioUnitario": 9800
+      }
+    ],
+    "entrega": {
+      "tipo": "domicilio",
+      "direccion": {
+        "calle": "Mitre 89",
+        "ciudad": "Barranqueras",
+        "codigoPostal": "3503"
+      }
+    },
+    "pago": {
+      "metodo": "tarjeta",
+      "estado": "pagado"
+    },
+    "resumen": {
+      "subtotal": 52600,
+      "descuento": 0,
+      "envio": 2500,
+      "total": 55100
+    },
+    "codigoDescuento": null,
+    "estado": "listo_enviado",
+    "historialEstados": [
+      {
+        "estado": "recibido",
+        "fecha": "2026-11-17T07:00:00Z",
+        "usuarioId": null
+      },
+      {
+        "estado": "en_preparacion",
+        "fecha": "2026-11-17T13:00:00Z",
+        "usuarioId": 4
+      },
+      {
+        "estado": "listo_enviado",
+        "fecha": "2026-11-17T19:00:00Z",
+        "usuarioId": 4
+      }
+    ],
+    "fecha": "2026-11-17T07:00:00Z",
+    "ultimaActualizacion": "2026-11-17T19:00:00Z"
+  },
+  {
+    "id": 1007,
+    "usuarioId": 8,
+    "contacto": {
+      "nombre": "Valentina",
+      "apellido": "Acosta",
+      "email": "vale@mail.test",
+      "telefono": "3624333333"
+    },
+    "items": [
+      {
+        "libroId": 31,
+        "titulo": "Hábitos atómicos",
+        "autor": "James Clear",
+        "portadaUrl": "https://placehold.co/300x450?text=Hábitos+atómicos",
+        "cantidad": 1,
+        "precioUnitario": 22900
+      }
+    ],
+    "entrega": {
+      "tipo": "retiro",
+      "direccion": null
+    },
+    "pago": {
+      "metodo": "tarjeta",
+      "estado": "pagado"
+    },
+    "resumen": {
+      "subtotal": 22900,
+      "descuento": 0,
+      "envio": 0,
+      "total": 22900
+    },
+    "codigoDescuento": null,
+    "estado": "en_preparacion",
+    "historialEstados": [
+      {
+        "estado": "recibido",
+        "fecha": "2026-11-19T06:00:00Z",
+        "usuarioId": null
+      },
+      {
+        "estado": "en_preparacion",
+        "fecha": "2026-11-19T12:00:00Z",
+        "usuarioId": 4
+      }
+    ],
+    "fecha": "2026-11-19T06:00:00Z",
+    "ultimaActualizacion": "2026-11-19T12:00:00Z"
+  },
+  {
+    "id": 1008,
+    "usuarioId": 9,
+    "contacto": {
+      "nombre": "Tomás",
+      "apellido": "Fernández",
+      "email": "tomas@mail.test",
+      "telefono": "3624444444"
+    },
+    "items": [
+      {
+        "libroId": 4,
+        "titulo": "Rayuela",
+        "autor": "Julio Cortázar",
+        "portadaUrl": "https://placehold.co/300x450?text=Rayuela",
+        "cantidad": 1,
+        "precioUnitario": 22900
+      },
+      {
+        "libroId": 9,
+        "titulo": "Crónicas marcianas",
+        "autor": "Ray Bradbury",
+        "portadaUrl": "https://placehold.co/300x450?text=Crónicas+marcianas",
+        "cantidad": 1,
+        "precioUnitario": 17400
+      }
+    ],
+    "entrega": {
+      "tipo": "retiro",
+      "direccion": null
+    },
+    "pago": {
+      "metodo": "efectivo",
+      "estado": "pendiente"
+    },
+    "resumen": {
+      "subtotal": 40300,
+      "descuento": 0,
+      "envio": 0,
+      "total": 40300
+    },
+    "codigoDescuento": null,
+    "estado": "en_preparacion",
+    "historialEstados": [
+      {
+        "estado": "recibido",
+        "fecha": "2026-11-20T05:00:00Z",
+        "usuarioId": null
+      },
+      {
+        "estado": "en_preparacion",
+        "fecha": "2026-11-20T11:00:00Z",
+        "usuarioId": 4
+      }
+    ],
+    "fecha": "2026-11-20T05:00:00Z",
+    "ultimaActualizacion": "2026-11-20T11:00:00Z"
+  },
+  {
+    "id": 1009,
+    "usuarioId": 6,
+    "contacto": {
+      "nombre": "Ana",
+      "apellido": "Pérez",
+      "email": "ana@mail.test",
+      "telefono": "3624111111"
+    },
+    "items": [
+      {
+        "libroId": 20,
+        "titulo": "Homo Deus",
+        "autor": "Yuval Noah Harari",
+        "portadaUrl": "https://placehold.co/300x450?text=Homo+Deus",
+        "cantidad": 1,
+        "precioUnitario": 26400
+      },
+      {
+        "libroId": 18,
+        "titulo": "Memoria del fuego",
+        "autor": "Eduardo Galeano",
+        "portadaUrl": "https://placehold.co/300x450?text=Memoria+del+fuego",
+        "cantidad": 1,
+        "precioUnitario": 38900
+      }
+    ],
+    "entrega": {
+      "tipo": "domicilio",
+      "direccion": {
+        "calle": "Juan B. Justo 567",
+        "ciudad": "Resistencia",
+        "codigoPostal": "3500"
+      }
+    },
+    "pago": {
+      "metodo": "transferencia",
+      "estado": "pagado"
+    },
+    "resumen": {
+      "subtotal": 65300,
+      "descuento": 0,
+      "envio": 2500,
+      "total": 67800
+    },
+    "codigoDescuento": null,
+    "estado": "recibido",
+    "historialEstados": [
+      {
+        "estado": "recibido",
+        "fecha": "2026-11-21T04:00:00Z",
+        "usuarioId": null
+      }
+    ],
+    "fecha": "2026-11-21T04:00:00Z",
+    "ultimaActualizacion": "2026-11-21T04:00:00Z"
+  },
+  {
+    "id": 1010,
+    "usuarioId": 9,
+    "contacto": {
+      "nombre": "Tomás",
+      "apellido": "Fernández",
+      "email": "tomas@mail.test",
+      "telefono": "3624444444"
+    },
+    "items": [
+      {
+        "libroId": 13,
+        "titulo": "Matilda",
+        "autor": "Roald Dahl",
+        "portadaUrl": "https://placehold.co/300x450?text=Matilda",
+        "cantidad": 1,
+        "precioUnitario": 14200
+      }
+    ],
+    "entrega": {
+      "tipo": "retiro",
+      "direccion": null
+    },
+    "pago": {
+      "metodo": "tarjeta",
+      "estado": "pagado"
+    },
+    "resumen": {
+      "subtotal": 14200,
+      "descuento": 0,
+      "envio": 0,
+      "total": 14200
+    },
+    "codigoDescuento": null,
+    "estado": "recibido",
+    "historialEstados": [
+      {
+        "estado": "recibido",
+        "fecha": "2026-11-21T03:00:00Z",
+        "usuarioId": null
+      }
+    ],
+    "fecha": "2026-11-21T03:00:00Z",
+    "ultimaActualizacion": "2026-11-21T03:00:00Z"
+  },
+  {
+    "id": 1011,
+    "usuarioId": 7,
+    "contacto": {
+      "nombre": "Lucas",
+      "apellido": "Gómez",
+      "email": "lucas@mail.test",
+      "telefono": "3624222222"
+    },
+    "items": [
+      {
+        "libroId": 2,
+        "titulo": "El amor en los tiempos del cólera",
+        "autor": "Gabriel García Márquez",
+        "portadaUrl": "https://placehold.co/300x450?text=El+amor+en+los+tiempos+del+cólera",
+        "cantidad": 1,
+        "precioUnitario": 19400
+      }
+    ],
+    "entrega": {
+      "tipo": "retiro",
+      "direccion": null
+    },
+    "pago": {
+      "metodo": "transferencia",
+      "estado": "pendiente"
+    },
+    "resumen": {
+      "subtotal": 19400,
+      "descuento": 0,
+      "envio": 0,
+      "total": 19400
+    },
+    "codigoDescuento": null,
+    "estado": "pendiente",
+    "historialEstados": [],
+    "fecha": "2026-11-22T02:00:00Z",
+    "ultimaActualizacion": "2026-11-22T02:00:00Z"
+  },
+  {
+    "id": 1012,
+    "usuarioId": 8,
+    "contacto": {
+      "nombre": "Valentina",
+      "apellido": "Acosta",
+      "email": "vale@mail.test",
+      "telefono": "3624333333"
+    },
+    "items": [
+      {
+        "libroId": 10,
+        "titulo": "Fundación",
+        "autor": "Isaac Asimov",
+        "portadaUrl": "https://placehold.co/300x450?text=Fundación",
+        "cantidad": 1,
+        "precioUnitario": 19800
+      },
+      {
+        "libroId": 11,
+        "titulo": "Yo, Robot",
+        "autor": "Isaac Asimov",
+        "portadaUrl": "https://placehold.co/300x450?text=Yo,+Robot",
+        "cantidad": 1,
+        "precioUnitario": 18600
+      }
+    ],
+    "entrega": {
+      "tipo": "domicilio",
+      "direccion": {
+        "calle": "Av. 9 de Julio 2100",
+        "ciudad": "Resistencia",
+        "codigoPostal": "3500"
+      }
+    },
+    "pago": {
+      "metodo": "efectivo",
+      "estado": "pendiente"
+    },
+    "resumen": {
+      "subtotal": 38400,
+      "descuento": 3840,
+      "envio": 2500,
+      "total": 37060
+    },
+    "codigoDescuento": "BIENVENIDA10",
+    "estado": "pendiente",
+    "historialEstados": [],
+    "fecha": "2026-11-22T01:00:00Z",
+    "ultimaActualizacion": "2026-11-22T01:00:00Z"
+  }
+]
