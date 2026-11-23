@@ -1,19 +1,28 @@
+/* Base: fondo claro (15% del color sobre blanco), borde con el color intenso y texto un poco mas oscuro para que se lea.
+   Cada tipo solo define su color con --badge-color. */
+.base {
+    --badge-color: var(--no-important);
+    color: color-mix(in srgb, var(--badge-color) 75%, black);
+    background-color: color-mix(in srgb, var(--badge-color) 15%, white);
+    border: 1px solid var(--badge-color);
+}
+
 .warning {
-    background-color: var(--warning);
+    --badge-color: var(--warning);
 }
 
 .error {
-    background-color: var(--error);
+    --badge-color: var(--error);
 }
 
 .okay {
-    background-color: var(--okay);
+    --badge-color: var(--okay);
 }
 
 .info {
-    background-color: var(--info);
+    --badge-color: var(--info);
 }
 
 .no-important {
-    background-color: var(--no-important);
+    --badge-color: var(--no-important);
 }
