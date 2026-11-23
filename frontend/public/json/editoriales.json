@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "nombre": "Editorial Horizonte"
+  },
+  {
+    "id": 2,
+    "nombre": "Ediciones del Sur"
+  },
+  {
+    "id": 3,
+    "nombre": "Letras del Litoral"
+  },
+  {
+    "id": 4,
+    "nombre": "Casa Austral"
+  },
+  {
+    "id": 5,
+    "nombre": "Ediciones Faro"
+  },
+  {
+    "id": 6,
+    "nombre": "Editorial Aurora"
+  },
+  {
+    "id": 7,
+    "nombre": "Nube de Tinta"
+  },
+  {
+    "id": 8,
+    "nombre": "Trama Libros"
+  }
+]

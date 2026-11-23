@@ -1,0 +1,20 @@
+{
+  "nombre": "Librería Mockup",
+  "direccion": "Av. Italia 1500, Resistencia, Chaco",
+  "telefono": "362 400-0000",
+  "email": "hola@libreria.test",
+  "horarios": [
+    {
+      "dia": "Lunes a viernes",
+      "horario": "9:00 a 20:00"
+    },
+    {
+      "dia": "Sábados",
+      "horario": "9:00 a 13:00"
+    },
+    {
+      "dia": "Domingos",
+      "horario": "Cerrado"
+    }
+  ]
+}

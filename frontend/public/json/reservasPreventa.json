@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "usuarioId": 6,
+    "libroId": 33,
+    "fechaSalidaEstimada": "2027-02-15",
+    "estado": "reservado",
+    "fechaReserva": "2026-11-14T12:00:00Z"
+  },
+  {
+    "id": 2,
+    "usuarioId": 6,
+    "libroId": 35,
+    "fechaSalidaEstimada": "2027-04-05",
+    "estado": "reservado",
+    "fechaReserva": "2026-11-19T12:00:00Z"
+  },
+  {
+    "id": 3,
+    "usuarioId": 7,
+    "libroId": 34,
+    "fechaSalidaEstimada": "2027-03-10",
+    "estado": "reservado",
+    "fechaReserva": "2026-11-17T12:00:00Z"
+  },
+  {
+    "id": 4,
+    "usuarioId": 8,
+    "libroId": 36,
+    "fechaSalidaEstimada": "2027-01-25",
+    "estado": "cancelado",
+    "fechaReserva": "2026-11-07T12:00:00Z"
+  }
+]

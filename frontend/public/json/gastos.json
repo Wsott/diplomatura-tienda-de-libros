@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "fecha": "2026-09-15",
+    "categoria": "alquiler",
+    "monto": 450100,
+    "descripcion": "Alquiler 09/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 2,
+    "fecha": "2026-09-03",
+    "categoria": "servicios",
+    "monto": 129700,
+    "descripcion": "Servicios 09/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 3,
+    "fecha": "2026-09-06",
+    "categoria": "proveedores",
+    "monto": 780800,
+    "descripcion": "Proveedores 09/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 4,
+    "fecha": "2026-09-01",
+    "categoria": "sueldos",
+    "monto": 1406600,
+    "descripcion": "Sueldos 09/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 5,
+    "fecha": "2026-09-15",
+    "categoria": "otros",
+    "monto": 66000,
+    "descripcion": "Otros 09/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 6,
+    "fecha": "2026-10-05",
+    "categoria": "alquiler",
+    "monto": 473800,
+    "descripcion": "Alquiler 10/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 7,
+    "fecha": "2026-10-20",
+    "categoria": "servicios",
+    "monto": 137400,
+    "descripcion": "Servicios 10/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 8,
+    "fecha": "2026-10-22",
+    "categoria": "proveedores",
+    "monto": 771300,
+    "descripcion": "Proveedores 10/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 9,
+    "fecha": "2026-10-05",
+    "categoria": "sueldos",
+    "monto": 1555700,
+    "descripcion": "Sueldos 10/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 10,
+    "fecha": "2026-10-05",
+    "categoria": "otros",
+    "monto": 54300,
+    "descripcion": "Otros 10/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 11,
+    "fecha": "2026-11-24",
+    "categoria": "alquiler",
+    "monto": 478000,
+    "descripcion": "Alquiler 11/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 12,
+    "fecha": "2026-11-17",
+    "categoria": "servicios",
+    "monto": 130400,
+    "descripcion": "Servicios 11/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 13,
+    "fecha": "2026-11-05",
+    "categoria": "proveedores",
+    "monto": 685700,
+    "descripcion": "Proveedores 11/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 14,
+    "fecha": "2026-11-07",
+    "categoria": "sueldos",
+    "monto": 1659800,
+    "descripcion": "Sueldos 11/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  },
+  {
+    "id": 15,
+    "fecha": "2026-11-07",
+    "categoria": "otros",
+    "monto": 54400,
+    "descripcion": "Otros 11/2026",
+    "comprobanteUrl": null,
+    "usuarioId": 1
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "usuarioId": 6,
+    "alias": "Casa",
+    "calle": "Av. Sarmiento 1234",
+    "ciudad": "Resistencia",
+    "codigoPostal": "3500",
+    "principal": true
+  },
+  {
+    "id": 2,
+    "usuarioId": 6,
+    "alias": "Trabajo",
+    "calle": "Juan B. Justo 567",
+    "ciudad": "Resistencia",
+    "codigoPostal": "3500",
+    "principal": false
+  },
+  {
+    "id": 3,
+    "usuarioId": 7,
+    "alias": "Casa",
+    "calle": "Mitre 89",
+    "ciudad": "Barranqueras",
+    "codigoPostal": "3503",
+    "principal": true
+  },
+  {
+    "id": 4,
+    "usuarioId": 8,
+    "alias": "Casa",
+    "calle": "Av. 9 de Julio 2100",
+    "ciudad": "Resistencia",
+    "codigoPostal": "3500",
+    "principal": true
+  }
+]

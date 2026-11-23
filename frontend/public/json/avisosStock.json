@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "usuarioId": 6,
+    "libroId": 5,
+    "notificado": false
+  },
+  {
+    "id": 2,
+    "usuarioId": 7,
+    "libroId": 22,
+    "notificado": false
+  }
+]

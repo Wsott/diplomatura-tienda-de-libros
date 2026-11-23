@@ -1,0 +1,155 @@
+{
+  "filtros": {
+    "desde": "2026-09-01",
+    "hasta": "2026-11-22"
+  },
+  "kpis": {
+    "ventasPeriodo": 438970,
+    "cantidadPedidos": 10,
+    "ticketPromedio": 43897,
+    "librosVendidos": 20
+  },
+  "ventasPorPeriodo": [
+    {
+      "periodo": "2026-S42",
+      "total": 54400
+    },
+    {
+      "periodo": "2026-S43",
+      "total": 30300
+    },
+    {
+      "periodo": "2026-S44",
+      "total": 81970
+    },
+    {
+      "periodo": "2026-S45",
+      "total": 40500
+    },
+    {
+      "periodo": "2026-S47",
+      "total": 231800
+    }
+  ],
+  "ventasPorCategoria": [
+    {
+      "categoria": "Historia",
+      "total": 93100
+    },
+    {
+      "categoria": "Técnicos y universitarios",
+      "total": 88300
+    },
+    {
+      "categoria": "Ciencia ficción",
+      "total": 82500
+    },
+    {
+      "categoria": "Infantil y juvenil",
+      "total": 54700
+    },
+    {
+      "categoria": "Cómics y manga",
+      "total": 52600
+    },
+    {
+      "categoria": "Novela",
+      "total": 43700
+    },
+    {
+      "categoria": "Autoayuda",
+      "total": 22900
+    }
+  ],
+  "ventasPorAutor": [
+    {
+      "autor": "Yuval Noah Harari",
+      "total": 54200
+    },
+    {
+      "autor": "Ray Bradbury",
+      "total": 51000
+    },
+    {
+      "autor": "Robert C. Martin",
+      "total": 48500
+    },
+    {
+      "autor": "Roald Dahl",
+      "total": 41800
+    },
+    {
+      "autor": "Brian Kernighan",
+      "total": 39800
+    },
+    {
+      "autor": "Eduardo Galeano",
+      "total": 38900
+    },
+    {
+      "autor": "Quino",
+      "total": 33000
+    },
+    {
+      "autor": "Frank Herbert",
+      "total": 31500
+    },
+    {
+      "autor": "James Clear",
+      "total": 22900
+    },
+    {
+      "autor": "Julio Cortázar",
+      "total": 22900
+    },
+    {
+      "autor": "Gabriel García Márquez",
+      "total": 20800
+    },
+    {
+      "autor": "Eiichiro Oda",
+      "total": 19600
+    },
+    {
+      "autor": "Antoine de Saint-Exupéry",
+      "total": 12900
+    }
+  ],
+  "masVendidos": [
+    {
+      "libroId": 8,
+      "titulo": "Fahrenheit 451",
+      "autor": "Ray Bradbury",
+      "unidades": 2,
+      "ingresos": 33600
+    },
+    {
+      "libroId": 14,
+      "titulo": "Charlie y la fábrica de chocolate",
+      "autor": "Roald Dahl",
+      "unidades": 2,
+      "ingresos": 27600
+    },
+    {
+      "libroId": 29,
+      "titulo": "One Piece Vol. 1",
+      "autor": "Eiichiro Oda",
+      "unidades": 2,
+      "ingresos": 19600
+    },
+    {
+      "libroId": 1,
+      "titulo": "Cien años de soledad",
+      "autor": "Gabriel García Márquez",
+      "unidades": 1,
+      "ingresos": 20800
+    },
+    {
+      "libroId": 19,
+      "titulo": "Sapiens: de animales a dioses",
+      "autor": "Yuval Noah Harari",
+      "unidades": 1,
+      "ingresos": 27800
+    }
+  ]
+}

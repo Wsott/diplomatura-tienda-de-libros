@@ -1,0 +1,19 @@
+[
+  {
+    "id": 1,
+    "usuarioId": 6,
+    "items": [
+      {
+        "libroId": 3,
+        "cantidad": 1,
+        "precioUnitario": 15200
+      },
+      {
+        "libroId": 16,
+        "cantidad": 2,
+        "precioUnitario": 12900
+      }
+    ],
+    "codigoDescuento": null
+  }
+]

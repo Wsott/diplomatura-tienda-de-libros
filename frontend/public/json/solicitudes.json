@@ -1,0 +1,133 @@
+[
+  {
+    "id": 1,
+    "numero": "S-0001",
+    "pedidoId": 1001,
+    "usuarioId": 6,
+    "tipo": "reclamo",
+    "items": [
+      {
+        "libroId": 8,
+        "cantidad": 1
+      }
+    ],
+    "motivo": "producto_danado",
+    "mensaje": "Uno de los ejemplares llegó con la tapa doblada.",
+    "adjuntos": [
+      "https://placehold.co/600x400?text=Foto+1"
+    ],
+    "estado": "en_revision",
+    "resolucion": null,
+    "reingresarAStock": false,
+    "creadaPor": "cliente",
+    "seguimiento": [
+      {
+        "fecha": "2026-11-18T12:00:00Z",
+        "usuarioId": null,
+        "accion": "Solicitud enviada por el cliente",
+        "nota": null
+      },
+      {
+        "fecha": "2026-11-19T12:00:00Z",
+        "usuarioId": 4,
+        "accion": "Tomada para revisión",
+        "nota": "Se pidió foto adicional"
+      }
+    ],
+    "fecha": "2026-11-18T12:00:00Z"
+  },
+  {
+    "id": 2,
+    "numero": "S-0002",
+    "pedidoId": 1003,
+    "usuarioId": 7,
+    "tipo": "devolucion",
+    "items": [
+      {
+        "libroId": 23,
+        "cantidad": 1
+      }
+    ],
+    "motivo": "producto_equivocado",
+    "mensaje": "Pedí otra edición.",
+    "adjuntos": [],
+    "estado": "abierto",
+    "resolucion": null,
+    "reingresarAStock": false,
+    "creadaPor": "cliente",
+    "seguimiento": [
+      {
+        "fecha": "2026-11-20T12:00:00Z",
+        "usuarioId": null,
+        "accion": "Solicitud enviada por el cliente",
+        "nota": null
+      }
+    ],
+    "fecha": "2026-11-20T12:00:00Z"
+  },
+  {
+    "id": 3,
+    "numero": "S-0003",
+    "pedidoId": 1004,
+    "usuarioId": 8,
+    "tipo": "consulta",
+    "items": [],
+    "motivo": "consulta_general",
+    "mensaje": "¿Pueden retirar otra persona con mi DNI?",
+    "adjuntos": [],
+    "estado": "resuelto",
+    "resolucion": null,
+    "reingresarAStock": false,
+    "creadaPor": "cliente",
+    "seguimiento": [
+      {
+        "fecha": "2026-11-10T12:00:00Z",
+        "usuarioId": null,
+        "accion": "Solicitud enviada por el cliente",
+        "nota": null
+      },
+      {
+        "fecha": "2026-11-11T12:00:00Z",
+        "usuarioId": 4,
+        "accion": "Respondida por email",
+        "nota": null
+      }
+    ],
+    "fecha": "2026-11-10T12:00:00Z"
+  },
+  {
+    "id": 4,
+    "numero": "S-0004",
+    "pedidoId": 1002,
+    "usuarioId": 6,
+    "tipo": "devolucion",
+    "items": [
+      {
+        "libroId": 19,
+        "cantidad": 1
+      }
+    ],
+    "motivo": "producto_danado",
+    "mensaje": "Registrado por teléfono.",
+    "adjuntos": [],
+    "estado": "cerrado",
+    "resolucion": "reembolso",
+    "reingresarAStock": false,
+    "creadaPor": "personal",
+    "seguimiento": [
+      {
+        "fecha": "2026-11-02T12:00:00Z",
+        "usuarioId": 4,
+        "accion": "Devolución registrada",
+        "nota": null
+      },
+      {
+        "fecha": "2026-11-04T12:00:00Z",
+        "usuarioId": 4,
+        "accion": "Reembolso emitido",
+        "nota": "Producto descartado"
+      }
+    ],
+    "fecha": "2026-11-02T12:00:00Z"
+  }
+]

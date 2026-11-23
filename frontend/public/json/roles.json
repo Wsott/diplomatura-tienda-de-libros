@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "rol": "ventas",
+    "permisos": {
+      "catalogo.gestionar": true,
+      "stock.movimientos": false,
+      "deposito.consultar": true,
+      "pedidos.atender": true,
+      "reportes.ventas": false,
+      "gastos": false,
+      "usuarios.roles": false,
+      "promociones": false
+    }
+  },
+  {
+    "id": 2,
+    "rol": "deposito",
+    "permisos": {
+      "catalogo.gestionar": false,
+      "stock.movimientos": true,
+      "deposito.consultar": true,
+      "pedidos.atender": false,
+      "reportes.ventas": false,
+      "gastos": false,
+      "usuarios.roles": false,
+      "promociones": false
+    }
+  },
+  {
+    "id": 3,
+    "rol": "atencion",
+    "permisos": {
+      "catalogo.gestionar": false,
+      "stock.movimientos": false,
+      "deposito.consultar": true,
+      "pedidos.atender": true,
+      "reportes.ventas": false,
+      "gastos": false,
+      "usuarios.roles": false,
+      "promociones": false
+    }
+  },
+  {
+    "id": 4,
+    "rol": "admin",
+    "permisos": {
+      "catalogo.gestionar": true,
+      "stock.movimientos": true,
+      "deposito.consultar": true,
+      "pedidos.atender": true,
+      "reportes.ventas": true,
+      "gastos": true,
+      "usuarios.roles": true,
+      "promociones": true
+    }
+  }
+]

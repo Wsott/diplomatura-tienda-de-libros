@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nombre": "Marta",
+    "email": "marta@mail.test",
+    "asunto": "consulta_general",
+    "mensaje": "¿Hacen envíos al interior?",
+    "fecha": "2026-11-19T12:00:00Z",
+    "leido": true
+  },
+  {
+    "id": 2,
+    "nombre": "Pablo",
+    "email": "pablo@mail.test",
+    "asunto": "pedidos",
+    "mensaje": "¿Cuándo llega mi pedido?",
+    "fecha": "2026-11-21T12:00:00Z",
+    "leido": false
+  }
+]

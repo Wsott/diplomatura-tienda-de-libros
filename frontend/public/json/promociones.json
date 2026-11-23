@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "nombre": "Semana de la novela",
+    "tipo": "porcentaje",
+    "valor": 15,
+    "alcance": "categoria",
+    "libroIds": [],
+    "categoriaId": 1,
+    "fechaInicio": "2026-11-15",
+    "fechaFin": "2026-11-30",
+    "codigoCupon": null,
+    "estado": "activa"
+  },
+  {
+    "id": 2,
+    "nombre": "Verano con cómics",
+    "tipo": "monto_fijo",
+    "valor": 2000,
+    "alcance": "libros_seleccionados",
+    "libroIds": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "categoriaId": null,
+    "fechaInicio": "2026-12-15",
+    "fechaFin": "2027-01-31",
+    "codigoCupon": null,
+    "estado": "programada"
+  },
+  {
+    "id": 3,
+    "nombre": "Black Friday 2025",
+    "tipo": "porcentaje",
+    "valor": 20,
+    "alcance": "todo_el_catalogo",
+    "libroIds": [],
+    "categoriaId": null,
+    "fechaInicio": "2025-11-24",
+    "fechaFin": "2025-11-30",
+    "codigoCupon": "BLACK25",
+    "estado": "finalizada"
+  },
+  {
+    "id": 4,
+    "nombre": "Liquidación autoayuda",
+    "tipo": "monto_fijo",
+    "valor": 3000,
+    "alcance": "libros_seleccionados",
+    "libroIds": [
+      31,
+      32
+    ],
+    "categoriaId": null,
+    "fechaInicio": "2026-11-01",
+    "fechaFin": "2026-12-10",
+    "codigoCupon": null,
+    "estado": "activa"
+  }
+]

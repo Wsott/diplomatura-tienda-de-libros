@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "nombre": "Novela",
+    "imagenUrl": "https://placehold.co/400x250?text=Novela"
+  },
+  {
+    "id": 2,
+    "nombre": "Ciencia ficción",
+    "imagenUrl": "https://placehold.co/400x250?text=Ciencia+ficción"
+  },
+  {
+    "id": 3,
+    "nombre": "Infantil y juvenil",
+    "imagenUrl": "https://placehold.co/400x250?text=Infantil+y+juvenil"
+  },
+  {
+    "id": 4,
+    "nombre": "Historia",
+    "imagenUrl": "https://placehold.co/400x250?text=Historia"
+  },
+  {
+    "id": 5,
+    "nombre": "Técnicos y universitarios",
+    "imagenUrl": "https://placehold.co/400x250?text=Técnicos+y+universitarios"
+  },
+  {
+    "id": 6,
+    "nombre": "Poesía",
+    "imagenUrl": "https://placehold.co/400x250?text=Poesía"
+  },
+  {
+    "id": 7,
+    "nombre": "Cómics y manga",
+    "imagenUrl": "https://placehold.co/400x250?text=Cómics+y+manga"
+  },
+  {
+    "id": 8,
+    "nombre": "Autoayuda",
+    "imagenUrl": "https://placehold.co/400x250?text=Autoayuda"
+  }
+]

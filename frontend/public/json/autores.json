@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nombre": "Gabriel García Márquez"
+  },
+  {
+    "id": 2,
+    "nombre": "Jorge Luis Borges"
+  },
+  {
+    "id": 3,
+    "nombre": "Julio Cortázar"
+  },
+  {
+    "id": 4,
+    "nombre": "Ernesto Sábato"
+  },
+  {
+    "id": 5,
+    "nombre": "Isabel Allende"
+  },
+  {
+    "id": 6,
+    "nombre": "Ray Bradbury"
+  },
+  {
+    "id": 7,
+    "nombre": "Isaac Asimov"
+  },
+  {
+    "id": 8,
+    "nombre": "Frank Herbert"
+  },
+  {
+    "id": 9,
+    "nombre": "Roald Dahl"
+  },
+  {
+    "id": 10,
+    "nombre": "María Elena Walsh"
+  },
+  {
+    "id": 11,
+    "nombre": "Antoine de Saint-Exupéry"
+  },
+  {
+    "id": 12,
+    "nombre": "Eduardo Galeano"
+  },
+  {
+    "id": 13,
+    "nombre": "Yuval Noah Harari"
+  },
+  {
+    "id": 14,
+    "nombre": "Alfonsina Storni"
+  },
+  {
+    "id": 15,
+    "nombre": "Alejandra Pizarnik"
+  },
+  {
+    "id": 16,
+    "nombre": "Robert C. Martin"
+  },
+  {
+    "id": 17,
+    "nombre": "Brian Kernighan"
+  },
+  {
+    "id": 18,
+    "nombre": "Quino"
+  },
+  {
+    "id": 19,
+    "nombre": "Eiichiro Oda"
+  },
+  {
+    "id": 20,
+    "nombre": "James Clear"
+  }
+]

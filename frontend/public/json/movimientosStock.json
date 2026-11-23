@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "libroId": 11,
+    "tipo": "egreso",
+    "cantidad": 6,
+    "motivo": "venta",
+    "observaciones": "Carga manual",
+    "usuarioId": 3,
+    "fecha": "2026-11-08T12:00:00Z"
+  },
+  {
+    "id": 2,
+    "libroId": 15,
+    "tipo": "egreso",
+    "cantidad": 10,
+    "motivo": "venta",
+    "observaciones": "",
+    "usuarioId": 3,
+    "fecha": "2026-11-09T11:00:00Z"
+  },
+  {
+    "id": 3,
+    "libroId": 26,
+    "tipo": "ingreso",
+    "cantidad": 12,
+    "motivo": "compra_proveedor",
+    "observaciones": "",
+    "usuarioId": 3,
+    "fecha": "2026-11-10T10:00:00Z"
+  },
+  {
+    "id": 4,
+    "libroId": 32,
+    "tipo": "ingreso",
+    "cantidad": 6,
+    "motivo": "ajuste_inventario",
+    "observaciones": "Carga manual",
+    "usuarioId": 3,
+    "fecha": "2026-11-11T09:00:00Z"
+  },
+  {
+    "id": 5,
+    "libroId": 2,
+    "tipo": "ingreso",
+    "cantidad": 5,
+    "motivo": "devolucion_cliente",
+    "observaciones": "",
+    "usuarioId": 3,
+    "fecha": "2026-11-12T08:00:00Z"
+  },
+  {
+    "id": 6,
+    "libroId": 13,
+    "tipo": "egreso",
+    "cantidad": 12,
+    "motivo": "ajuste_inventario",
+    "observaciones": "",
+    "usuarioId": 3,
+    "fecha": "2026-11-13T07:00:00Z"
+  },
+  {
+    "id": 7,
+    "libroId": 29,
+    "tipo": "egreso",
+    "cantidad": 12,
+    "motivo": "merma",
+    "observaciones": "Carga manual",
+    "usuarioId": 3,
+    "fecha": "2026-11-14T06:00:00Z"
+  },
+  {
+    "id": 8,
+    "libroId": 6,
+    "tipo": "egreso",
+    "cantidad": 4,
+    "motivo": "venta",
+    "observaciones": "",
+    "usuarioId": 3,
+    "fecha": "2026-11-15T05:00:00Z"
+  },
+  {
+    "id": 9,
+    "libroId": 31,
+    "tipo": "ingreso",
+    "cantidad": 4,
+    "motivo": "devolucion_cliente",
+    "observaciones": "",
+    "usuarioId": 3,
+    "fecha": "2026-11-16T04:00:00Z"
+  },
+  {
+    "id": 10,
+    "libroId": 31,
+    "tipo": "ingreso",
+    "cantidad": 10,
+    "motivo": "ajuste_inventario",
+    "observaciones": "Carga manual",
+    "usuarioId": 3,
+    "fecha": "2026-11-17T03:00:00Z"
+  },
+  {
+    "id": 11,
+    "libroId": 31,
+    "tipo": "ingreso",
+    "cantidad": 11,
+    "motivo": "devolucion_cliente",
+    "observaciones": "",
+    "usuarioId": 3,
+    "fecha": "2026-11-18T02:00:00Z"
+  },
+  {
+    "id": 12,
+    "libroId": 8,
+    "tipo": "ingreso",
+    "cantidad": 7,
+    "motivo": "ajuste_inventario",
+    "observaciones": "",
+    "usuarioId": 3,
+    "fecha": "2026-11-19T01:00:00Z"
+  },
+  {
+    "id": 13,
+    "libroId": 31,
+    "tipo": "ingreso",
+    "cantidad": 3,
+    "motivo": "devolucion_cliente",
+    "observaciones": "Carga manual",
+    "usuarioId": 3,
+    "fecha": "2026-11-20T00:00:00Z"
+  },
+  {
+    "id": 14,
+    "libroId": 6,
+    "tipo": "egreso",
+    "cantidad": 12,
+    "motivo": "merma",
+    "observaciones": "",
+    "usuarioId": 3,
+    "fecha": "2026-11-20T23:00:00Z"
+  }
+]

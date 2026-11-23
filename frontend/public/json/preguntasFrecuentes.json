@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "pregunta": "¿Cómo hago un pedido?",
+    "respuesta": "Elegí tus libros, agregalos al carrito, completá tus datos y elegí entrega y forma de pago.",
+    "orden": 1
+  },
+  {
+    "id": 2,
+    "pregunta": "¿Qué medios de pago aceptan?",
+    "respuesta": "Tarjeta de crédito o débito, transferencia bancaria y efectivo al retirar.",
+    "orden": 2
+  },
+  {
+    "id": 3,
+    "pregunta": "¿Puedo retirar en el local?",
+    "respuesta": "Sí, el retiro en el local no tiene costo. Te avisamos cuando tu pedido esté listo.",
+    "orden": 3
+  },
+  {
+    "id": 4,
+    "pregunta": "¿Cómo reservo un libro en preventa?",
+    "respuesta": "Desde el detalle del libro, tocá «Reservar ejemplar». Te avisamos cuando llegue.",
+    "orden": 4
+  },
+  {
+    "id": 5,
+    "pregunta": "¿Cómo hago un cambio o una devolución?",
+    "respuesta": "Desde Mi cuenta > Pedido > «Consultar o reclamar por este pedido».",
+    "orden": 5
+  },
+  {
+    "id": 6,
+    "pregunta": "¿Cómo sigo mi pedido?",
+    "respuesta": "En Mi cuenta > Mis pedidos podés ver el estado y la última actualización.",
+    "orden": 6
+  }
+]
