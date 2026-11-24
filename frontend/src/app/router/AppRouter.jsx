@@ -1,3 +1,4 @@
+import PrivateCatalogoStock from "../../pages/private/PrivateCatalogoStock"
 import PrivateInicio from "../../pages/private/PrivateInicio"
 import PrivatePlaceholder from "../../pages/private/PrivatePlaceholder"
 import PrivateLayout from "../layout/PrivateLayout"
@@ -11,7 +12,8 @@ export default function AppRouter () {
             {/* <Route element = {<RequireAuth/>}> */}
                 <Route element = {<PrivateLayout/>}>
                     <Route path = {RUTAS.panelInicio} element = {<PrivateInicio/>}/>
-                    <Route path = {RUTAS.panelStock} element = {<PrivatePlaceholder/>}/>
+                    <Route path = {RUTAS.panelStock} element = {<PrivateCatalogoStock/>}/>
+                    <Route path = {`${RUTAS.panelStockEditar}/:id`} element = {<PrivatePlaceholder/>}/>
                     <Route path = {RUTAS.panelDeposito} element = {<PrivatePlaceholder/>}/>
                     <Route path = {RUTAS.panelPedidos} element = {<PrivatePlaceholder/>}/>
                     <Route path = {RUTAS.panelAdminReportes} element = {<PrivatePlaceholder/>}/>

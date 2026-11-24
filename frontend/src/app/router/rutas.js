@@ -2,6 +2,7 @@ export const RUTAS = {
     home: '/',
     panelInicio: '/panel',
     panelStock: '/panel/stock',
+    panelStockEditar: '/panel/stock/editar', // se usa con el id del libro: /panel/stock/editar/:id
     panelDeposito: '/panel/deposito',
     panelPedidos: '/panel/pedidos',
     panelAdminReportes: '/panel/admin/reportes',
