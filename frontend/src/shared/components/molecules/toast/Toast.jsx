@@ -29,7 +29,7 @@ export default function Toast ({ mensaje, tipo = 'success', onCerrar, duracion =
                 style={{ backgroundColor: esError ? 'var(--error)' : 'var(--okay)' }}
                 role={esError ? 'alert' : 'status'}
             >
-                <Heading clase='px-2 pt-1 mb-0' tamanho={5}>{tipo = 'error'? 'Error' : 'Ok'}</Heading>
+                <Heading clase='px-2 pt-1 mb-0' tamanho={5}>{esError ? 'Error' : 'Ok'}</Heading>
                 <div className="d-flex">
                     <div className="toast-body">{mensaje}</div>
                     <button type="button" className="btn-close btn-close-white me-2 m-auto" aria-label="Cerrar aviso" onClick={onCerrar} />

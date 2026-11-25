@@ -4,7 +4,7 @@ import Text from "../../../shared/components/atoms/text/Text";
 import MiniLibro from "../../../shared/components/molecules/miniLibro/MiniLibro";
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard";
 import { RUTAS } from "../../../app/router/rutas";
-import { useStockBajo } from "../hook/useStockBajo";
+import { useStockBajo } from "../hooks/useStockBajo";
 
 export default function PanelAlertasStock ({label = 'Reponer'}) {
     const { datos, cargando, error } = useStockBajo();
