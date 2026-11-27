@@ -4,7 +4,8 @@ import styles from './Tabla.module.css'
 // Tabla generica. No sabe de que son los datos:
 // - columnas: [{ titulo, clave? , render?(fila) }]. Si hay render se usa para armar la celda, si no se muestra fila[clave].
 // - filas: lista de datos.
-// - acciones: [{ texto, onClick(fila) }]. Cada una es un boton en la ultima columna.
+// - acciones: [{ texto, onClick(fila), visible?(fila) }]. Cada una es un boton en la ultima columna.
+//   Si hay `visible`, el boton solo aparece en las filas para las que devuelve true (ej. solo las activas).
 // - claveFila: campo que identifica cada fila (para el key de React).
 export default function Tabla({ columnas, filas, acciones = [], claveFila = 'id', vacio = 'No hay datos' }) {
     return (
@@ -30,8 +31,8 @@ export default function Tabla({ columnas, filas, acciones = [], claveFila = 'id'
                                 {acciones.length > 0 && (
                                     <td className="text-end py-3 px-3">
                                         <div className="d-flex justify-content-end gap-2">
-                                            {acciones.map(a => (
-                                                <Button key={a.texto} variante="light" onClick={() => a.onClick(fila)}>
+                                            {acciones.filter(a => !a.visible || a.visible(fila)).map(a => (
+                                                <Button key={a.texto} variante="light" clase={styles.accion} onClick={() => a.onClick(fila)}>
                                                     {a.texto}
                                                 </Button>
                                             ))}

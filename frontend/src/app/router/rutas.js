@@ -8,7 +8,9 @@ export const RUTAS = {
     panelAdminReportes: '/panel/admin/reportes',
     panelAdminGastos: '/panel/admin/gastos',
     panelAdminRoles: '/panel/admin/roles',
-    panelAdminPromociones: '/panel/admin/promociones'
+    panelAdminPromociones: '/panel/admin/promociones',
+    panelAdminPromocionesNueva: '/panel/admin/promociones/nueva', // formulario de alta
+    panelAdminPromocionesEditar: '/panel/admin/promociones/editar' // formulario de edicion, se usa con el id:/panel/admin/promociones/editar/:id
 }
 
 export const MENU_PANEL = [
