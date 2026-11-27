@@ -30,8 +30,8 @@ export default function CatalogoStock () {
     // Mientras llegan las categorias el select solo tiene 'Todas'
     const campos = [
         { id: 'fil-busqueda',  nombre: 'busqueda',  label: 'Buscar',    placeholder: 'Título o ISBN' },
-        { id: 'fil-categoria', nombre: 'categoria', label: 'Categoría', control: 'select', opcionesSelect: categorias ?? [TODAS_CATEGORIAS] },
-        { id: 'fil-estado',    nombre: 'estado',    label: 'Estado',    control: 'select', opcionesSelect: OPCIONES_ESTADO },
+        { id: 'fil-categoria', nombre: 'categoria', label: 'Categoría', tipo: 'select', opciones: categorias ?? [TODAS_CATEGORIAS] },
+        { id: 'fil-estado',    nombre: 'estado',    label: 'Estado',    tipo: 'select', opciones: OPCIONES_ESTADO },
     ];
 
     // Al buscar se aplican los filtros nuevos y se vuelve a la primera pagina

@@ -4,8 +4,8 @@ import FormField from "../../molecules/formField/FormField";
 
 // Barra de filtros generica. No sabe que se filtra: cada uso le dice que campos mostrar.
 // Se queda en shared porque no depende de ninguna feature.
-// - campos: lista de campos. Cada uno lleva las props de FormField (id, label, control, placeholder,
-//   opcionesSelect para los select...) y ademas:
+// - campos: lista de campos. Cada uno lleva las props de FormField (id, label, tipo, placeholder,
+//   opciones para los select y radio, minimo/maximo para fechas...) y ademas:
 //     nombre: clave con la que el valor sale en onBuscar (si no se pasa, se usa el id).
 // - etiquetaEnvio: texto del boton.
 // - onBuscar(valores): se llama al apretar el boton (o Enter) con un objeto { nombre: valor }.

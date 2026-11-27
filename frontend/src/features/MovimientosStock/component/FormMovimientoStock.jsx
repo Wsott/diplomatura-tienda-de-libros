@@ -1,6 +1,5 @@
 import { useState } from "react"
 import Button from "../../../shared/components/atoms/button/Button"
-import Radio from "../../../shared/components/atoms/radio/Radio"
 import FormField from "../../../shared/components/molecules/formField/FormField"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import Toast from "../../../shared/components/molecules/toast/Toast"
@@ -61,28 +60,28 @@ export default function FormMovimientoStock () {
         <PanelCard titulo="Movimiento de stock">
             <form onSubmit={enviar} noValidate>
                 <FormField
-                    id="mov-libro" name="libroId" label="Libro" control="select"
-                    opcionesSelect={opcionesLibros} value={valores.libroId} onChange={cambiar('libroId')}
+                    id="mov-libro" name="libroId" label="Libro" tipo="select"
+                    opciones={opcionesLibros} valor={valores.libroId} onChange={cambiar('libroId')}
                     error={errores.libroId} ayuda={libroElegido && `Stock actual: ${libroElegido.stock.actual}`}
                 />
 
-                <div className="d-flex gap-4 mb-3" role="radiogroup" aria-label="Tipo de movimiento">
-                    {Object.entries(TIPOS).map(([clave, texto]) => (
-                        <Radio key={clave} id={`mov-tipo-${clave}`} name="tipo" valor={clave} texto={texto} marcado={valores.tipo === clave} onChange={() => cambiarTipo(clave)} />
-                    ))}
-                </div>
+                <FormField
+                    id="mov-tipo" name="tipo" label="Tipo de movimiento" tipo="radio"
+                    opciones={Object.entries(TIPOS).map(([valor, etiqueta]) => ({ valor, etiqueta }))}
+                    valor={valores.tipo} onChange={(evento) => cambiarTipo(evento.target.value)}
+                />
 
                 <FormField
-                    id="mov-cantidad" name="cantidad" label="Cantidad" tipo="number" placeholder="0" min="1" step="1"
-                    value={valores.cantidad} onChange={cambiar('cantidad')} error={errores.cantidad}
+                    id="mov-cantidad" name="cantidad" label="Cantidad" tipo="number" placeholder="0" minimo="1" step="1"
+                    valor={valores.cantidad} onChange={cambiar('cantidad')} error={errores.cantidad}
                 />
                 <FormField
-                    id="mov-motivo" name="motivo" label="Motivo" control="select"
-                    opcionesSelect={motivosPara(valores.tipo)} value={valores.motivo} onChange={cambiar('motivo')}
+                    id="mov-motivo" name="motivo" label="Motivo" tipo="select"
+                    opciones={motivosPara(valores.tipo)} valor={valores.motivo} onChange={cambiar('motivo')}
                 />
                 <FormField
-                    id="mov-observaciones" name="observaciones" label="Observaciones" control="textarea" placeholder="Opcional"
-                    value={valores.observaciones} onChange={cambiar('observaciones')}
+                    id="mov-observaciones" name="observaciones" label="Observaciones" tipo="textarea" placeholder="Opcional"
+                    valor={valores.observaciones} onChange={cambiar('observaciones')}
                 />
 
                 <Button type="submit" anchoCompleto disabled={enviando}>Registrar movimiento</Button>
