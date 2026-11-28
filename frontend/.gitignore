@@ -24,3 +24,4 @@ dist-ssr
 *.sw?
 
 frontend/src/app/main.jsx
+docs/*
