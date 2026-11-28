@@ -4,7 +4,7 @@ import Text from "../../../shared/components/atoms/text/Text"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import { RUTAS } from "../../../app/router/rutas"
 import { textoEstado, tipoBadgeEstado } from "../utils/estadoPedido"
-import { formatoPesos } from "../utils/formato"
+import { formatoPesos } from "../../../shared/utils/formato"
 
 // Panel con la informacion basica del pedido elegido en la tabla.
 // - pedido: el pedido seleccionado (una fila de obtenerPedidos), o null si todavia no se eligio ninguno.

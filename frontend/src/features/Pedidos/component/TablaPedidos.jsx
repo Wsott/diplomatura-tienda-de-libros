@@ -1,10 +1,8 @@
 import Badge from "../../../shared/components/atoms/badge/Badge"
-import Text from "../../../shared/components/atoms/text/Text"
-import Paginacion from "../../../shared/components/molecules/paginacion/Paginacion"
-import Tabla from "../../../shared/components/molecules/tabla/Tabla"
+import TablaPaginada from "../../../shared/components/molecules/tablaPaginada/TablaPaginada"
+import { formatoFecha, formatoPesos } from "../../../shared/utils/formato"
 import { usePedidos } from "../hooks/usePedidos"
 import { textoEstado, tipoBadgeEstado } from "../utils/estadoPedido"
-import { formatoFecha, formatoPesos } from "../utils/formato"
 
 // Tabla de pedidos con su paginado. No guarda nada: el estado de la consulta lo maneja quien la usa.
 // - filtros: { busqueda, estado, desde } ya aplicados.
@@ -22,18 +20,10 @@ export default function TablaPedidos ({ filtros, pagina, onCambiarPagina, selecc
         { titulo: 'Total',     render: p => <span className="text-nowrap">{formatoPesos(p.resumen.total)}</span> },
     ];
 
-    // Solo la primera carga reemplaza a la tabla; despues se conserva la pagina anterior hasta que llega la nueva
-    if (error) return <Text clase="mb-3">Ocurrió un error al cargar los pedidos</Text>;
-    if (!datos) return cargando ? <Text clase="mb-3">Cargando...</Text> : null;
-
     return (
-        <>
-            <Tabla columnas={columnas} filas={datos.filas} onClickFila={onSeleccionar}
-                claseFila={p => (p.id === seleccionadoId ? 'table-active' : '')}
-                vacio="No hay pedidos que coincidan con la búsqueda" />
-            <div className="mt-3">
-                <Paginacion pagina={datos.pagina} totalPaginas={datos.totalPaginas} onCambiar={onCambiarPagina} />
-            </div>
-        </>
+        <TablaPaginada datos={datos} cargando={cargando} error={error} textoError="Ocurrió un error al cargar los pedidos"
+            columnas={columnas} onClickFila={onSeleccionar} onCambiarPagina={onCambiarPagina}
+            claseFila={p => (p.id === seleccionadoId ? 'table-active' : '')}
+            vacio="No hay pedidos que coincidan con la búsqueda" />
     )
 }

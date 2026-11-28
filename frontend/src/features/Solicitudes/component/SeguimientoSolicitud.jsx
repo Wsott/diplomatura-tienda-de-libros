@@ -2,7 +2,7 @@ import { useState } from "react"
 import Button from "../../../shared/components/atoms/button/Button"
 import FormField from "../../../shared/components/molecules/formField/FormField"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
-import { formatoFechaHora } from "../../Pedidos/utils/formato"
+import { formatoFechaHora } from "../../../shared/utils/formato"
 import { agregarNotaSolicitud } from "../api/solicitudesApi"
 
 // Tarjeta "Seguimiento": historial de acciones de la solicitud (la mas reciente arriba) y un campo para agregar notas.

@@ -1,8 +1,10 @@
-import { guardarCambiosPedido, leerCambiosPedidos } from '../../../shared/api/pedidosLocal';
+import { repoPedidos } from '../../../shared/api/repositorios';
 import { obtenerLibrosConStock } from '../../../shared/api/librosConStock';
 import { registrarMovimiento } from '../../MovimientosStock/api/movimientosStockApi';
 import { siguienteEstado } from '../utils/estadoPedido';
 import { primerError, validarEnvio, validarMensaje } from '../utils/validarEtapa';
+import { normalizar } from '../../../shared/utils/texto';
+import { paginar } from '../../../shared/utils/paginar';
 
 // Cantidad de pedidos por pagina
 export const POR_PAGINA = 6;
@@ -13,7 +15,8 @@ export const TODOS_LOS_ESTADOS = '';
 // Usuario que figura en los cambios de estado. Todavia no hay login: es el de los datos de ejemplo (usuarios.json).
 const USUARIO_ID = 4;
 
-// Pide un json de public/json. Cuando exista el backend, solo hay que cambiar estas llamadas.
+// Pide un json de public/json (hoy solo la sucursal, que es un dato fijo y no se edita).
+// Cuando exista el backend, solo hay que cambiar esta llamada.
 async function pedirJson (nombre) {
     const respuesta = await fetch(`/json/${nombre}.json`);
     if (!respuesta.ok) throw new Error(`No se pudo cargar ${nombre}`);
@@ -25,31 +28,16 @@ function errorDeValidacion (errores, codigo) {
     return Object.assign(new Error(primerError(errores)), { errores, codigo });
 }
 
-// Junta un pedido del json con los cambios hechos desde la app (estado, pago, historial, envio, mensajes, stock).
-// Devuelve el pedido ya al dia, con `cliente` (nombre completo) y `envio`, `mensajes` y `stockReservado` siempre presentes.
-function aplicarCambios (pedido, cambios = {}) {
-    return {
-        ...pedido,
-        cliente: { ...pedido.contacto, nombreCompleto: `${pedido.contacto.nombre} ${pedido.contacto.apellido}` },
-        estado: cambios.estado ?? pedido.estado,
-        pago: { ...pedido.pago, estado: cambios.pagoEstado ?? pedido.pago.estado },
-        historialEstados: [...pedido.historialEstados, ...(cambios.historial ?? [])],
-        envio: cambios.envio ?? pedido.envio ?? null,
-        mensajes: cambios.mensajes ?? [],
-        stockReservado: cambios.stockReservado ?? false,
-        ultimaActualizacion: cambios.ultimaActualizacion ?? pedido.ultimaActualizacion,
-    };
-}
+// Agrega al pedido guardado el nombre completo del cliente (`cliente`), que no se guarda: se calcula al mostrar.
+const conCliente = (pedido) => ({
+    ...pedido,
+    cliente: { ...pedido.contacto, nombreCompleto: `${pedido.contacto.nombre} ${pedido.contacto.apellido}` },
+});
 
-// Todos los pedidos al dia (los del json con los cambios locales aplicados). Solo se usa adentro de este archivo.
+// Todos los pedidos vigentes (los eliminados no estan), con `cliente`. Solo se usa adentro de este archivo.
 async function pedirTodosLosPedidos () {
-    const cambios = leerCambiosPedidos();
-    const pedidos = await pedirJson('pedidos');
-    return pedidos.map(p => aplicarCambios(p, cambios[p.id]));
+    return (await repoPedidos.listar()).map(conCliente);
 }
-
-// Deja un texto en minusculas y sin tildes, para buscar sin que importen mayusculas ni acentos
-const normalizar = (texto) => String(texto).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 // Una pagina de pedidos, el mas reciente primero.
 // Recibe { busqueda, estado, desde, pagina, porPagina }:
@@ -67,12 +55,7 @@ export async function obtenerPedidos ({ busqueda = '', estado = TODOS_LOS_ESTADO
         .filter(p => !texto || String(p.id).includes(texto) || normalizar(p.cliente.nombreCompleto).includes(texto))
         .sort((a, b) => b.fecha.localeCompare(a.fecha) || b.id - a.id);
 
-    const total = lista.length;
-    const totalPaginas = Math.max(1, Math.ceil(total / porPagina));
-    const paginaActual = Math.min(Math.max(1, pagina), totalPaginas);
-    const desdeFila = (paginaActual - 1) * porPagina;
-
-    return { filas: lista.slice(desdeFila, desdeFila + porPagina), total, pagina: paginaActual, totalPaginas };
+    return paginar(lista, pagina, porPagina);
 }
 
 // Un pedido por su id, o undefined si no existe. Ademas de los datos del pedido trae `stock`:
@@ -114,9 +97,6 @@ async function buscarPedido (id) {
     return pedido;
 }
 
-// Cambios que ya tiene guardados el pedido (o un objeto vacio)
-const cambiosDe = (id) => leerCambiosPedidos()[id] ?? {};
-
 // Pasa el pedido a la etapa siguiente. Solo se avanza, nunca se vuelve atras. Recibe el id y los datos de la etapa:
 // - { confirmarPago: true } al pasar de Pendiente a Recibido, si el pago todavia no figura como pagado.
 // - { mensajeRetiro } al pasar de En preparacion a Listo para retirar (retiro en sucursal): texto para el cliente.
@@ -130,14 +110,14 @@ export async function completarEtapa (id, datos = {}) {
     const siguiente = siguienteEstado(pedido.estado);
     if (!siguiente) throw new Error('El pedido ya está en la última etapa');
 
-    const previos = cambiosDe(id);
-    const nuevos = { ...previos, estado: siguiente, ultimaActualizacion: new Date().toISOString() };
+    // Campos del pedido que cambian al avanzar de etapa (se guardan directo sobre el pedido)
+    const cambios = { estado: siguiente, ultimaActualizacion: new Date().toISOString() };
     let nota;
 
     if (pedido.estado === 'pendiente' && pedido.pago.estado !== 'pagado') {
         // Sin pago confirmado no se puede pasar a Recibido
         if (!datos.confirmarPago) throw errorDeValidacion({ pago: 'Confirmá el pago para poder continuar' });
-        nuevos.pagoEstado = 'pagado';
+        cambios.pago = { ...pedido.pago, estado: 'pagado' };
         nota = 'Pago confirmado';
     }
 
@@ -164,23 +144,23 @@ export async function completarEtapa (id, datos = {}) {
                     observaciones: `Reserva del pedido N° ${pedido.id}`,
                 });
             }
-            nuevos.stockReservado = true;
+            cambios.stockReservado = true;
         }
 
         if (esRetiro) {
-            nuevos.mensajes = [...(previos.mensajes ?? []), { id: Date.now(), tipo: 'retiro', texto: datos.mensajeRetiro.trim(), fecha: new Date().toISOString(), usuarioId: USUARIO_ID }];
+            cambios.mensajes = [...pedido.mensajes, { id: Date.now(), tipo: 'retiro', texto: datos.mensajeRetiro.trim(), fecha: new Date().toISOString(), usuarioId: USUARIO_ID }];
         } else {
-            nuevos.envio = {
+            cambios.envio = {
                 empresa: datos.envio.empresa.trim(),
                 codigoSeguimiento: datos.envio.codigoSeguimiento.trim(),
                 fechaEstimada: datos.envio.fechaEstimada || null,
             };
-            nota = `Enviado con ${nuevos.envio.empresa} (seguimiento ${nuevos.envio.codigoSeguimiento})`;
+            nota = `Enviado con ${cambios.envio.empresa} (seguimiento ${cambios.envio.codigoSeguimiento})`;
         }
     }
 
-    nuevos.historial = [...(previos.historial ?? []), entradaHistorial(siguiente, nota)];
-    guardarCambiosPedido(id, nuevos);
+    cambios.historialEstados = [...pedido.historialEstados, entradaHistorial(siguiente, nota)];
+    await repoPedidos.actualizar(id, cambios);
     return obtenerPedido(id);
 }
 
@@ -188,11 +168,10 @@ export async function completarEtapa (id, datos = {}) {
 // { tipo: 'reemplazo' | 'descuento', texto }. El pedido sigue en la misma etapa.
 // Lanza un Error si el texto es muy corto. Todavia no se manda por mail: queda registrado en el pedido.
 export async function enviarMensajeCliente (id, { tipo, texto }) {
-    await buscarPedido(id);
+    const pedido = await buscarPedido(id);
     const errores = validarMensaje(texto);
     if (Object.keys(errores).length) throw errorDeValidacion(errores);
 
-    const previos = cambiosDe(id);
     const mensaje = { id: Date.now(), tipo, texto: texto.trim(), fecha: new Date().toISOString(), usuarioId: USUARIO_ID };
-    guardarCambiosPedido(id, { ...previos, mensajes: [...(previos.mensajes ?? []), mensaje], ultimaActualizacion: mensaje.fecha });
+    await repoPedidos.actualizar(id, { mensajes: [...pedido.mensajes, mensaje], ultimaActualizacion: mensaje.fecha });
 }

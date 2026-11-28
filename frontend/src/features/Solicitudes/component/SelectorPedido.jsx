@@ -3,7 +3,7 @@ import Badge from "../../../shared/components/atoms/badge/Badge"
 import Button from "../../../shared/components/atoms/button/Button"
 import FormField from "../../../shared/components/molecules/formField/FormField"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
-import { formatoFecha } from "../../Pedidos/utils/formato"
+import { formatoFecha } from "../../../shared/utils/formato"
 import { textoEstado, tipoBadgeEstado } from "../../Pedidos/utils/estadoPedido"
 import { buscarPedidosEntregados } from "../api/solicitudesApi"
 

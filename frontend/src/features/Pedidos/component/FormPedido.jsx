@@ -1,8 +1,7 @@
-import { useState } from "react"
 import Button from "../../../shared/components/atoms/button/Button"
 import Text from "../../../shared/components/atoms/text/Text"
 import PageHeader from "../../../shared/components/molecules/pageHeader/PageHeader"
-import Toast from "../../../shared/components/molecules/toast/Toast"
+import { useAviso } from "../../../shared/hooks/useAviso"
 import { RUTAS } from "../../../app/router/rutas"
 import { usePedido } from "../hooks/usePedidos"
 import DatosPedido from "./DatosPedido"
@@ -15,9 +14,7 @@ import HistorialPedido from "./HistorialPedido"
 // Guarda el aviso (Toast) que se muestra al completar una etapa o dejar un mensaje.
 export default function FormPedido ({ id }) {
     const { datos: pedido, cargando, error } = usePedido(id);
-    const [aviso, setAviso] = useState(null); // { id, tipo, mensaje } del Toast que se esta mostrando, o null
-
-    const mostrarAviso = (tipo, mensaje) => setAviso({ id: Date.now(), tipo, mensaje }); // el id nuevo reinicia el Toast
+    const { mostrarAviso, avisoToast } = useAviso();
 
     const volver = <Button variante="outline" url={RUTAS.panelPedidos}>Volver a pedidos</Button>;
 
@@ -44,7 +41,7 @@ export default function FormPedido ({ id }) {
                 </div>
             </div>
 
-            {aviso && <Toast key={aviso.id} tipo={aviso.tipo} mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
+            {avisoToast}
         </>
     )
 }

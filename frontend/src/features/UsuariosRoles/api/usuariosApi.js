@@ -1,7 +1,8 @@
-import { guardarUsuarioCreado, guardarUsuarioEditado, leerUsuariosCreados, leerUsuariosEditados } from '../../../shared/api/usuariosLocal';
+import { repoRoles, repoUsuarios } from '../../../shared/api/repositorios';
 import { ROLES, claveDeEstadoUsuario, claveDeRol } from '../utils/roles';
-import { normalizar } from '../utils/texto';
+import { normalizar } from '../../../shared/utils/texto';
 import { validarUsuario } from '../utils/validarUsuario';
+import { paginar } from '../../../shared/utils/paginar';
 
 // Opciones "sin filtro" de los selects. El componente y la api comparten estos valores.
 export const TODOS_ROLES = 'Todos';
@@ -10,29 +11,9 @@ export const TODOS_ESTADOS_USUARIO = 'Todos';
 // Cantidad de usuarios por pagina
 export const POR_PAGINA = 5;
 
-// Pide un json de public/json y lo devuelve ya convertido.
-// Cuando exista el backend, solo hay que cambiar esta funcion (y los filtros pasarian a ser parametros de la url).
-async function pedirJson (nombre) {
-    const respuesta = await fetch(`/json/${nombre}.json`);
-    if (!respuesta.ok) throw new Error(`No se pudo cargar ${nombre}`);
-    return respuesta.json();
-}
-
-// Pasa un usuario de usuarios.json a la forma que usa esta feature.
-// El json solo tiene un `rol` y no tiene usuario ni DNI: se arma la lista `roles`, el usuario sale del email y el DNI queda vacio.
-const normalizarUsuario = (u) => ({
-    ...u,
-    username: u.username ?? u.email.split('@')[0],
-    dni: u.dni ?? '',
-    roles: u.roles ?? [u.rol],
-});
-
-// Todos los usuarios (internos y clientes), con las ediciones aplicadas y con su contrasena. Solo se usa adentro de este archivo.
-async function pedirTodosLosUsuarios () {
-    const editados = leerUsuariosEditados();
-    const base = (await pedirJson('usuarios')).map(normalizarUsuario);
-    return [...base, ...leerUsuariosCreados()].map(u => editados[u.id] ?? u);
-}
+// Todos los usuarios (internos y clientes) vigentes, con su contrasena. Solo se usa adentro de este archivo.
+// Cuando exista el backend, los filtros pasarian a ser parametros de la url.
+const pedirTodosLosUsuarios = () => repoUsuarios.listar();
 
 // Un usuario es interno si tiene al menos uno de los roles de ROLES (los clientes tienen el rol 'cliente').
 const esInterno = (u) => u.roles.some(r => r in ROLES);
@@ -61,12 +42,7 @@ export async function obtenerUsuarios ({ busqueda = '', rol = TODOS_ROLES, estad
         .filter(u => !claveEstado || u.activo === (claveEstado === 'activo'))
         .map(u => ({ id: u.id, nombre: u.nombre, apellido: u.apellido, username: u.username, roles: u.roles.filter(r => r in ROLES), activo: u.activo }));
 
-    const total = filtrados.length;
-    const totalPaginas = Math.max(1, Math.ceil(total / porPagina));
-    const paginaActual = Math.min(Math.max(1, pagina), totalPaginas);
-    const desde = (paginaActual - 1) * porPagina;
-
-    return { filas: filtrados.slice(desde, desde + porPagina), total, pagina: paginaActual, totalPaginas };
+    return paginar(filtrados, pagina, porPagina);
 }
 
 // Un usuario interno completo (sin contrasena) para llenar el formulario, o undefined si no existe o no es interno.
@@ -80,7 +56,7 @@ export async function obtenerUsuario (id) {
 
 // Roles con sus permisos, tal como estan en roles.json: [{ id, rol, permisos: { 'clave.permiso': true | false } }].
 export async function obtenerRolesPermisos () {
-    return pedirJson('roles');
+    return repoRoles.listar();
 }
 
 // Revisa los datos contra los demas usuarios. Si hay problemas lanza un Error con `errores` ({ campo: mensaje });
@@ -113,14 +89,7 @@ export async function crearUsuario (datos) {
     const existentes = await pedirTodosLosUsuarios();
     validarODetener(datos, existentes, true);
 
-    const usuario = {
-        id: Math.max(0, ...existentes.map(u => u.id)) + 1,
-        ...armarUsuario(datos),
-        password: datos.password,
-        aceptoTerminos: true,
-        fechaAlta: new Date().toISOString(),
-    };
-    guardarUsuarioCreado(usuario);
+    const usuario = await repoUsuarios.crear({ ...armarUsuario(datos), password: datos.password });
     return sinPassword(usuario);
 }
 
@@ -134,14 +103,13 @@ export async function actualizarUsuario (id, datos) {
     if (!actual || !esInterno(actual)) throw new Error('El usuario no existe');
     validarODetener(datos, existentes.filter(u => u.id !== id), false); // sus propios datos no cuentan como repetidos
 
-    const usuario = { ...actual, ...armarUsuario(datos), password: datos.password || actual.password };
-    guardarUsuarioEditado(usuario);
+    const usuario = await repoUsuarios.actualizar(id, { ...armarUsuario(datos), password: datos.password || actual.password });
     return sinPassword(usuario);
 }
 
 // Activa o desactiva un usuario interno (`activo` = true / false). Lanza un Error si no existe.
 export async function cambiarEstadoUsuario (id, activo) {
-    const actual = (await pedirTodosLosUsuarios()).find(u => u.id === id);
+    const actual = await repoUsuarios.obtener(id);
     if (!actual || !esInterno(actual)) throw new Error('El usuario no existe');
-    guardarUsuarioEditado({ ...actual, activo });
+    await repoUsuarios.actualizar(id, { activo });
 }

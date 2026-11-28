@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useAsync } from '../../../shared/hooks/useAsync';
-import { useVersionPromociones } from '../../../shared/api/promocionesLocal';
+import { useVersionPromociones } from '../../../shared/api/repositorios';
 import { obtenerPromociones } from '../api/promocionesApi';
 
 // Una pagina de promociones segun los filtros. Devuelve { datos, cargando, error }.

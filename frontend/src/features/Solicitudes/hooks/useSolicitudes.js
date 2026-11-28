@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useAsync } from '../../../shared/hooks/useAsync';
-import { useVersionSolicitudes } from '../../../shared/api/solicitudesLocal';
+import { useVersionSolicitudes } from '../../../shared/api/repositorios';
 import { obtenerPedidoParaSolicitud, obtenerSolicitud, obtenerSolicitudes } from '../api/solicitudesApi';
 
 // Hooks de la feature. Se arman con useCallback: solo se vuelve a pedir cuando cambian los filtros o la pagina,

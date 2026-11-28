@@ -1,4 +1,5 @@
 import Text from "../../../shared/components/atoms/text/Text"
+import EstadoCarga from "../../../shared/components/molecules/estadoCarga/EstadoCarga"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import Tabla from "../../../shared/components/molecules/tabla/Tabla"
 import { useRolesPermisos } from "../hooks/useUsuarios"
@@ -23,8 +24,7 @@ export default function MatrizPermisos () {
 
     return (
         <PanelCard titulo="Permisos por rol">
-            {error && <Text>Ocurrió un error al cargar los permisos</Text>}
-            {!error && cargando && <Text>Cargando...</Text>}
+            <EstadoCarga datos={roles} cargando={cargando} error={error} textoError="Ocurrió un error al cargar los permisos" clase="" />
             {!error && roles && <Tabla columnas={columnas} filas={filas} claveFila="clave" />}
             <Text secundario pequenho clase="mt-3">Matriz de ejemplo: a confirmar con el equipo y validar siempre en el backend.</Text>
         </PanelCard>

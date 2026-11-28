@@ -1,6 +1,7 @@
-import { guardarGastoCreado, guardarGastoEditado, guardarGastoEliminado, leerGastosCreados, leerGastosEditados, leerGastosEliminados } from '../../../shared/api/gastosLocal';
+import { repoGastos } from '../../../shared/api/repositorios';
 import { claveDeCategoria } from '../utils/categorias';
 import { validarGasto } from '../utils/validarGasto';
+import { paginar } from '../../../shared/utils/paginar';
 
 // Opcion "sin filtro" del select de categoria. El componente y la api comparten este valor.
 export const TODAS_CATEGORIAS_GASTO = 'Todas';
@@ -11,23 +12,9 @@ export const POR_PAGINA = 5;
 // Usuario que figura en los gastos nuevos. Todavia no hay login: es el de los datos de ejemplo (usuarios.json).
 const USUARIO_ID = 1;
 
-// Pide gastos.json. Cuando exista el backend, solo hay que cambiar esta funcion
-// (y los filtros pasarian a ser parametros de la url).
-async function pedirJson () {
-    const respuesta = await fetch('/json/gastos.json');
-    if (!respuesta.ok) throw new Error('No se pudieron cargar los gastos');
-    return respuesta.json();
-}
-
-// Todos los gastos vigentes: los del json y los creados en la app, con las ediciones aplicadas y sin los eliminados.
-// Solo se usa adentro de este archivo.
-async function pedirTodosLosGastos () {
-    const editados = leerGastosEditados();
-    const eliminados = leerGastosEliminados();
-    return [...await pedirJson(), ...leerGastosCreados()]
-        .filter(g => !eliminados.includes(g.id))
-        .map(g => editados[g.id] ?? g);
-}
+// Todos los gastos vigentes (los eliminados no estan). Solo se usa adentro de este archivo.
+// Cuando exista el backend, los filtros pasarian a ser parametros de la url.
+const pedirTodosLosGastos = () => repoGastos.listar();
 
 // Deja solo los gastos que cumplen los filtros { desde, hasta, categoria } (ver obtenerGastos).
 function filtrar (gastos, { desde = '', hasta = '', categoria = TODAS_CATEGORIAS_GASTO }) {
@@ -50,12 +37,7 @@ export async function obtenerGastos ({ pagina = 1, porPagina = POR_PAGINA, ...fi
         .sort((a, b) => b.fecha.localeCompare(a.fecha) || b.id - a.id)
         .map(g => ({ id: g.id, fecha: g.fecha, categoria: g.categoria, monto: g.monto, descripcion: g.descripcion, comprobanteNombre: g.comprobanteNombre ?? null }));
 
-    const total = lista.length;
-    const totalPaginas = Math.max(1, Math.ceil(total / porPagina));
-    const paginaActual = Math.min(Math.max(1, pagina), totalPaginas);
-    const desdeFila = (paginaActual - 1) * porPagina;
-
-    return { filas: lista.slice(desdeFila, desdeFila + porPagina), total, pagina: paginaActual, totalPaginas };
+    return paginar(lista, pagina, porPagina);
 }
 
 // Un gasto por su id (con el mismo formato que las filas de obtenerGastos), o undefined si no existe.
@@ -110,29 +92,19 @@ function armarGasto (datos) {
 // - Si todo esta bien lo guarda (con id y usuario) y lo devuelve.
 export async function crearGasto (datos) {
     validarODetener(datos);
-    const existentes = [...await pedirJson(), ...leerGastosCreados()];
-    const gasto = {
-        id: Math.max(0, ...existentes.map(g => g.id)) + 1,
-        ...armarGasto(datos),
-        usuarioId: USUARIO_ID,
-    };
-    guardarGastoCreado(gasto);
-    return gasto;
+    return repoGastos.crear({ ...armarGasto(datos), usuarioId: USUARIO_ID });
 }
 
 // Guarda los cambios de un gasto. Recibe su `id` y los datos del formulario (los mismos que crearGasto).
 // Lanza un Error si no existe o si los datos no son validos (con `errores`). Devuelve el gasto guardado.
 export async function actualizarGasto (id, datos) {
-    const actual = (await pedirTodosLosGastos()).find(g => g.id === id);
-    if (!actual) throw new Error('El gasto no existe');
+    if (!(await repoGastos.obtener(id))) throw new Error('El gasto no existe');
     validarODetener(datos);
-    const gasto = { ...actual, ...armarGasto(datos) };
-    guardarGastoEditado(gasto);
-    return gasto;
+    return repoGastos.actualizar(id, armarGasto(datos));
 }
 
-// Elimina un gasto. Lanza un Error si no existe.
+// Elimina un gasto (borrado logico: queda guardado con `eliminado: true`). Lanza un Error si no existe.
 export async function eliminarGasto (id) {
-    if (!(await pedirTodosLosGastos()).some(g => g.id === id)) throw new Error('El gasto no existe');
-    guardarGastoEliminado(id);
+    if (!(await repoGastos.obtener(id))) throw new Error('El gasto no existe');
+    await repoGastos.eliminar(id); // borrado logico
 }

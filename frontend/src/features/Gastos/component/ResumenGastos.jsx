@@ -1,5 +1,5 @@
 import KpiCard from "../../../shared/components/molecules/kpicard/KpiCard"
-import { formatoPesos } from "../utils/formato"
+import { formatoPesos } from "../../../shared/utils/formato"
 
 // Tarjeta con el resumen de los gastos filtrados: total del periodo.
 // - resumen: { total }, o null mientras carga (ver useResumenGastos).

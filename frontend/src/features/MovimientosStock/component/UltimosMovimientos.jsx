@@ -1,5 +1,6 @@
 import Badge from "../../../shared/components/atoms/badge/Badge"
 import Text from "../../../shared/components/atoms/text/Text"
+import EstadoCarga from "../../../shared/components/molecules/estadoCarga/EstadoCarga"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import { useUltimosMovimientos } from "../hooks/useMovimientosStock"
 import { TIPOS } from "../utils/motivos"
@@ -14,8 +15,7 @@ export default function UltimosMovimientos () {
 
     return (
         <PanelCard titulo="Últimos movimientos">
-            {error && <Text>Ocurrió un error al cargar los movimientos</Text>}
-            {!error && !datos && cargando && <Text>Cargando...</Text>}
+            <EstadoCarga datos={datos} cargando={cargando} error={error} textoError="Ocurrió un error al cargar los movimientos" clase="" />
             {datos && datos.length === 0 && <Text secundario>Todavía no hay movimientos</Text>}
             {datos && datos.map(m => (
                 <div key={m.id} className="d-flex align-items-center gap-2 py-2">

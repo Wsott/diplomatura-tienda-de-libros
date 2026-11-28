@@ -4,7 +4,7 @@ import FormField from "../../../shared/components/molecules/formField/FormField"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import { actualizarGasto, crearGasto } from "../api/gastosApi"
 import { CATEGORIAS_GASTO } from "../utils/categorias"
-import { hoyISO } from "../utils/formato"
+import { hoyISO } from "../../../shared/utils/formato"
 
 // Opciones del select de categoria: { valor, etiqueta } para cada una
 const OPCIONES_CATEGORIA = Object.entries(CATEGORIAS_GASTO).map(([valor, { texto }]) => ({ valor, etiqueta: texto }));

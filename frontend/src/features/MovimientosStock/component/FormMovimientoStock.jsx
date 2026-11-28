@@ -2,7 +2,7 @@ import { useState } from "react"
 import Button from "../../../shared/components/atoms/button/Button"
 import FormField from "../../../shared/components/molecules/formField/FormField"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
-import Toast from "../../../shared/components/molecules/toast/Toast"
+import { useAviso } from "../../../shared/hooks/useAviso"
 import { registrarMovimiento } from "../api/movimientosStockApi"
 import { useLibrosConStock } from "../hooks/useMovimientosStock"
 import { TIPOS, motivosPara } from "../utils/motivos"
@@ -11,13 +11,13 @@ import { TIPOS, motivosPara } from "../utils/motivos"
 const VALORES_INICIALES = { libroId: '', tipo: 'ingreso', cantidad: '', motivo: 'compra_proveedor', observaciones: '' };
 
 // Formulario "Movimiento de stock": registra un ingreso o un egreso de un libro.
-// Al registrar, el stock de la tabla y la lista de ultimos movimientos se actualizan solos (ver movimientosLocal.js).
+// Al registrar, el stock de la tabla y la lista de ultimos movimientos se actualizan solos (ver shared/api/repositorios.js).
 // El resultado (bien o mal) se avisa con un Toast.
 export default function FormMovimientoStock () {
     const [valores, setValores] = useState(VALORES_INICIALES);
     const [errores, setErrores] = useState({}); // un mensaje por campo con problema: { libroId?, cantidad? }
     const [enviando, setEnviando] = useState(false);
-    const [aviso, setAviso] = useState(null); // { id, tipo, mensaje } del Toast que se esta mostrando, o null
+    const { mostrarAviso, avisoToast } = useAviso();
     const { datos: libros } = useLibrosConStock();
 
     // Opciones del select de libros: la primera es el "no elegido"
@@ -37,8 +37,6 @@ export default function FormMovimientoStock () {
     const cambiarTipo = (tipo) => {
         setValores(anteriores => ({ ...anteriores, tipo, motivo: motivosPara(tipo)[0].valor }));
     };
-
-    const mostrarAviso = (tipo, mensaje) => setAviso({ id: Date.now(), tipo, mensaje }); // el id nuevo reinicia el Toast
 
     const enviar = async (evento) => {
         evento.preventDefault();
@@ -87,7 +85,7 @@ export default function FormMovimientoStock () {
                 <Button type="submit" anchoCompleto disabled={enviando}>Registrar movimiento</Button>
             </form>
 
-            {aviso && <Toast key={aviso.id} tipo={aviso.tipo} mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
+            {avisoToast}
         </PanelCard>
     )
 }

@@ -1,7 +1,7 @@
 import Heading from "../../../shared/components/atoms/heading/Heading"
 import Card from "../../../shared/components/atoms/card/Card"
 import Tabla from "../../../shared/components/molecules/tabla/Tabla"
-import { formatoPesos } from "../utils/formato"
+import { formatoPesos } from "../../../shared/utils/formato"
 
 // Tabla "Libros mas vendidos": posicion, libro, autor, unidades e ingresos.
 // - libros: [{ libroId, titulo, autor, unidades, ingresos }] ya ordenados de mas a menos vendido (viene del reporte).

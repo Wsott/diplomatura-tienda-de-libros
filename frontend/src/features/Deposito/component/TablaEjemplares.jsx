@@ -1,9 +1,7 @@
 import Badge from "../../../shared/components/atoms/badge/Badge"
-import Text from "../../../shared/components/atoms/text/Text"
 import MiniLibro from "../../../shared/components/molecules/miniLibro/MiniLibro"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
-import Paginacion from "../../../shared/components/molecules/paginacion/Paginacion"
-import Tabla from "../../../shared/components/molecules/tabla/Tabla"
+import TablaPaginada from "../../../shared/components/molecules/tablaPaginada/TablaPaginada"
 import { ESTADOS_STOCK } from "../../CatalogoStock/utils/estadoStock"
 import { TODAS_ZONAS } from "../api/depositoApi"
 import { useEjemplares } from "../hooks/useDeposito"
@@ -28,17 +26,9 @@ export default function TablaEjemplares ({ filtros, pagina, onCambiarPagina }) {
 
     return (
         <PanelCard titulo={`${todas ? 'Depósito' : filtros.zona} · ejemplares`}>
-            {/* Solo la primera carga reemplaza a la tabla; despues se conserva la pagina anterior hasta que llega la nueva */}
-            {error && <Text>Ocurrió un error al cargar los ejemplares</Text>}
-            {!error && !datos && cargando && <Text>Cargando...</Text>}
-            {!error && datos && (
-                <>
-                    <Tabla columnas={columnas} filas={datos.filas} vacio="No hay ejemplares que coincidan con la búsqueda" />
-                    <div className="mt-3">
-                        <Paginacion pagina={datos.pagina} totalPaginas={datos.totalPaginas} onCambiar={onCambiarPagina} />
-                    </div>
-                </>
-            )}
+            <TablaPaginada datos={datos} cargando={cargando} error={error} textoError="Ocurrió un error al cargar los ejemplares"
+                columnas={columnas} onCambiarPagina={onCambiarPagina}
+                vacio="No hay ejemplares que coincidan con la búsqueda" />
         </PanelCard>
     )
 }

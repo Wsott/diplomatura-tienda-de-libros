@@ -1,4 +1,5 @@
 import { obtenerAutores, obtenerCategorias, obtenerLibrosBase } from '../../../shared/api/catalogoLibros';
+import { repoPedidos } from '../../../shared/api/repositorios';
 
 // Opciones "sin filtro" de los selects. El componente y la api comparten estos valores.
 export const TODAS_CATEGORIAS_REPORTE = 'Todas';
@@ -7,14 +8,6 @@ export const TODOS_AUTORES_REPORTE = 'Todos';
 // Cantidad de libros en la tabla "Libros mas vendidos" y de autores en su grafico
 const TOP_LIBROS = 5;
 const TOP_AUTORES = 8;
-
-// Pide un json de public/json y lo devuelve ya convertido.
-// Cuando exista el backend, estas funciones pasarian a pedir el reporte ya armado (los filtros serian parametros de la url).
-async function pedirJson (nombre) {
-    const respuesta = await fetch(`/json/${nombre}.json`);
-    if (!respuesta.ok) throw new Error(`No se pudo cargar ${nombre}`);
-    return respuesta.json();
-}
 
 // Redondea a 2 decimales para que las sumas no arrastren errores de punto flotante
 const redondear = (numero) => Math.round(numero * 100) / 100;
@@ -44,7 +37,7 @@ export async function obtenerOpcionesReporte () {
 //   ventasPorAutor: [{ autor, total }]          (de mayor a menor, los primeros 8)
 //   masVendidos: [{ libroId, titulo, autor, unidades, ingresos }]  (los 5 con mas unidades)
 export async function obtenerReporteVentas ({ desde = '', hasta = '', categoria = TODAS_CATEGORIAS_REPORTE, autor = TODOS_AUTORES_REPORTE } = {}) {
-    const [pedidos, libros, categorias] = await Promise.all([pedirJson('pedidos'), obtenerLibrosBase(), obtenerCategorias()]);
+    const [pedidos, libros, categorias] = await Promise.all([repoPedidos.listar(), obtenerLibrosBase(), obtenerCategorias()]);
 
     // Los items del pedido no traen la categoria: se busca por el libro
     const nombreCategoria = Object.fromEntries(categorias.map(c => [c.id, c.nombre]));

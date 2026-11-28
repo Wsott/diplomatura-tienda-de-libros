@@ -1,6 +1,6 @@
-import { useState } from "react"
 import Button from "../../../shared/components/atoms/button/Button"
 import FilterBar from "../../../shared/components/organisms/filterBar/FilterBar"
+import { useFiltrosPaginados } from "../../../shared/hooks/useFiltrosPaginados"
 import { RUTAS } from "../../../app/router/rutas"
 import { TODOS_LOS_ESTADOS } from "../api/solicitudesApi"
 import { ESTADOS, opcionesDe, TIPOS } from "../utils/catalogos"
@@ -21,14 +21,10 @@ const CAMPOS = [
 // Guarda los filtros aplicados y la pagina. Quien lo usa le cambia la `key` al cambiar de tipo.
 export default function PanelSolicitudes ({ tipo }) {
     // El tipo va dentro de los filtros guardados: un objeto nuevo en cada render haria pedir los datos sin parar
-    const [filtros, setFiltros] = useState({ busqueda: '', estado: TODOS_LOS_ESTADOS, desde: '', tipo });
-    const [pagina, setPagina] = useState(1);
+    const { filtros, pagina, buscar: aplicarFiltros, setPagina } = useFiltrosPaginados({ busqueda: '', estado: TODOS_LOS_ESTADOS, desde: '', tipo });
 
-    // Al aplicar filtros se vuelve a la primera pagina
-    const buscar = (valores) => {
-        setFiltros({ ...valores, tipo });
-        setPagina(1);
-    };
+    // Al aplicar filtros se agrega el tipo y se vuelve a la primera pagina
+    const buscar = (valores) => aplicarFiltros({ ...valores, tipo });
 
     return (
         <>

@@ -6,7 +6,7 @@ import Label from "../../../shared/components/atoms/label/Label"
 import Text from "../../../shared/components/atoms/text/Text"
 import FormField from "../../../shared/components/molecules/formField/FormField"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
-import Toast from "../../../shared/components/molecules/toast/Toast"
+import { useAviso } from "../../../shared/hooks/useAviso"
 import { RUTAS } from "../../../app/router/rutas"
 import { actualizarUsuario, crearUsuario } from "../api/usuariosApi"
 import { useUsuario } from "../hooks/useUsuarios"
@@ -46,7 +46,7 @@ function Formulario ({ id, soloLectura = false, valoresIniciales }) {
     const [valores, setValores] = useState(valoresIniciales);
     const [errores, setErrores] = useState({}); // un mensaje por campo con problema
     const [enviando, setEnviando] = useState(false);
-    const [aviso, setAviso] = useState(null); // { id, mensaje } del Toast de error que se muestra, o null
+    const { mostrarAviso, avisoToast } = useAviso();
     const navigate = useNavigate();
 
     // Guarda el valor de un campo y borra su error
@@ -69,7 +69,7 @@ function Formulario ({ id, soloLectura = false, valoresIniciales }) {
             navigate(RUTAS.panelAdminRoles, { state: { aviso: mensaje } });
         } catch (error) {
             setErrores(error.errores ?? {}); // si el error no es de validacion no hay campo que marcar
-            setAviso({ id: Date.now(), mensaje: error.message });
+            mostrarAviso('error', error.message);
             setEnviando(false);
         }
     };
@@ -140,7 +140,7 @@ function Formulario ({ id, soloLectura = false, valoresIniciales }) {
                 </div>
             </form>
 
-            {aviso && <Toast key={aviso.id} tipo="error" mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
+            {avisoToast}
         </PanelCard>
     )
 }

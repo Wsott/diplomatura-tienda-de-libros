@@ -1,5 +1,5 @@
 import KpiCard from "../../../shared/components/molecules/kpicard/KpiCard"
-import { formatoPesos } from "../utils/formato"
+import { formatoPesos } from "../../../shared/utils/formato"
 
 // Cuatro tarjetas con los numeros principales del reporte.
 // - kpis: { ventas, pedidos, ticketPromedio, librosVendidos }, o undefined mientras carga (ver useReporteVentas).

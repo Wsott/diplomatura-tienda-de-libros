@@ -4,7 +4,7 @@ import Button from "../../../shared/components/atoms/button/Button"
 import Text from "../../../shared/components/atoms/text/Text"
 import FormField from "../../../shared/components/molecules/formField/FormField"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
-import Toast from "../../../shared/components/molecules/toast/Toast"
+import { useAviso } from "../../../shared/hooks/useAviso"
 import { RUTAS } from "../../../app/router/rutas"
 import { actualizarPromocion, crearPromocion } from "../api/promocionesApi"
 import { useOpcionesPromocion } from "../hooks/useOpcionesPromocion"
@@ -54,7 +54,7 @@ function Formulario ({ id, valoresIniciales }) {
     const [valores, setValores] = useState(valoresIniciales);
     const [errores, setErrores] = useState({}); // un mensaje por campo con problema
     const [enviando, setEnviando] = useState(false);
-    const [aviso, setAviso] = useState(null); // { id, mensaje } del Toast de error que se muestra, o null
+    const { mostrarAviso, avisoToast } = useAviso();
     const { datos: opciones } = useOpcionesPromocion();
     const navigate = useNavigate();
 
@@ -90,7 +90,7 @@ function Formulario ({ id, valoresIniciales }) {
             navigate(RUTAS.panelAdminPromociones, { state: { aviso: `Promoción «${promocion.nombre}» ${editando ? 'actualizada' : 'creada'}` } });
         } catch (error) {
             setErrores(error.errores ?? {}); // si el error no es de validacion no hay campo que marcar
-            setAviso({ id: Date.now(), mensaje: error.message });
+            mostrarAviso('error', error.message);
             setEnviando(false);
         }
     };
@@ -178,7 +178,7 @@ function Formulario ({ id, valoresIniciales }) {
                 </div>
             </div>
 
-            {aviso && <Toast key={aviso.id} tipo="error" mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
+            {avisoToast}
         </div>
     )
 }

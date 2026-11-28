@@ -1,6 +1,6 @@
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import { textoEstado } from "../utils/estadoPedido"
-import { formatoFechaHora } from "../utils/formato"
+import { formatoFechaHora } from "../../../shared/utils/formato"
 import { TEXTO_TIPO_MENSAJE } from "../utils/mensajes"
 
 // Historial de cambios de estado de un pedido (el ultimo arriba) y, si los hay, los mensajes dejados al cliente.

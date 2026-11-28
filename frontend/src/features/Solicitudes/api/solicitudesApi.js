@@ -1,8 +1,11 @@
-import { guardarSolicitudCreada, guardarSolicitudEditada, leerSolicitudesCreadas, leerSolicitudesEditadas } from '../../../shared/api/solicitudesLocal';
+import { obtenerLibrosBase } from '../../../shared/api/catalogoLibros';
+import { repoPedidos, repoSolicitudes, repoUsuarios } from '../../../shared/api/repositorios';
 import { registrarMovimiento } from '../../MovimientosStock/api/movimientosStockApi';
 import { obtenerPedido, obtenerPedidos } from '../../Pedidos/api/pedidosApi';
 import { ESTADOS, ESTADOS_FINALES, RESOLUCIONES } from '../utils/catalogos';
 import { validarSolicitud } from '../utils/validarSolicitud';
+import { normalizar } from '../../../shared/utils/texto';
+import { paginar } from '../../../shared/utils/paginar';
 
 // Cantidad de solicitudes por pagina
 export const POR_PAGINA = 6;
@@ -13,38 +16,25 @@ export const TODOS_LOS_ESTADOS = '';
 // Usuario que figura en el seguimiento. Todavia no hay login: es el de los datos de ejemplo (usuarios.json).
 const USUARIO_ID = 4;
 
-// Pide un json de public/json. Cuando exista el backend, solo hay que cambiar estas llamadas.
-async function pedirJson (nombre) {
-    const respuesta = await fetch(`/json/${nombre}.json`);
-    if (!respuesta.ok) throw new Error(`No se pudo cargar ${nombre}`);
-    return respuesta.json();
-}
-
 // Error con el primer mensaje a la vista y el detalle por campo en `errores`
 function errorDeValidacion (errores) {
     return Object.assign(new Error(Object.values(errores)[0]), { errores });
 }
 
-// Deja un texto en minusculas y sin tildes, para buscar sin que importen mayusculas ni acentos
-const normalizar = (texto) => String(texto).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-
 // Todas las solicitudes de reclamo o devolucion, al dia y listas para mostrar. Solo se usa adentro de este archivo.
-// Une el json con las creadas y editadas, y agrega: `cliente` (nombre completo, del pedido), `titulo` en cada
-// producto y `usuario` (nombre) en cada paso del seguimiento. Las consultas del json no se incluyen.
+// Agrega a cada solicitud guardada: `cliente` (nombre completo, del pedido), `titulo` en cada
+// producto y `usuario` (nombre) en cada paso del seguimiento. Las consultas no se incluyen.
 async function pedirTodas () {
-    const [base, pedidos, libros, usuarios] = await Promise.all([pedirJson('solicitudes'), pedirJson('pedidos'), pedirJson('libros'), pedirJson('usuarios')]);
-    const editadas = leerSolicitudesEditadas();
+    const [base, pedidos, libros, usuarios] = await Promise.all([repoSolicitudes.listar(), repoPedidos.listar(), obtenerLibrosBase(), repoUsuarios.listar()]);
     const nombreDe = Object.fromEntries(usuarios.map(u => [u.id, `${u.nombre} ${u.apellido}`]));
     const tituloDe = Object.fromEntries(libros.map(l => [l.id, l.titulo]));
 
-    return [...base, ...leerSolicitudesCreadas()]
-        .map(s => editadas[s.id] ?? s)
+    return base
         .filter(s => s.tipo === 'reclamo' || s.tipo === 'devolucion')
         .map(s => {
             const contacto = pedidos.find(p => p.id === s.pedidoId)?.contacto;
             return {
                 ...s,
-                stockReingresado: s.stockReingresado ?? false,
                 cliente: contacto ? `${contacto.nombre} ${contacto.apellido}` : 'Cliente desconocido',
                 items: s.items.map(i => ({ ...i, titulo: tituloDe[i.libroId] ?? `Libro ${i.libroId}` })),
                 seguimiento: s.seguimiento.map(p => ({ ...p, usuario: p.usuarioId ? nombreDe[p.usuarioId] ?? 'Personal' : 'Cliente' })),
@@ -69,12 +59,7 @@ export async function obtenerSolicitudes ({ tipo = '', busqueda = '', estado = T
         .filter(s => !texto || normalizar(`${s.numero} ${s.pedidoId} ${s.cliente}`).includes(texto))
         .sort((a, b) => b.fecha.localeCompare(a.fecha) || b.id - a.id);
 
-    const total = lista.length;
-    const totalPaginas = Math.max(1, Math.ceil(total / porPagina));
-    const paginaActual = Math.min(Math.max(1, pagina), totalPaginas);
-    const desdeFila = (paginaActual - 1) * porPagina;
-
-    return { filas: lista.slice(desdeFila, desdeFila + porPagina), total, pagina: paginaActual, totalPaginas };
+    return paginar(lista, pagina, porPagina);
 }
 
 // Una solicitud por su id (con el formato de obtenerSolicitudes), o undefined si no existe.
@@ -109,16 +94,6 @@ async function aplicarReingreso (solicitud) {
     return { ...solicitud, stockReingresado: true, seguimiento: [...solicitud.seguimiento, paso('Productos reingresados al stock')] };
 }
 
-// Deja en la solicitud solo lo que se guarda (sin los datos agregados para mostrar como `cliente` o `titulo`)
-function paraGuardar (solicitud) {
-    const { cliente: _cliente, ...resto } = solicitud; // eslint-disable-line no-unused-vars
-    return {
-        ...resto,
-        items: solicitud.items.map(({ libroId, cantidad }) => ({ libroId, cantidad })),
-        seguimiento: solicitud.seguimiento.map(({ fecha, usuarioId, accion, nota }) => ({ fecha, usuarioId, accion, nota })),
-    };
-}
-
 // Registra una solicitud nueva. Recibe
 // { pedidoId, tipo, items: [{ libroId, cantidad }], motivo, mensaje, adjuntos, estado, resolucion, reingresarAStock }.
 // Valida (el pedido tiene que estar entregado) y, si falla, lanza un Error con `errores` por campo.
@@ -128,8 +103,8 @@ export async function crearSolicitud (datos) {
     const errores = validarSolicitud(datos, pedido);
     if (Object.keys(errores).length) throw errorDeValidacion(errores);
 
-    const todas = await pedirTodas();
-    const id = Math.max(0, ...todas.map(s => s.id)) + 1;
+    // El id es el siguiente al mayor que exista (contando tambien las eliminadas); el numero sale de ese id
+    const id = Math.max(0, ...(await repoSolicitudes.listar({ incluirEliminados: true })).map(s => s.id)) + 1;
     const ahora = new Date().toISOString();
     let solicitud = {
         id,
@@ -149,8 +124,8 @@ export async function crearSolicitud (datos) {
         seguimiento: [{ ...paso(datos.tipo === 'reclamo' ? 'Reclamo registrado' : 'Devolución registrada'), fecha: ahora }],
         fecha: ahora,
     };
-    solicitud = await aplicarReingreso({ ...solicitud, cliente: '' });
-    guardarSolicitudCreada(paraGuardar(solicitud));
+    solicitud = await aplicarReingreso(solicitud);
+    await repoSolicitudes.guardar(solicitud);
     return obtenerSolicitud(id);
 }
 
@@ -189,7 +164,7 @@ export async function actualizarSolicitud (id, datos) {
         seguimiento: [...actual.seguimiento, ...pasos],
     };
     solicitud = await aplicarReingreso(solicitud);
-    guardarSolicitudEditada(paraGuardar(solicitud));
+    await repoSolicitudes.guardar(solicitud); // la fabrica quita los datos agregados para mostrar (cliente, titulo...)
     return obtenerSolicitud(id);
 }
 
@@ -198,5 +173,5 @@ export async function agregarNotaSolicitud (id, texto) {
     const actual = await obtenerSolicitud(id);
     if (!actual) throw new Error('La solicitud no existe');
     if (!texto?.trim()) throw errorDeValidacion({ nota: 'Escribí la nota' });
-    guardarSolicitudEditada(paraGuardar({ ...actual, seguimiento: [...actual.seguimiento, paso('Nota agregada', texto.trim())] }));
+    await repoSolicitudes.guardar({ ...actual, seguimiento: [...actual.seguimiento, paso('Nota agregada', texto.trim())] });
 }

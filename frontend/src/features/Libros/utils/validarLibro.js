@@ -1,5 +1,5 @@
 import { ESTADOS_LIBRO, IDIOMAS } from './catalogos';
-import { mananaISO } from './formato';
+import { mananaISO } from '../../../shared/utils/formato';
 
 // Deja solo los numeros de un ISBN: '978-987-762-403-9' -> '9789877624039'
 export const limpiarIsbn = (isbn) => String(isbn ?? '').replace(/[\s-]/g, '');

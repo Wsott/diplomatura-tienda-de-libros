@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useAsync } from '../../../shared/hooks/useAsync';
-import { useVersionUsuarios } from '../../../shared/api/usuariosLocal';
+import { useVersionUsuarios } from '../../../shared/api/repositorios';
 import { obtenerRolesPermisos, obtenerUsuario, obtenerUsuarios } from '../api/usuariosApi';
 
 // Una pagina de usuarios internos segun los filtros. Devuelve { datos, cargando, error }.

@@ -1,10 +1,8 @@
 import { useNavigate } from "react-router"
 import Badge from "../../../shared/components/atoms/badge/Badge"
-import Text from "../../../shared/components/atoms/text/Text"
-import Paginacion from "../../../shared/components/molecules/paginacion/Paginacion"
-import Tabla from "../../../shared/components/molecules/tabla/Tabla"
+import TablaPaginada from "../../../shared/components/molecules/tablaPaginada/TablaPaginada"
 import { RUTAS } from "../../../app/router/rutas"
-import { formatoFecha } from "../../Pedidos/utils/formato"
+import { formatoFecha } from "../../../shared/utils/formato"
 import { useSolicitudes } from "../hooks/useSolicitudes"
 import { ESTADOS, MOTIVOS, tipoBadgeSolicitud } from "../utils/catalogos"
 
@@ -27,17 +25,9 @@ export default function TablaSolicitudes ({ filtros, pagina, onCambiarPagina }) 
         { titulo: 'Estado',   render: s => <Badge tipo={tipoBadgeSolicitud(s.estado)}>{ESTADOS[s.estado]}</Badge> },
     ];
 
-    // Solo la primera carga reemplaza a la tabla; despues se conserva la pagina anterior hasta que llega la nueva
-    if (error) return <Text clase="mb-3">Ocurrió un error al cargar las solicitudes</Text>;
-    if (!datos) return cargando ? <Text clase="mb-3">Cargando...</Text> : null;
-
     return (
-        <>
-            <Tabla columnas={columnas} filas={datos.filas} acciones={[{ texto: 'Gestionar', onClick: gestionar }]}
-                vacio="No hay solicitudes que coincidan con la búsqueda" />
-            <div className="mt-3">
-                <Paginacion pagina={datos.pagina} totalPaginas={datos.totalPaginas} onCambiar={onCambiarPagina} />
-            </div>
-        </>
+        <TablaPaginada datos={datos} cargando={cargando} error={error} textoError="Ocurrió un error al cargar las solicitudes"
+            columnas={columnas} acciones={[{ texto: 'Gestionar', onClick: gestionar }]} onCambiarPagina={onCambiarPagina}
+            vacio="No hay solicitudes que coincidan con la búsqueda" />
     )
 }

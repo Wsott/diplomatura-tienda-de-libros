@@ -1,6 +1,7 @@
 import { useState } from "react"
 import FilterBar from "../../../shared/components/organisms/filterBar/FilterBar"
-import Toast from "../../../shared/components/molecules/toast/Toast"
+import { useAviso } from "../../../shared/hooks/useAviso"
+import { useFiltrosPaginados } from "../../../shared/hooks/useFiltrosPaginados"
 import { TODAS_CATEGORIAS_GASTO } from "../api/gastosApi"
 import { useResumenGastos } from "../hooks/useGastos"
 import { CATEGORIAS_GASTO } from "../utils/categorias"
@@ -23,20 +24,11 @@ const CAMPOS = [
 // a la derecha la tabla con su paginado y debajo las tarjetas de resumen y el grafico por categoria.
 // Guarda lo que comparten las partes: los filtros aplicados, la pagina, el gasto que se esta editando y el aviso (Toast).
 export default function PanelGastos () {
-    const [filtros, setFiltros] = useState(FILTROS_INICIALES);
-    const [pagina, setPagina] = useState(1);
+    const { filtros, pagina, buscar, setPagina } = useFiltrosPaginados(FILTROS_INICIALES);
     const [gastoEnEdicion, setGastoEnEdicion] = useState(null); // el gasto que carga el formulario, o null si es uno nuevo
     const [reinicios, setReinicios] = useState(0); // sube al guardar: cambia la key del formulario para que arranque limpio
-    const [aviso, setAviso] = useState(null); // { id, tipo, mensaje } del Toast que se esta mostrando, o null
+    const { mostrarAviso, avisoToast } = useAviso();
     const { datos: resumen } = useResumenGastos(filtros);
-
-    // Al aplicar filtros se vuelve a la primera pagina
-    const buscar = (valores) => {
-        setFiltros(valores);
-        setPagina(1);
-    };
-
-    const mostrarAviso = (tipo, mensaje) => setAviso({ id: Date.now(), tipo, mensaje }); // el id nuevo reinicia el Toast
 
     // Despues de guardar: el formulario vuelve a "nuevo" y se avisa
     const alGuardar = (mensaje) => {
@@ -62,7 +54,7 @@ export default function PanelGastos () {
                 </div>
             </div>
 
-            {aviso && <Toast key={aviso.id} tipo={aviso.tipo} mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
+            {avisoToast}
         </>
     )
 }

@@ -1,6 +1,8 @@
 import { obtenerAutores, obtenerCategorias } from '../../../shared/api/catalogoLibros';
 import { obtenerLibrosConStock } from '../../../shared/api/librosConStock';
 import { calcularEstadoStock, claveDeEstado } from '../utils/estadoStock';
+import { normalizar } from '../../../shared/utils/texto';
+import { paginar } from '../../../shared/utils/paginar';
 
 // Opciones "sin filtro" de los selects. El componente y la api comparten estos valores.
 export const TODAS_CATEGORIAS = 'Todas';
@@ -8,9 +10,6 @@ export const TODOS_ESTADOS = 'Todos';
 
 // Cantidad de libros por pagina
 export const POR_PAGINA = 5;
-
-// Pasa a minusculas y saca los acentos, para que buscar "cien anos" encuentre "Cien años".
-const normalizar = (texto) => texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
 // Opciones del filtro Categoria: 'Todas' y despues el nombre de cada categoria.
 export async function obtenerCategoriasStock () {
@@ -57,15 +56,5 @@ export async function obtenerCatalogoStock ({ busqueda = '', categoria = TODAS_C
         .filter(l => categoria === TODAS_CATEGORIAS || l.categoria === categoria)
         .filter(l => !claveEstado || l.estado === claveEstado);
 
-    const total = filtrados.length;
-    const totalPaginas = Math.max(1, Math.ceil(total / porPagina));
-    const paginaActual = Math.min(Math.max(1, pagina), totalPaginas);
-    const desde = (paginaActual - 1) * porPagina;
-
-    return {
-        filas: filtrados.slice(desde, desde + porPagina),
-        total,
-        pagina: paginaActual,
-        totalPaginas,
-    };
+    return paginar(filtrados, pagina, porPagina);
 }

@@ -1,5 +1,6 @@
 import Badge from "../../../shared/components/atoms/badge/Badge"
 import Text from "../../../shared/components/atoms/text/Text"
+import EstadoCarga from "../../../shared/components/molecules/estadoCarga/EstadoCarga"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import { useMapaDeposito } from "../hooks/useDeposito"
 
@@ -13,8 +14,7 @@ export default function MapaDeposito ({ zonaElegida, onElegir }) {
 
     return (
         <PanelCard titulo="Mapa del depósito">
-            {error && <Text>Ocurrió un error al cargar el mapa</Text>}
-            {!error && !datos && cargando && <Text>Cargando...</Text>}
+            <EstadoCarga datos={datos} cargando={cargando} error={error} textoError="Ocurrió un error al cargar el mapa" clase="" />
             {datos && (
                 // Lista vertical de filas horizontales: nombre a la izquierda; titulos y aviso a la derecha
                 <div className="d-flex flex-column gap-2 mb-3">

@@ -1,12 +1,12 @@
 import { useState } from "react"
-import { useLocation, useNavigate } from "react-router"
+import { useNavigate } from "react-router"
 import Badge from "../../../shared/components/atoms/badge/Badge"
-import Text from "../../../shared/components/atoms/text/Text"
 import FilterBar from "../../../shared/components/organisms/filterBar/FilterBar"
-import Paginacion from "../../../shared/components/molecules/paginacion/Paginacion"
-import Tabla from "../../../shared/components/molecules/tabla/Tabla"
+import TablaPaginada from "../../../shared/components/molecules/tablaPaginada/TablaPaginada"
 import ModalConfirmacion from "../../../shared/components/molecules/modalConfirmacion/ModalConfirmacion"
-import Toast from "../../../shared/components/molecules/toast/Toast"
+import { useAviso } from "../../../shared/hooks/useAviso"
+import { useFiltrosPaginados } from "../../../shared/hooks/useFiltrosPaginados"
+import { formatoFecha, formatoPesos } from "../../../shared/utils/formato"
 import { RUTAS } from "../../../app/router/rutas"
 import { TODOS_ESTADOS_PROMOCION, cancelarPromocion, pararPromocion } from "../api/promocionesApi"
 import { usePromociones } from "../hooks/usePromociones"
@@ -25,10 +25,8 @@ const CAMPOS = [
     { id: 'fil-estado', nombre: 'estado', label: 'Estado',  tipo: 'select', opciones: OPCIONES_ESTADO },
 ];
 
-const pesos = new Intl.NumberFormat('es-AR');
-
 // Texto de la columna Tipo: '15%' o '$ 2.000'
-const textoValor = (p) => p.tipo === 'porcentaje' ? `Porcentaje · ${p.valor}%` : `Monto fijo · $ ${pesos.format(p.valor)}`;
+const textoValor = (p) => p.tipo === 'porcentaje' ? `Porcentaje · ${p.valor}%` : `Monto fijo · ${formatoPesos(p.valor)}`;
 
 // Texto de la columna Alcance: 'Categoría: Novela', '4 libros' o 'Todo el catálogo'
 function textoAlcance (p) {
@@ -37,28 +35,15 @@ function textoAlcance (p) {
     return 'Todo el catálogo';
 }
 
-// '2026-11-15' -> '15/11/2026' (se arma con texto para que la zona horaria no mueva el dia)
-const formatearFecha = (iso) => iso.split('-').reverse().join('/');
-
 // Listado de promociones: filtros + tabla + paginado.
 // Guarda el estado de la consulta (filtros aplicados y pagina) y se lo pasa a usePromociones.
-// Parar y cancelar piden confirmacion, se guardan en el navegador (ver promocionesLocal.js) y avisan con un Toast.
+// Parar y cancelar piden confirmacion, se guardan en el navegador (ver shared/api/repositorios.js) y avisan con un Toast.
 export default function ListaPromociones () {
-    const [filtros, setFiltros] = useState(FILTROS_INICIALES);
-    const [pagina, setPagina] = useState(1);
-    const ubicacion = useLocation();
-    // Toast que se esta mostrando: { id, tipo, mensaje } o null. Si se llega desde "Nueva promocion", arranca con su aviso.
-    const [aviso, setAviso] = useState(() => ubicacion.state?.aviso ? { id: 0, tipo: 'success', mensaje: ubicacion.state.aviso } : null);
+    const { filtros, pagina, buscar, setPagina } = useFiltrosPaginados(FILTROS_INICIALES);
+    // Si se llega desde "Nueva promocion", arranca con su aviso
+    const { mostrarAviso, avisoToast } = useAviso();
     const { datos, cargando, error } = usePromociones(filtros, pagina);
     const navigate = useNavigate();
-
-    // Al buscar se aplican los filtros nuevos y se vuelve a la primera pagina
-    const buscar = (valores) => {
-        setFiltros(valores);
-        setPagina(1);
-    };
-
-    const mostrarAviso = (tipo, mensaje) => setAviso({ id: Date.now(), tipo, mensaje }); // el id nuevo reinicia el Toast
 
     // Accion que espera confirmacion en la ventana: { titulo, texto, textoConfirmar, accion, promocion, mensajeOk } o null
     const [pendiente, setPendiente] = useState(null);
@@ -78,7 +63,7 @@ export default function ListaPromociones () {
         { titulo: 'Nombre',   render: p => <span className="fw-bold">{p.nombre}</span> },
         { titulo: 'Tipo',     render: textoValor },
         { titulo: 'Alcance',  render: textoAlcance },
-        { titulo: 'Vigencia', render: p => `${formatearFecha(p.fechaInicio)} a ${formatearFecha(p.fechaFin)}` },
+        { titulo: 'Vigencia', render: p => `${formatoFecha(p.fechaInicio)} a ${formatoFecha(p.fechaFin)}` },
         { titulo: 'Estado',   render: p => <Badge tipo={ESTADOS_PROMOCION[p.estado].tipoBadge} clase="rounded-pill">{ESTADOS_PROMOCION[p.estado].texto}</Badge> },
     ];
 
@@ -100,23 +85,15 @@ export default function ListaPromociones () {
         <>
             <FilterBar campos={CAMPOS} etiquetaEnvio="Buscar" onBuscar={buscar} />
 
-            {/* Solo la primera carga reemplaza a la tabla; despues se conserva la pagina anterior hasta que llega la nueva */}
-            {error && <Text clase="mb-3">Ocurrió un error al cargar las promociones</Text>}
-            {!error && !datos && cargando && <Text clase="mb-3">Cargando...</Text>}
-            {!error && datos && (
-                <>
-                    <Tabla columnas={columnas} filas={datos.filas} acciones={acciones} vacio="No hay promociones que coincidan con la búsqueda" />
-                    <div className="mt-3">
-                        <Paginacion pagina={datos.pagina} totalPaginas={datos.totalPaginas} onCambiar={setPagina} />
-                    </div>
-                </>
-            )}
+            <TablaPaginada datos={datos} cargando={cargando} error={error} textoError="Ocurrió un error al cargar las promociones"
+                columnas={columnas} acciones={acciones} onCambiarPagina={setPagina}
+                vacio="No hay promociones que coincidan con la búsqueda" />
 
             {pendiente && (
                 <ModalConfirmacion titulo={pendiente.titulo} texto={pendiente.texto} textoConfirmar={pendiente.textoConfirmar}
                     onConfirmar={ejecutarPendiente} onCancelar={() => setPendiente(null)} />
             )}
-            {aviso && <Toast key={aviso.id} tipo={aviso.tipo} mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
+            {avisoToast}
         </>
     )
 }

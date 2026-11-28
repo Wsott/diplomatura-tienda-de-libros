@@ -1,19 +1,17 @@
 import { useState } from "react"
-import Text from "../../../shared/components/atoms/text/Text"
 import ModalConfirmacion from "../../../shared/components/molecules/modalConfirmacion/ModalConfirmacion"
-import Paginacion from "../../../shared/components/molecules/paginacion/Paginacion"
-import Tabla from "../../../shared/components/molecules/tabla/Tabla"
+import TablaPaginada from "../../../shared/components/molecules/tablaPaginada/TablaPaginada"
 import { eliminarGasto } from "../api/gastosApi"
 import { useGastos } from "../hooks/useGastos"
 import { textoDeCategoria } from "../utils/categorias"
-import { formatoFecha, formatoPesos } from "../utils/formato"
+import { formatoFecha, formatoPesos } from "../../../shared/utils/formato"
 
 // Tabla de gastos con su paginado. No guarda nada: el estado de la consulta lo maneja quien la usa.
 // - filtros: { desde, hasta, categoria } ya aplicados.
 // - pagina / onCambiarPagina(pagina): pagina actual y como cambiarla.
 // - onEditar(gasto): se llama al apretar Editar.
 // - onAviso(tipo, mensaje): para avisar el resultado de eliminar ('success' | 'error').
-// Eliminar pide confirmacion en una ventana (ModalConfirmacion) y se guarda en el navegador (ver gastosLocal.js).
+// Eliminar pide confirmacion en una ventana (ModalConfirmacion) y se guarda en el navegador (ver shared/api/repositorios.js).
 export default function TablaGastos ({ filtros, pagina, onCambiarPagina, onEditar, onAviso }) {
     const { datos, cargando, error } = useGastos(filtros, pagina);
 
@@ -42,16 +40,11 @@ export default function TablaGastos ({ filtros, pagina, onCambiarPagina, onEdita
         { texto: 'Eliminar', onClick: setGastoAEliminar },
     ];
 
-    // Solo la primera carga reemplaza a la tabla; despues se conserva la pagina anterior hasta que llega la nueva
-    if (error) return <Text clase="mb-3">Ocurrió un error al cargar los gastos</Text>;
-    if (!datos) return cargando ? <Text clase="mb-3">Cargando...</Text> : null;
-
     return (
         <>
-            <Tabla columnas={columnas} filas={datos.filas} acciones={acciones} vacio="No hay gastos que coincidan con la búsqueda" />
-            <div className="mt-3">
-                <Paginacion pagina={datos.pagina} totalPaginas={datos.totalPaginas} onCambiar={onCambiarPagina} />
-            </div>
+            <TablaPaginada datos={datos} cargando={cargando} error={error} textoError="Ocurrió un error al cargar los gastos"
+                columnas={columnas} acciones={acciones} onCambiarPagina={onCambiarPagina}
+                vacio="No hay gastos que coincidan con la búsqueda" />
 
             {gastoAEliminar && (
                 <ModalConfirmacion titulo="¿Eliminar este gasto?" textoConfirmar="Sí, eliminar" onConfirmar={eliminar} onCancelar={() => setGastoAEliminar(null)}

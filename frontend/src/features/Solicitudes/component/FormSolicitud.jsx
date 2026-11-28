@@ -4,7 +4,7 @@ import Button from "../../../shared/components/atoms/button/Button"
 import Text from "../../../shared/components/atoms/text/Text"
 import FormField from "../../../shared/components/molecules/formField/FormField"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
-import Toast from "../../../shared/components/molecules/toast/Toast"
+import { useAviso } from "../../../shared/hooks/useAviso"
 import { RUTAS } from "../../../app/router/rutas"
 import { actualizarSolicitud, crearSolicitud } from "../api/solicitudesApi"
 import { usePedidoParaSolicitud, useSolicitud } from "../hooks/useSolicitudes"
@@ -43,9 +43,7 @@ function Formulario ({ solicitud, pedidoInicial, tipoInicial }) {
     });
     const [errores, setErrores] = useState({}); // un mensaje por campo con problema
     const [enviando, setEnviando] = useState(false);
-    const [aviso, setAviso] = useState(null); // { id, tipo, mensaje } del Toast que se esta mostrando, o null
-
-    const mostrarAviso = (tipo, mensaje) => setAviso({ id: Date.now(), tipo, mensaje }); // el id nuevo reinicia el Toast
+    const { mostrarAviso, avisoToast } = useAviso();
 
     // Guarda el valor de un campo y borra su error
     const poner = (campo, valor) => {
@@ -133,7 +131,7 @@ function Formulario ({ solicitud, pedidoInicial, tipoInicial }) {
                 </div>
             </div>
 
-            {aviso && <Toast key={aviso.id} tipo={aviso.tipo} mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
+            {avisoToast}
         </form>
     )
 }

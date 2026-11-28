@@ -5,16 +5,12 @@ import MiniLibro from "../../../shared/components/molecules/miniLibro/MiniLibro"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard";
 import { RUTAS } from "../../../app/router/rutas";
 import { useStockBajo } from "../hooks/useStockBajo";
+import EstadoCarga from "../../../shared/components/molecules/estadoCarga/EstadoCarga"
 
 export default function PanelAlertasStock ({label = 'Reponer'}) {
     const { datos, cargando, error } = useStockBajo();
 
-    if (cargando) return (
-        <p>Cargando...</p>
-    )
-    if (error) return (
-        <p>Ocurrio un error</p>
-    )
+    if (cargando || error) return <EstadoCarga cargando={cargando} error={error} textoError="Ocurrió un error al cargar las alertas de stock" />
 
     return (
         <PanelCard titulo={'Alertas de stock'}>

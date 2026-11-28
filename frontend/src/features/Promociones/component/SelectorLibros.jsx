@@ -3,7 +3,7 @@ import Checkbox from "../../../shared/components/atoms/checkbox/Checkbox"
 import Chip from "../../../shared/components/atoms/chip/Chip"
 import Text from "../../../shared/components/atoms/text/Text"
 import FormField from "../../../shared/components/molecules/formField/FormField"
-import { normalizar } from "../utils/texto"
+import { normalizar } from "../../../shared/utils/texto"
 
 // Elegir varios libros: un buscador, una lista con casillas y los elegidos como chips.
 // - libros: [{ id, titulo, autor }] entre los que se puede elegir.

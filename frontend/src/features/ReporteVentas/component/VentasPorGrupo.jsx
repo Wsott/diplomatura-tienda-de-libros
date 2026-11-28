@@ -1,7 +1,7 @@
 import Heading from "../../../shared/components/atoms/heading/Heading"
 import Card from "../../../shared/components/atoms/card/Card"
 import Grafico from "../../../shared/components/molecules/grafico/Grafico"
-import { formatoPesos } from "../utils/formato"
+import { formatoPesos } from "../../../shared/utils/formato"
 
 // Tarjeta con un grafico de barras horizontales de las ventas agrupadas (por categoria, por autor...).
 // - titulo: titulo de la tarjeta.

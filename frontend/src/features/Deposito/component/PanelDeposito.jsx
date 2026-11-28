@@ -1,5 +1,5 @@
-import { useState } from "react"
 import FilterBar from "../../../shared/components/organisms/filterBar/FilterBar"
+import { useFiltrosPaginados } from "../../../shared/hooks/useFiltrosPaginados"
 import { ESTADOS_STOCK } from "../../CatalogoStock/utils/estadoStock"
 import { TODAS_ZONAS, TODOS_ESTADOS_DEPOSITO } from "../api/depositoApi"
 import { useMapaDeposito } from "../hooks/useDeposito"
@@ -16,8 +16,7 @@ const OPCIONES_ESTADO = [TODOS_ESTADOS_DEPOSITO, ...Object.values(ESTADOS_STOCK)
 // elegida. La zona se elige en el mapa o en el filtro Zona (los dos se mantienen iguales).
 // Guarda los filtros aplicados y la pagina.
 export default function PanelDeposito () {
-    const [filtros, setFiltros] = useState(FILTROS_INICIALES);
-    const [pagina, setPagina] = useState(1);
+    const { filtros, pagina, buscar, setPagina, setFiltros } = useFiltrosPaginados(FILTROS_INICIALES);
     const { datos: zonas } = useMapaDeposito();
 
     // Mientras llegan las zonas el select solo tiene 'Todas'. El valor elegido va como valor inicial del campo.
@@ -26,12 +25,6 @@ export default function PanelDeposito () {
         { id: 'dep-zona',     nombre: 'zona',     label: 'Zona',   tipo: 'select', opciones: [TODAS_ZONAS, ...(zonas ?? []).map(z => z.zona)], valor: filtros.zona },
         { id: 'dep-estado',   nombre: 'estado',   label: 'Estado de stock', tipo: 'select', opciones: OPCIONES_ESTADO, valor: filtros.estado },
     ];
-
-    // Al aplicar filtros se vuelve a la primera pagina
-    const buscar = (valores) => {
-        setFiltros(valores);
-        setPagina(1);
-    };
 
     // Elegir una zona en el mapa (o null para volver a ver todo el deposito)
     const elegirZona = (zona) => {

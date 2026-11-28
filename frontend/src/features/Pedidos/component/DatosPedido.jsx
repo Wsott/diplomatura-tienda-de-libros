@@ -1,6 +1,7 @@
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import Badge from "../../../shared/components/atoms/badge/Badge"
-import { formatoDireccion, formatoFecha, formatoPesos } from "../utils/formato"
+import { formatoFecha, formatoPesos } from "../../../shared/utils/formato"
+import { formatoDireccion } from "../utils/formato"
 
 // Fila "titulo: valor" de una lista de datos
 function Dato ({ titulo, children }) {

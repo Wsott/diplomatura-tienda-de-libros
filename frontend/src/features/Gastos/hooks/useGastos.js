@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useAsync } from '../../../shared/hooks/useAsync';
-import { useVersionGastos } from '../../../shared/api/gastosLocal';
+import { useVersionGastos } from '../../../shared/api/repositorios';
 import { obtenerGastos, obtenerResumenGastos } from '../api/gastosApi';
 
 // Hooks de la feature. Se arman con useCallback: solo se vuelve a pedir cuando cambian los filtros o la pagina,

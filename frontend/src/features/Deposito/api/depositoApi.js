@@ -1,6 +1,8 @@
 import { obtenerAutores } from '../../../shared/api/catalogoLibros';
 import { obtenerLibrosConStock } from '../../../shared/api/librosConStock';
 import { calcularEstadoStock, claveDeEstado } from '../../CatalogoStock/utils/estadoStock';
+import { normalizar } from '../../../shared/utils/texto';
+import { paginar } from '../../../shared/utils/paginar';
 
 // Opciones "sin filtro" de los selects. El componente y la api comparten estos valores.
 export const TODAS_ZONAS = 'Todas';
@@ -14,9 +16,6 @@ export const POR_PAGINA = 5;
 
 // Orden en que se muestran las zonas conocidas; las demas van despues, por orden alfabetico, y "Sin ubicacion" al final
 const ORDEN_ZONAS = ['Pasillo A', 'Pasillo B', 'Pasillo C', 'Pasillo D', 'Depósito trasero', 'Vitrina del local'];
-
-// Pasa a minusculas y saca los acentos, para que buscar "deposito" encuentre "Depósito".
-const normalizar = (texto) => String(texto).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 
 // Posicion de una zona en el mapa
 function posicionDeZona (zona) {
@@ -81,10 +80,5 @@ export async function obtenerEjemplares ({ busqueda = '', zona = TODAS_ZONAS, es
         .sort((a, b) => posicionDeZona(a.zona) - posicionDeZona(b.zona) || a.zona.localeCompare(b.zona, 'es')
             || String(a.estante ?? '').localeCompare(String(b.estante ?? ''), 'es', { numeric: true }) || a.titulo.localeCompare(b.titulo, 'es'));
 
-    const total = lista.length;
-    const totalPaginas = Math.max(1, Math.ceil(total / porPagina));
-    const paginaActual = Math.min(Math.max(1, pagina), totalPaginas);
-    const desde = (paginaActual - 1) * porPagina;
-
-    return { filas: lista.slice(desde, desde + porPagina), total, pagina: paginaActual, totalPaginas };
+    return paginar(lista, pagina, porPagina);
 }

@@ -5,6 +5,7 @@ import Badge from "../../../shared/components/atoms/badge/Badge"
 import Tabla from "../../../shared/components/molecules/tabla/Tabla"
 import { RUTAS } from "../../../app/router/rutas"
 import { usePanelPedidosResumen } from "../hooks/usePanelPedidosResumen"
+import EstadoCarga from "../../../shared/components/molecules/estadoCarga/EstadoCarga"
 
 // Texto que se muestra para cada estado del pedido
 const ESTADOS = {
@@ -19,12 +20,7 @@ export default function PanelPedidosResumen() {
     const { datos, cargando, error } = usePanelPedidosResumen();
     const navigate = useNavigate(); // va antes de los return: los hooks no pueden llamarse despues de uno condicional
 
-    if (cargando) return (
-        <p>Cargando...</p>
-    )
-    if (error) return (
-        <p>Ocurrio un error</p>
-    )
+    if (cargando || error) return <EstadoCarga cargando={cargando} error={error} textoError="Ocurrió un error al cargar los pedidos" />
 
     const columnas = [
         { titulo: 'N°',      render: p => <span className="fw-bold">#{p.id}</span> },

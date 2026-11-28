@@ -3,7 +3,7 @@ import Button from "../../../shared/components/atoms/button/Button"
 import Heading from "../../../shared/components/atoms/heading/Heading"
 import Card from "../../../shared/components/atoms/card/Card"
 import Grafico from "../../../shared/components/molecules/grafico/Grafico"
-import { formatoPesos } from "../utils/formato"
+import { formatoPesos } from "../../../shared/utils/formato"
 import { AGRUPACIONES, agruparPorPeriodo } from "../utils/periodos"
 
 // Grafico de barras "Ventas por periodo" con botones para ver las ventas por dia, semana o mes.

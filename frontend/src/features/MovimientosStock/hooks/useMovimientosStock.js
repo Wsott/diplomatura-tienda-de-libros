@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { obtenerLibrosConStock } from '../../../shared/api/librosConStock';
-import { useVersionMovimientos } from '../../../shared/api/movimientosLocal';
+import { useVersionMovimientos } from '../../../shared/api/repositorios';
 import { obtenerUltimosMovimientos } from '../api/movimientosStockApi';
 
 // Hooks de la feature: le dicen a useAsync que funcion usar para pedir los datos.

@@ -2,7 +2,7 @@ import Heading from "../../../shared/components/atoms/heading/Heading"
 import Card from "../../../shared/components/atoms/card/Card"
 import Grafico from "../../../shared/components/molecules/grafico/Grafico"
 import { textoDeCategoria } from "../utils/categorias"
-import { formatoPesos } from "../utils/formato"
+import { formatoPesos } from "../../../shared/utils/formato"
 
 // Grafico de barras horizontales con lo gastado en cada categoria (de mayor a menor).
 // - resumen: { porCategoria: [{ categoria, total }] }, o null mientras carga (ver useResumenGastos).

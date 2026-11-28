@@ -6,12 +6,13 @@ import FormField from "../../../shared/components/molecules/formField/FormField"
 import ModalConfirmacion from "../../../shared/components/molecules/modalConfirmacion/ModalConfirmacion"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import SelectConAlta from "../../../shared/components/molecules/selectConAlta/SelectConAlta"
-import Toast from "../../../shared/components/molecules/toast/Toast"
+import { useAviso } from "../../../shared/hooks/useAviso"
 import { RUTAS } from "../../../app/router/rutas"
 import { actualizarLibro, crearLibro, darDeBajaLibro } from "../api/librosApi"
 import { useCatalogosLibro, useLibro } from "../hooks/useLibros"
 import { ESTADOS_LIBRO, IDIOMAS, REGISTROS } from "../utils/catalogos"
-import { mananaISO, pasilloDeZona } from "../utils/formato"
+import { mananaISO } from "../../../shared/utils/formato"
+import { pasilloDeZona } from "../utils/formato"
 import AltaRegistroModal from "./AltaRegistroModal"
 
 // Opciones fijas de los selects
@@ -52,14 +53,12 @@ function Formulario ({ libro, catalogos }) {
     const [enviando, setEnviando] = useState(false);
     const [altaDe, setAltaDe] = useState(null); // 'autores' | 'editoriales' | 'categorias' mientras la ventana de alta esta abierta
     const [vistaPrevia, setVistaPrevia] = useState(null); // direccion temporal de la imagen elegida, o null
-    const [aviso, setAviso] = useState(null); // { id, tipo, mensaje } del Toast que se esta mostrando, o null
+    const { mostrarAviso, avisoToast } = useAviso();
     const [confirmandoBaja, setConfirmandoBaja] = useState(false); // true mientras la ventana de confirmacion de la baja esta abierta
 
     // La vista previa usa una direccion temporal del navegador: se libera al cambiarla y al salir de la pantalla
     const ultimaVistaPrevia = useRef(null);
     useEffect(() => () => { if (ultimaVistaPrevia.current) URL.revokeObjectURL(ultimaVistaPrevia.current); }, []);
-
-    const mostrarAviso = (tipo, mensaje) => setAviso({ id: Date.now(), tipo, mensaje }); // el id nuevo reinicia el Toast
 
     // Guarda el valor de un campo y borra su error
     const poner = (campo, valor) => {
@@ -227,7 +226,7 @@ function Formulario ({ libro, catalogos }) {
                 <ModalConfirmacion titulo="¿Dar de baja este libro?" textoConfirmar="Sí, dar de baja" onConfirmar={darDeBaja} onCancelar={() => setConfirmandoBaja(false)}
                     texto={`«${libro.titulo}» dejará de mostrarse en la tienda. El historial de ventas y de movimientos de stock se conserva, y se puede reactivar cambiando el estado.`} />
             )}
-            {aviso && <Toast key={aviso.id} tipo={aviso.tipo} mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
+            {avisoToast}
         </>
     )
 }

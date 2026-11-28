@@ -1,9 +1,9 @@
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard";
 import Grafico from "../../../shared/components/molecules/grafico/Grafico";
 import Text from "../../../shared/components/atoms/text/Text";
+import { formatoPesos } from "../../../shared/utils/formato";
 import { usePanelVentas } from "../hooks/usePanelVentas";
-
-const pesos = (valor) => `$ ${valor.toLocaleString('es-AR')}`;
+import EstadoCarga from "../../../shared/components/molecules/estadoCarga/EstadoCarga"
 
 // '2026-11-18' -> '18/11' (se arma con el texto para evitar problemas de zona horaria)
 const diaMes = (fecha) => {
@@ -16,12 +16,7 @@ const diaMes = (fecha) => {
 export default function PanelVentas () {
     const { datos, cargando, error } = usePanelVentas();
 
-    if (cargando) return (
-        <p>Cargando...</p>
-    )
-    if (error) return (
-        <p>Ocurrio un error</p>
-    )
+    if (cargando || error) return <EstadoCarga cargando={cargando} error={error} textoError="Ocurrió un error al cargar las ventas" />
 
     // La semana va de lunes (primer dia) a domingo (ultimo)
     const desde = datos[0]?.fecha;
@@ -36,7 +31,7 @@ export default function PanelVentas () {
                 datos={datos}
                 ejeX="dia"
                 series={[{ clave: 'total', nombre: 'Ventas' }]}
-                formatoValor={pesos}
+                formatoValor={formatoPesos}
                 // Titulo del tooltip: "Miércoles 18/11" en lugar de la abreviatura "X"
                 formatoEtiqueta={(fila) => `${fila.nombre} ${diaMes(fila.fecha)}`}
                 etiqueta="Ventas de cada dia de la semana"

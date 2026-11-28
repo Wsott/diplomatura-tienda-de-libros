@@ -1,20 +1,20 @@
 import { obtenerLibrosBase } from './catalogoLibros';
-import { leerMovimientosLocales } from './movimientosLocal';
+import { repoMovimientos } from './repositorios';
 
 // Libros con su stock "real".
-// public/json/libros.json guarda el stock de partida. A eso se le suman los movimientos registrados desde la
-// aplicacion (ver movimientosLocal.js): un ingreso suma y un egreso resta.
-// Los movimientos de public/json/movimientosStock.json son historicos y ya estan incluidos en libros.json:
-// no se vuelven a aplicar.
-// Devuelve la misma lista que libros.json, pero con `stock.actual` ya ajustado (nunca menor a 0).
-// Con un backend, este fetch devolveria el stock ya calculado y desaparecerian los ajustes.
+// El stock guardado en cada libro es el de partida. A eso se le suman los movimientos registrados desde la
+// aplicacion: un ingreso suma y un egreso resta.
+// Los movimientos historicos (`historico: true`, los de movimientosStock.json) ya estan incluidos en ese stock
+// de partida: no se vuelven a aplicar.
+// Devuelve la misma lista que obtenerLibrosBase, pero con `stock.actual` ya ajustado (nunca menor a 0).
+// Con un backend, este metodo devolveria el stock ya calculado y desaparecerian los ajustes.
 export async function obtenerLibrosConStock () {
-    const libros = await obtenerLibrosBase(); // libros.json + los dados de alta o editados en la app
+    const [libros, movimientos] = await Promise.all([obtenerLibrosBase(), repoMovimientos.listar()]);
 
     // Cuanto cambio el stock de cada libro: { idDelLibro: cantidad }
     const cambios = {};
-    for (const mov of leerMovimientosLocales()) {
-        if (!Number.isFinite(mov.cantidad)) continue; // ignora movimientos mal guardados
+    for (const mov of movimientos) {
+        if (mov.historico || !Number.isFinite(mov.cantidad)) continue; // ignora historicos y movimientos mal guardados
         const signo = mov.tipo === 'ingreso' ? 1 : -1;
         cambios[mov.libroId] = (cambios[mov.libroId] ?? 0) + signo * mov.cantidad;
     }

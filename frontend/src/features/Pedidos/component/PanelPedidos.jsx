@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useLocation } from "react-router"
-import Toast from "../../../shared/components/molecules/toast/Toast"
+import { useAviso } from "../../../shared/hooks/useAviso"
+import { useFiltrosPaginados } from "../../../shared/hooks/useFiltrosPaginados"
 import PanelSolicitudes from "../../Solicitudes/component/PanelSolicitudes"
 import FilterBar from "../../../shared/components/organisms/filterBar/FilterBar"
 import Pestanias from "../../../shared/components/molecules/pestanias/Pestanias"
@@ -33,15 +34,13 @@ export default function PanelPedidos () {
     // Al volver de guardar un reclamo o devolucion, la ruta trae la pestania a abrir y el aviso a mostrar
     const { state } = useLocation();
     const [pestania, setPestania] = useState(state?.pestania ?? 'pedidos');
-    const [aviso, setAviso] = useState(state?.aviso ? { id: 'desde-formulario', mensaje: state.aviso } : null);
-    const [filtros, setFiltros] = useState(FILTROS_INICIALES);
-    const [pagina, setPagina] = useState(1);
+    const { avisoToast } = useAviso();
+    const { filtros, pagina, buscar: aplicarFiltros, setPagina } = useFiltrosPaginados(FILTROS_INICIALES);
     const [seleccionado, setSeleccionado] = useState(null); // el pedido elegido (fila completa), o null
 
     // Al aplicar filtros se vuelve a la primera pagina y se suelta la seleccion
     const buscar = (valores) => {
-        setFiltros(valores);
-        setPagina(1);
+        aplicarFiltros(valores);
         setSeleccionado(null);
     };
 
@@ -67,7 +66,7 @@ export default function PanelPedidos () {
                 </>
             )}
 
-            {aviso && <Toast key={aviso.id} tipo="success" mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
+            {avisoToast}
         </>
     )
 }

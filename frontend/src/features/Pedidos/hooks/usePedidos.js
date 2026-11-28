@@ -1,8 +1,7 @@
 import { useCallback } from 'react';
 import { useAsync } from '../../../shared/hooks/useAsync';
-import { useVersionPedidos } from '../../../shared/api/pedidosLocal';
-import { useVersionMovimientos } from '../../../shared/api/movimientosLocal';
 import { obtenerPedido, obtenerPedidos, obtenerSucursal } from '../api/pedidosApi';
+import { useVersionPedidos, useVersionMovimientos } from '../../../shared/api/repositorios';
 
 // Hooks de la feature. Se arman con useCallback: solo se vuelve a pedir cuando cambian los filtros o la pagina,
 // o cuando se completa una etapa o se guarda un mensaje (cambia `version`), asi todo se actualiza solo.
