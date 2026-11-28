@@ -5,6 +5,7 @@ export const RUTAS = {
     panelStockEditar: '/panel/stock/editar', // se usa con el id del libro: /panel/stock/editar/:id
     panelDeposito: '/panel/deposito',
     panelPedidos: '/panel/pedidos',
+    panelPedidosContinuar: '/panel/pedidos/continuar', // formulario del pedido, se usa con el id: /panel/pedidos/continuar/:id
     panelAdminReportes: '/panel/admin/reportes',
     panelAdminGastos: '/panel/admin/gastos',
     panelAdminRoles: '/panel/admin/roles',
