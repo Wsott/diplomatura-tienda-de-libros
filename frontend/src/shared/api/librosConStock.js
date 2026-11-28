@@ -1,3 +1,4 @@
+import { obtenerLibrosBase } from './catalogoLibros';
 import { leerMovimientosLocales } from './movimientosLocal';
 
 // Libros con su stock "real".
@@ -8,9 +9,7 @@ import { leerMovimientosLocales } from './movimientosLocal';
 // Devuelve la misma lista que libros.json, pero con `stock.actual` ya ajustado (nunca menor a 0).
 // Con un backend, este fetch devolveria el stock ya calculado y desaparecerian los ajustes.
 export async function obtenerLibrosConStock () {
-    const respuesta = await fetch('/json/libros.json');
-    if (!respuesta.ok) throw new Error('No se pudieron cargar los libros');
-    const libros = await respuesta.json();
+    const libros = await obtenerLibrosBase(); // libros.json + los dados de alta o editados en la app
 
     // Cuanto cambio el stock de cada libro: { idDelLibro: cantidad }
     const cambios = {};

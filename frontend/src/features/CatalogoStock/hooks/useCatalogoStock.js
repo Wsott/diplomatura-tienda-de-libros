@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { useAsync } from '../../../shared/hooks/useAsync';
+import { useVersionLibros } from '../../../shared/api/librosLocal';
 import { useVersionMovimientos } from '../../../shared/api/movimientosLocal';
 import { obtenerCatalogoStock, obtenerCategoriasStock } from '../api/catalogoStockApi';
 
@@ -12,10 +13,11 @@ import { obtenerCatalogoStock, obtenerCategoriasStock } from '../api/catalogoSto
 // Tambien se vuelve a pedir cuando se registra un movimiento de stock (cambia `version`): la tabla se actualiza sola.
 export function useCatalogoStock (filtros, pagina) {
     const version = useVersionMovimientos();
-    // `version` no se usa adentro: esta para que la funcion cambie cuando hay un movimiento nuevo.
+    const versionLibros = useVersionLibros(); // sube cuando se da de alta o se edita un libro
+    // `version` y `versionLibros` no se usan adentro: estan para que la funcion cambie cuando hay un movimiento o un libro nuevo.
     // Por eso el aviso de dependencia innecesaria se apaga en la linea siguiente (es a proposito).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    const pedir = useCallback(() => obtenerCatalogoStock({ ...filtros, pagina }), [filtros, pagina, version]);
+    const pedir = useCallback(() => obtenerCatalogoStock({ ...filtros, pagina }), [filtros, pagina, version, versionLibros]);
     return useAsync(pedir);
 }
 

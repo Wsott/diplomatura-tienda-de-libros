@@ -1,3 +1,4 @@
+import { RUTAS } from "../../app/router/rutas";
 import Button from "../../shared/components/atoms/button/Button";
 import Alerta from "../../shared/components/molecules/alerta/Alerta";
 import PageHeader from "../../shared/components/molecules/pageHeader/PageHeader";
@@ -8,7 +9,7 @@ import UltimosMovimientos from "../../features/MovimientosStock/component/Ultimo
 export default function PrivateCatalogoStock () {
     return (
         <div>
-            <PageHeader titulo={'Catálogo y stock'} acciones={<Button>+ Alta de libro</Button>} />
+            <PageHeader titulo={'Catálogo y stock'} acciones={<Button url={RUTAS.panelStockNuevo}>+ Alta de libro</Button>} />
             <Alerta etiqueta={'Atención'}>Hay libros por debajo del stock minimo</Alerta>
             <div className="row g-4">
                 {/* Izquierda: filtros + tabla de stock + paginado (FilterBar ya trae su propia tarjeta) */}

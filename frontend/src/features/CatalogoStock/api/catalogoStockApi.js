@@ -1,3 +1,4 @@
+import { obtenerAutores, obtenerCategorias } from '../../../shared/api/catalogoLibros';
 import { obtenerLibrosConStock } from '../../../shared/api/librosConStock';
 import { calcularEstadoStock, claveDeEstado } from '../utils/estadoStock';
 
@@ -8,20 +9,12 @@ export const TODOS_ESTADOS = 'Todos';
 // Cantidad de libros por pagina
 export const POR_PAGINA = 5;
 
-// Pide un json de public/json y lo devuelve ya convertido.
-// Cuando exista el backend, solo hay que cambiar esta funcion (y los filtros pasarian a ser parametros de la url).
-async function pedirJson (nombre) {
-    const respuesta = await fetch(`/json/${nombre}.json`);
-    if (!respuesta.ok) throw new Error(`No se pudo cargar ${nombre}`);
-    return respuesta.json();
-}
-
 // Pasa a minusculas y saca los acentos, para que buscar "cien anos" encuentre "Cien años".
 const normalizar = (texto) => texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
 // Opciones del filtro Categoria: 'Todas' y despues el nombre de cada categoria.
 export async function obtenerCategoriasStock () {
-    const categorias = await pedirJson('categorias');
+    const categorias = await obtenerCategorias();
     return [TODAS_CATEGORIAS, ...categorias.map(c => c.nombre)];
 }
 
@@ -32,13 +25,13 @@ export async function obtenerCategoriasStock () {
 // - estado: texto del estado ('Normal', 'Stock bajo', 'Sin stock'), o TODOS_ESTADOS.
 // - pagina: numero de pagina (empieza en 1). Si se pasa del final, se devuelve la ultima.
 // Devuelve { filas, total, pagina, totalPaginas }, donde cada fila es:
-//   { id, titulo, autor, portadaUrl, isbn, stock, ubicacion: { zona, estante }, estado }
+//   { id, titulo, autor, portadaUrl, isbn, stock, ubicacion: { zona, estante } | null, estado }
 // y `estado` es la clave de ESTADOS_STOCK.
 export async function obtenerCatalogoStock ({ busqueda = '', categoria = TODAS_CATEGORIAS, estado = TODOS_ESTADOS, pagina = 1, porPagina = POR_PAGINA } = {}) {
     const [libros, autores, categorias] = await Promise.all([
         obtenerLibrosConStock(), // libros.json con los movimientos de stock registrados ya aplicados
-        pedirJson('autores'),
-        pedirJson('categorias'),
+        obtenerAutores(),
+        obtenerCategorias(),
     ]);
 
     // Los libros solo guardan el id de autor y categoria: se busca el nombre de cada uno

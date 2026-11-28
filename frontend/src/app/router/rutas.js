@@ -2,7 +2,8 @@ export const RUTAS = {
     home: '/',
     panelInicio: '/panel',
     panelStock: '/panel/stock',
-    panelStockEditar: '/panel/stock/editar', // se usa con el id del libro: /panel/stock/editar/:id
+    panelStockNuevo: '/panel/stock/nuevo', // alta de libro
+    panelStockEditar: '/panel/stock/editar', // edicion de libro, se usa con el id: /panel/stock/editar/:id
     panelDeposito: '/panel/deposito',
     panelPedidos: '/panel/pedidos',
     panelPedidosContinuar: '/panel/pedidos/continuar', // formulario del pedido, se usa con el id: /panel/pedidos/continuar/:id

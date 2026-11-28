@@ -1,3 +1,5 @@
+import { obtenerAutores, obtenerCategorias, obtenerLibrosBase } from '../../../shared/api/catalogoLibros';
+
 // Opciones "sin filtro" de los selects. El componente y la api comparten estos valores.
 export const TODAS_CATEGORIAS_REPORTE = 'Todas';
 export const TODOS_AUTORES_REPORTE = 'Todos';
@@ -20,7 +22,7 @@ const redondear = (numero) => Math.round(numero * 100) / 100;
 // Opciones de los filtros Categoria y Autor: 'Todas' / 'Todos' y despues los nombres, en orden alfabetico.
 // Devuelve { categorias: ['Todas', 'Autoayuda', ...], autores: ['Todos', 'Brian Kernighan', ...] }.
 export async function obtenerOpcionesReporte () {
-    const [categorias, autores] = await Promise.all([pedirJson('categorias'), pedirJson('autores')]);
+    const [categorias, autores] = await Promise.all([obtenerCategorias(), obtenerAutores()]);
     const ordenar = (lista) => lista.map(x => x.nombre).sort((a, b) => a.localeCompare(b, 'es'));
     return {
         categorias: [TODAS_CATEGORIAS_REPORTE, ...ordenar(categorias)],
@@ -42,7 +44,7 @@ export async function obtenerOpcionesReporte () {
 //   ventasPorAutor: [{ autor, total }]          (de mayor a menor, los primeros 8)
 //   masVendidos: [{ libroId, titulo, autor, unidades, ingresos }]  (los 5 con mas unidades)
 export async function obtenerReporteVentas ({ desde = '', hasta = '', categoria = TODAS_CATEGORIAS_REPORTE, autor = TODOS_AUTORES_REPORTE } = {}) {
-    const [pedidos, libros, categorias] = await Promise.all([pedirJson('pedidos'), pedirJson('libros'), pedirJson('categorias')]);
+    const [pedidos, libros, categorias] = await Promise.all([pedirJson('pedidos'), obtenerLibrosBase(), obtenerCategorias()]);
 
     // Los items del pedido no traen la categoria: se busca por el libro
     const nombreCategoria = Object.fromEntries(categorias.map(c => [c.id, c.nombre]));

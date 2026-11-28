@@ -1,5 +1,6 @@
 import { useState } from "react"
-import { useNavigate } from "react-router"
+import { useLocation, useNavigate } from "react-router"
+import Toast from "../../../shared/components/molecules/toast/Toast"
 import Badge from "../../../shared/components/atoms/badge/Badge"
 import Text from "../../../shared/components/atoms/text/Text"
 import FilterBar from "../../../shared/components/organisms/filterBar/FilterBar"
@@ -17,6 +18,13 @@ const FILTROS_INICIALES = { busqueda: '', categoria: TODAS_CATEGORIAS, estado: T
 // Opciones del filtro Estado: 'Todos' y despues el texto de cada estado
 const OPCIONES_ESTADO = [TODOS_ESTADOS, ...Object.values(ESTADOS_STOCK).map(e => e.texto)];
 
+// Texto de la ubicacion de un libro: 'Pasillo A · Estante 1'. La ubicacion es opcional: puede ser null
+// o tener solo uno de los dos datos. Sin nada devuelve un guion.
+const textoUbicacion = (ubicacion) => {
+    const partes = [ubicacion?.zona, ubicacion?.estante ? `Estante ${ubicacion.estante}` : null].filter(Boolean);
+    return partes.length ? partes.join(' · ') : '—';
+};
+
 // Consulta del stock actual: barra de filtros + tabla de libros + paginado.
 // Este componente guarda el estado de la consulta (filtros aplicados y pagina) y se lo pasa a useCatalogoStock;
 // la tabla y el paginado son genericos y solo muestran lo que reciben.
@@ -25,6 +33,8 @@ export default function CatalogoStock () {
     const [pagina, setPagina] = useState(1);
     const { datos: categorias } = useCategoriasStock();
     const { datos, cargando, error } = useCatalogoStock(filtros, pagina);
+    const { state } = useLocation(); // al volver de guardar un libro, la ruta trae el aviso a mostrar
+    const [aviso, setAviso] = useState(state?.aviso ? { id: 'desde-formulario', mensaje: state.aviso } : null);
     const navigate = useNavigate(); // va antes de los return: los hooks no pueden llamarse despues de uno condicional
 
     // Mientras llegan las categorias el select solo tiene 'Todas'
@@ -44,7 +54,7 @@ export default function CatalogoStock () {
         { titulo: 'Libro',     render: l => <MiniLibro titulo={l.titulo} autor={l.autor} portada={l.portadaUrl} /> },
         { titulo: 'ISBN',      clave: 'isbn' },
         { titulo: 'Stock',     render: l => <span className="fw-bold">{l.stock}</span> },
-        { titulo: 'Ubicación', render: l => `${l.ubicacion.zona} · Estante ${l.ubicacion.estante}` },
+        { titulo: 'Ubicación', render: l => textoUbicacion(l.ubicacion) },
         { titulo: 'Estado',    render: l => <Badge tipo={ESTADOS_STOCK[l.estado].tipoBadge} clase="rounded-pill">{ESTADOS_STOCK[l.estado].texto}</Badge> },
     ]
 
@@ -68,6 +78,8 @@ export default function CatalogoStock () {
                     </div>
                 </>
             )}
+
+            {aviso && <Toast key={aviso.id} tipo="success" mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
         </>
     )
 }

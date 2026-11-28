@@ -1,3 +1,4 @@
+import { obtenerAutores, obtenerCategorias, obtenerLibrosBase } from '../../../shared/api/catalogoLibros';
 import { guardarEstadoPromocion, guardarPromocionCreada, guardarPromocionEditada, leerEstadosPromociones, leerPromocionesCreadas, leerPromocionesEditadas } from '../../../shared/api/promocionesLocal';
 import { claveDeEstadoPromocion, estadoInicial, puedeCancelar, puedeEditar, puedeParar } from '../utils/estadoPromocion';
 import { normalizar } from '../utils/texto';
@@ -36,7 +37,7 @@ async function pedirTodasLasPromociones () {
 // y `detalleAlcance` es el nombre de la categoria o la cantidad de libros (null si no aplica).
 // `estado` es la clave de ESTADOS_PROMOCION, con los cambios guardados (parar / cancelar) ya aplicados.
 export async function obtenerPromociones ({ nombre = '', fecha = '', estado = TODOS_ESTADOS_PROMOCION, pagina = 1, porPagina = POR_PAGINA } = {}) {
-    const [promociones, categorias] = await Promise.all([pedirTodasLasPromociones(), pedirJson('categorias')]);
+    const [promociones, categorias] = await Promise.all([pedirTodasLasPromociones(), obtenerCategorias()]);
 
     const nombreCategoria = Object.fromEntries(categorias.map(c => [c.id, c.nombre]));
     const estadosGuardados = leerEstadosPromociones();
@@ -97,7 +98,7 @@ export async function cancelarPromocion (id) {
 // - libros: [{ id, titulo, autor, categoriaId, portadaUrl, precio }]
 // - categorias: [{ id, nombre }]
 export async function obtenerOpcionesPromocion () {
-    const [libros, autores, categorias] = await Promise.all([pedirJson('libros'), pedirJson('autores'), pedirJson('categorias')]);
+    const [libros, autores, categorias] = await Promise.all([obtenerLibrosBase(), obtenerAutores(), obtenerCategorias()]);
     const nombreAutor = Object.fromEntries(autores.map(a => [a.id, a.nombre]));
     return {
         libros: libros.map(l => ({ id: l.id, titulo: l.titulo, autor: nombreAutor[l.autorId], categoriaId: l.categoriaId, portadaUrl: l.portadaUrl, precio: l.precio })),

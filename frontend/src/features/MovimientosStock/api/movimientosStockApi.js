@@ -1,3 +1,4 @@
+import { obtenerLibrosBase } from '../../../shared/api/catalogoLibros';
 import { obtenerLibrosConStock } from '../../../shared/api/librosConStock';
 import { guardarMovimientoLocal, leerMovimientosLocales } from '../../../shared/api/movimientosLocal';
 
@@ -15,7 +16,7 @@ async function pedirJson (nombre) {
 // Junta los historicos (public/json/movimientosStock.json) con los registrados desde la app (localStorage).
 // Devuelve [{ id, tipo, cantidad, motivo, fecha, titulo }], donde `titulo` es el del libro.
 export async function obtenerUltimosMovimientos (max = 5) {
-    const [historicos, libros] = await Promise.all([pedirJson('movimientosStock'), pedirJson('libros')]);
+    const [historicos, libros] = await Promise.all([pedirJson('movimientosStock'), obtenerLibrosBase()]);
     const tituloDe = Object.fromEntries(libros.map(l => [l.id, l.titulo]));
 
     return [...historicos, ...leerMovimientosLocales()]
