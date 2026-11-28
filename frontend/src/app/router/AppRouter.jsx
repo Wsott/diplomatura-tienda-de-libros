@@ -1,5 +1,7 @@
 import PrivateCatalogoStock from "../../pages/private/PrivateCatalogoStock"
 import PrivateInicio from "../../pages/private/PrivateInicio"
+import PrivateFormUsuario from "../../pages/private/PrivateFormUsuario"
+import PrivateUsuarios from "../../pages/private/PrivateUsuarios"
 import PrivateEditarPromocion from "../../pages/private/PrivateEditarPromocion"
 import PrivateNuevaPromocion from "../../pages/private/PrivateNuevaPromocion"
 import PrivatePromociones from "../../pages/private/PrivatePromociones"
@@ -21,7 +23,10 @@ export default function AppRouter () {
                     <Route path = {RUTAS.panelPedidos} element = {<PrivatePlaceholder/>}/>
                     <Route path = {RUTAS.panelAdminReportes} element = {<PrivatePlaceholder/>}/>
                     <Route path = {RUTAS.panelAdminGastos} element = {<PrivatePlaceholder/>}/>
-                    <Route path = {RUTAS.panelAdminRoles} element = {<PrivatePlaceholder/>}/>
+                    <Route path = {RUTAS.panelAdminRoles} element = {<PrivateUsuarios/>}/>
+                    <Route path = {RUTAS.panelAdminRolesNuevo} element = {<PrivateFormUsuario modo="nuevo"/>}/>
+                    <Route path = {`${RUTAS.panelAdminRolesVer}/:id`} element = {<PrivateFormUsuario modo="ver"/>}/>
+                    <Route path = {`${RUTAS.panelAdminRolesEditar}/:id`} element = {<PrivateFormUsuario modo="editar"/>}/>
                     <Route path = {RUTAS.panelAdminPromociones} element = {<PrivatePromociones/>}/>
                     <Route path = {RUTAS.panelAdminPromocionesNueva} element = {<PrivateNuevaPromocion/>}/>
                     <Route path = {`${RUTAS.panelAdminPromocionesEditar}/:id`} element = {<PrivateEditarPromocion/>}/>

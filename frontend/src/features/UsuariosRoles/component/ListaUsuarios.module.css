@@ -1,0 +1,6 @@
+/* Fila de un usuario desactivado: fondo rojo muy suave, a partir del color --error de index.css.
+   Bootstrap pinta las celdas con --bs-table-bg, por eso se cambia esa variable y no background-color. */
+.inactivo {
+    --bs-table-bg: color-mix(in srgb, var(--error) 9%, white);
+    --bs-table-hover-bg: color-mix(in srgb, var(--error) 14%, white);
+}

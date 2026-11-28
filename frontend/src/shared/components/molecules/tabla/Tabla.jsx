@@ -7,7 +7,8 @@ import styles from './Tabla.module.css'
 // - acciones: [{ texto, onClick(fila), visible?(fila) }]. Cada una es un boton en la ultima columna.
 //   Si hay `visible`, el boton solo aparece en las filas para las que devuelve true (ej. solo las activas).
 // - claveFila: campo que identifica cada fila (para el key de React).
-export default function Tabla({ columnas, filas, acciones = [], claveFila = 'id', vacio = 'No hay datos' }) {
+// - claseFila: funcion opcional claseFila(fila) que devuelve clases extra para esa fila (ej. pintar de rojo las inactivas).
+export default function Tabla({ columnas, filas, acciones = [], claveFila = 'id', claseFila, vacio = 'No hay datos' }) {
     return (
         // El borde redondeado va en el contenedor externo; el scroll horizontal en el interno
         <div className="border border-dark rounded overflow-hidden">
@@ -24,7 +25,7 @@ export default function Tabla({ columnas, filas, acciones = [], claveFila = 'id'
                             <tr><td colSpan={columnas.length + 1} className="text-center py-3">{vacio}</td></tr>
                         )}
                         {filas.map(fila => (
-                            <tr key={fila[claveFila]}>
+                            <tr key={fila[claveFila]} className={claseFila?.(fila)}>
                                 {columnas.map(c => (
                                     <td key={c.titulo} className="py-3 px-3">{c.render ? c.render(fila) : fila[c.clave]}</td>
                                 ))}

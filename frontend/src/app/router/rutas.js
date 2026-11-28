@@ -8,6 +8,9 @@ export const RUTAS = {
     panelAdminReportes: '/panel/admin/reportes',
     panelAdminGastos: '/panel/admin/gastos',
     panelAdminRoles: '/panel/admin/roles',
+    panelAdminRolesNuevo: '/panel/admin/roles/nuevo', // formulario de alta de usuario
+    panelAdminRolesVer: '/panel/admin/roles/ver', // solo lectura, se usa con el id: /panel/admin/roles/ver/:id
+    panelAdminRolesEditar: '/panel/admin/roles/editar', // edicion, se usa con el id: /panel/admin/roles/editar/:id
     panelAdminPromociones: '/panel/admin/promociones',
     panelAdminPromocionesNueva: '/panel/admin/promociones/nueva', // formulario de alta
     panelAdminPromocionesEditar: '/panel/admin/promociones/editar' // formulario de edicion, se usa con el id:/panel/admin/promociones/editar/:id
