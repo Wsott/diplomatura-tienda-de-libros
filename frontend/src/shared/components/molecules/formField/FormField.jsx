@@ -8,6 +8,7 @@ import TextArea from "../../atoms/textarea/TextArea";
 // Campo de formulario generico: etiqueta + control + error + ayuda. No sabe de libros ni pedidos.
 // Segun `tipo` dibuja un control distinto:
 //   'text' | 'number' | 'date' | 'email' | 'password' ... -> <input> de ese tipo
+//   'file'      -> elegir un archivo; onChange recibe el evento (el archivo esta en evento.target.files[0])
 //   'textarea'  -> area de texto (rowsTextArea = filas)
 //   'select'    -> desplegable; usa `opciones`
 //   'radio'     -> grupo de botones de opcion; usa `opciones` y `valor`
@@ -27,7 +28,9 @@ export default function FormField ({
     minimo, maximo, rowsTextArea = 3, direccion = 'fila', error, ayuda, clase = 'mb-3', name, ...rest
 }) {
     // Props de valor para select / textarea / input: controlado si hay onChange, si no solo valor inicial
-    const valorProps = onChange ? { value: valor ?? '', onChange } : { defaultValue: valor ?? valorInicial };
+    // El campo de archivo nunca lleva `value` (el navegador no lo permite): solo avisa con onChange cuando se elige uno
+    const valorProps = tipo === 'file' ? { onChange }
+        : onChange ? { value: valor ?? '', onChange } : { defaultValue: valor ?? valorInicial };
     const limites = { min: minimo, max: maximo };
 
     // El checkbox lleva su texto al lado, asi que no repite la etiqueta de arriba
