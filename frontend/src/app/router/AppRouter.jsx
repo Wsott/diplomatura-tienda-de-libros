@@ -1,5 +1,6 @@
 import PrivateCatalogoStock from "../../pages/private/PrivateCatalogoStock"
 import PrivateInicio from "../../pages/private/PrivateInicio"
+import PrivateReporteVentas from "../../pages/private/PrivateReporteVentas"
 import PrivateGastos from "../../pages/private/PrivateGastos"
 import PrivateFormUsuario from "../../pages/private/PrivateFormUsuario"
 import PrivateUsuarios from "../../pages/private/PrivateUsuarios"
@@ -22,7 +23,7 @@ export default function AppRouter () {
                     <Route path = {`${RUTAS.panelStockEditar}/:id`} element = {<PrivatePlaceholder/>}/>
                     <Route path = {RUTAS.panelDeposito} element = {<PrivatePlaceholder/>}/>
                     <Route path = {RUTAS.panelPedidos} element = {<PrivatePlaceholder/>}/>
-                    <Route path = {RUTAS.panelAdminReportes} element = {<PrivatePlaceholder/>}/>
+                    <Route path = {RUTAS.panelAdminReportes} element = {<PrivateReporteVentas/>}/>
                     <Route path = {RUTAS.panelAdminGastos} element = {<PrivateGastos/>}/>
                     <Route path = {RUTAS.panelAdminRoles} element = {<PrivateUsuarios/>}/>
                     <Route path = {RUTAS.panelAdminRolesNuevo} element = {<PrivateFormUsuario modo="nuevo"/>}/>
