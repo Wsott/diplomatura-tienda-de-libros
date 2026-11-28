@@ -5,6 +5,7 @@ import Text from "../../../shared/components/atoms/text/Text"
 import FilterBar from "../../../shared/components/organisms/filterBar/FilterBar"
 import Paginacion from "../../../shared/components/molecules/paginacion/Paginacion"
 import Tabla from "../../../shared/components/molecules/tabla/Tabla"
+import ModalConfirmacion from "../../../shared/components/molecules/modalConfirmacion/ModalConfirmacion"
 import Toast from "../../../shared/components/molecules/toast/Toast"
 import { RUTAS } from "../../../app/router/rutas"
 import { TODOS_ESTADOS_USUARIO, TODOS_ROLES, cambiarEstadoUsuario } from "../api/usuariosApi"
@@ -43,16 +44,20 @@ export default function ListaUsuarios () {
 
     const mostrarAviso = (tipo, mensaje) => setAviso({ id: Date.now(), tipo, mensaje }); // el id nuevo reinicia el Toast
 
-    // Pide confirmacion y, si se acepta, activa o desactiva al usuario; avisa el resultado con un Toast
-    const cambiarEstado = async (usuario, activo) => {
+    // Cambio de estado que espera confirmacion en la ventana: { usuario, activo } o null
+    const [pendiente, setPendiente] = useState(null);
+
+    // Activa o desactiva al usuario ya confirmado, cierra la ventana y avisa el resultado con un Toast
+    const cambiarEstado = async () => {
+        const { usuario, activo } = pendiente;
         const nombre = `${usuario.nombre} ${usuario.apellido}`;
-        if (!window.confirm(`¿${activo ? 'Activar' : 'Desactivar'} al usuario ${nombre}?`)) return;
         try {
             await cambiarEstadoUsuario(usuario.id, activo);
             mostrarAviso('success', `Usuario ${nombre} ${activo ? 'activado' : 'desactivado'}`);
         } catch (e) {
             mostrarAviso('error', e.message);
         }
+        setPendiente(null);
     };
 
     const columnas = [
@@ -72,8 +77,8 @@ export default function ListaUsuarios () {
     const acciones = [
         { texto: 'Ver',        onClick: u => navigate(`${RUTAS.panelAdminRolesVer}/${u.id}`) },
         { texto: 'Editar',     onClick: u => navigate(`${RUTAS.panelAdminRolesEditar}/${u.id}`) },
-        { texto: 'Desactivar', visible: u => u.activo,  onClick: u => cambiarEstado(u, false) },
-        { texto: 'Activar',    visible: u => !u.activo, onClick: u => cambiarEstado(u, true) },
+        { texto: 'Desactivar', visible: u => u.activo,  onClick: u => setPendiente({ usuario: u, activo: false }) },
+        { texto: 'Activar',    visible: u => !u.activo, onClick: u => setPendiente({ usuario: u, activo: true }) },
     ];
 
     return (
@@ -94,6 +99,14 @@ export default function ListaUsuarios () {
                 </>
             )}
 
+            {pendiente && (
+                <ModalConfirmacion onConfirmar={cambiarEstado} onCancelar={() => setPendiente(null)}
+                    titulo={pendiente.activo ? '¿Activar este usuario?' : '¿Desactivar este usuario?'}
+                    textoConfirmar={pendiente.activo ? 'Sí, activar' : 'Sí, desactivar'}
+                    texto={pendiente.activo
+                        ? `${pendiente.usuario.nombre} ${pendiente.usuario.apellido} volverá a poder ingresar al panel interno.`
+                        : `${pendiente.usuario.nombre} ${pendiente.usuario.apellido} no podrá ingresar al panel interno. Podés reactivarlo cuando quieras.`} />
+            )}
             {aviso && <Toast key={aviso.id} tipo={aviso.tipo} mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
         </>
     )

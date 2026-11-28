@@ -3,6 +3,7 @@ import { useNavigate } from "react-router"
 import Button from "../../../shared/components/atoms/button/Button"
 import Text from "../../../shared/components/atoms/text/Text"
 import FormField from "../../../shared/components/molecules/formField/FormField"
+import ModalConfirmacion from "../../../shared/components/molecules/modalConfirmacion/ModalConfirmacion"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import SelectConAlta from "../../../shared/components/molecules/selectConAlta/SelectConAlta"
 import Toast from "../../../shared/components/molecules/toast/Toast"
@@ -52,6 +53,7 @@ function Formulario ({ libro, catalogos }) {
     const [altaDe, setAltaDe] = useState(null); // 'autores' | 'editoriales' | 'categorias' mientras la ventana de alta esta abierta
     const [vistaPrevia, setVistaPrevia] = useState(null); // direccion temporal de la imagen elegida, o null
     const [aviso, setAviso] = useState(null); // { id, tipo, mensaje } del Toast que se esta mostrando, o null
+    const [confirmandoBaja, setConfirmandoBaja] = useState(false); // true mientras la ventana de confirmacion de la baja esta abierta
 
     // La vista previa usa una direccion temporal del navegador: se libera al cambiarla y al salir de la pantalla
     const ultimaVistaPrevia = useRef(null);
@@ -101,14 +103,14 @@ function Formulario ({ libro, catalogos }) {
         }
     };
 
-    // Pide confirmacion y, si se acepta, da de baja el libro (queda en estado Baja, no se borra)
+    // Da de baja el libro cuando ya se confirmo en la ventana (queda en estado Baja, no se borra)
     const darDeBaja = async () => {
-        if (!window.confirm(`¿Dar de baja «${libro.titulo}»? Pasa a estado Baja y se puede reactivar cambiando el estado.`)) return;
         setEnviando(true);
         try {
             await darDeBajaLibro(libro.id);
             navigate(RUTAS.panelStock, { state: { aviso: `Libro «${libro.titulo}» dado de baja` } });
         } catch (error) {
+            setConfirmandoBaja(false);
             mostrarAviso('error', error.message);
             setEnviando(false);
         }
@@ -215,12 +217,16 @@ function Formulario ({ libro, catalogos }) {
                 <div className="d-flex flex-wrap gap-2 mb-3">
                     <Button type="submit" disabled={enviando}>Guardar libro</Button>
                     <Button variante="light" onClick={() => navigate(RUTAS.panelStock)}>Cancelar</Button>
-                    {editando && <Button variante="outline" disabled={enviando || libro.estado === 'baja'} onClick={darDeBaja}>Dar de baja</Button>}
+                    {editando && <Button variante="outline" disabled={enviando || libro.estado === 'baja'} onClick={() => setConfirmandoBaja(true)}>Dar de baja</Button>}
                 </div>
             </form>
 
             {/* La ventana tiene su propio formulario: va afuera del formulario del libro */}
             {altaDe && <AltaRegistroModal tipo={altaDe} onCreado={alCrearRegistro} onCerrar={() => setAltaDe(null)} />}
+            {confirmandoBaja && (
+                <ModalConfirmacion titulo="¿Dar de baja este libro?" textoConfirmar="Sí, dar de baja" onConfirmar={darDeBaja} onCancelar={() => setConfirmandoBaja(false)}
+                    texto={`«${libro.titulo}» dejará de mostrarse en la tienda. El historial de ventas y de movimientos de stock se conserva, y se puede reactivar cambiando el estado.`} />
+            )}
             {aviso && <Toast key={aviso.id} tipo={aviso.tipo} mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
         </>
     )

@@ -5,6 +5,7 @@ import Text from "../../../shared/components/atoms/text/Text"
 import FilterBar from "../../../shared/components/organisms/filterBar/FilterBar"
 import Paginacion from "../../../shared/components/molecules/paginacion/Paginacion"
 import Tabla from "../../../shared/components/molecules/tabla/Tabla"
+import ModalConfirmacion from "../../../shared/components/molecules/modalConfirmacion/ModalConfirmacion"
 import Toast from "../../../shared/components/molecules/toast/Toast"
 import { RUTAS } from "../../../app/router/rutas"
 import { TODOS_ESTADOS_PROMOCION, cancelarPromocion, pararPromocion } from "../api/promocionesApi"
@@ -59,15 +60,18 @@ export default function ListaPromociones () {
 
     const mostrarAviso = (tipo, mensaje) => setAviso({ id: Date.now(), tipo, mensaje }); // el id nuevo reinicia el Toast
 
-    // Pide confirmacion y, si se acepta, ejecuta `accion(id)`; avisa el resultado con un Toast
-    const confirmarYEjecutar = async (pregunta, accion, promocion, mensajeOk) => {
-        if (!window.confirm(pregunta)) return;
+    // Accion que espera confirmacion en la ventana: { titulo, texto, textoConfirmar, accion, promocion, mensajeOk } o null
+    const [pendiente, setPendiente] = useState(null);
+
+    // Ejecuta `accion(id)` ya confirmada, cierra la ventana y avisa el resultado con un Toast
+    const ejecutarPendiente = async () => {
         try {
-            await accion(promocion.id);
-            mostrarAviso('success', mensajeOk);
+            await pendiente.accion(pendiente.promocion.id);
+            mostrarAviso('success', pendiente.mensajeOk);
         } catch (e) {
             mostrarAviso('error', e.message);
         }
+        setPendiente(null);
     };
 
     const columnas = [
@@ -82,8 +86,14 @@ export default function ListaPromociones () {
     const acciones = [
         // lleva al formulario, ya cargado con los datos de la promocion
         { texto: 'Editar', visible: puedeEditar, onClick: p => navigate(`${RUTAS.panelAdminPromocionesEditar}/${p.id}`) },
-        { texto: 'Parar', visible: puedeParar, onClick: p => confirmarYEjecutar(`¿Parar la promoción «${p.nombre}»? Pasará a Finalizada.`, pararPromocion, p, `Promoción «${p.nombre}» parada`) },
-        { texto: 'Cancelar', visible: puedeCancelar, onClick: p => confirmarYEjecutar(`¿Cancelar la promoción «${p.nombre}»?`, cancelarPromocion, p, `Promoción «${p.nombre}» cancelada`) },
+        { texto: 'Parar', visible: puedeParar, onClick: p => setPendiente({
+            titulo: '¿Parar esta promoción?', textoConfirmar: 'Sí, parar', accion: pararPromocion, promocion: p, mensajeOk: `Promoción «${p.nombre}» parada`,
+            texto: `La promoción «${p.nombre}» dejará de aplicarse desde hoy y pasará a Finalizada.`,
+        }) },
+        { texto: 'Cancelar', visible: puedeCancelar, onClick: p => setPendiente({
+            titulo: '¿Cancelar esta promoción?', textoConfirmar: 'Sí, cancelar promoción', accion: cancelarPromocion, promocion: p, mensajeOk: `Promoción «${p.nombre}» cancelada`,
+            texto: `La promoción «${p.nombre}» no llegará a aplicarse.`,
+        }) },
     ];
 
     return (
@@ -102,6 +112,10 @@ export default function ListaPromociones () {
                 </>
             )}
 
+            {pendiente && (
+                <ModalConfirmacion titulo={pendiente.titulo} texto={pendiente.texto} textoConfirmar={pendiente.textoConfirmar}
+                    onConfirmar={ejecutarPendiente} onCancelar={() => setPendiente(null)} />
+            )}
             {aviso && <Toast key={aviso.id} tipo={aviso.tipo} mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
         </>
     )

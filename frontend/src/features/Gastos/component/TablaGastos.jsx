@@ -1,4 +1,6 @@
+import { useState } from "react"
 import Text from "../../../shared/components/atoms/text/Text"
+import ModalConfirmacion from "../../../shared/components/molecules/modalConfirmacion/ModalConfirmacion"
 import Paginacion from "../../../shared/components/molecules/paginacion/Paginacion"
 import Tabla from "../../../shared/components/molecules/tabla/Tabla"
 import { eliminarGasto } from "../api/gastosApi"
@@ -11,19 +13,21 @@ import { formatoFecha, formatoPesos } from "../utils/formato"
 // - pagina / onCambiarPagina(pagina): pagina actual y como cambiarla.
 // - onEditar(gasto): se llama al apretar Editar.
 // - onAviso(tipo, mensaje): para avisar el resultado de eliminar ('success' | 'error').
-// Eliminar pide confirmacion y se guarda en el navegador (ver gastosLocal.js).
+// Eliminar pide confirmacion en una ventana (ModalConfirmacion) y se guarda en el navegador (ver gastosLocal.js).
 export default function TablaGastos ({ filtros, pagina, onCambiarPagina, onEditar, onAviso }) {
     const { datos, cargando, error } = useGastos(filtros, pagina);
 
-    // Pide confirmacion y, si se acepta, elimina el gasto; avisa el resultado
-    const eliminar = async (gasto) => {
-        if (!window.confirm(`¿Eliminar el gasto «${gasto.descripcion}» de ${formatoPesos(gasto.monto)}? No se puede deshacer.`)) return;
+    const [gastoAEliminar, setGastoAEliminar] = useState(null); // el gasto de la ventana de confirmacion abierta, o null
+
+    // Elimina el gasto confirmado, cierra la ventana y avisa el resultado
+    const eliminar = async () => {
         try {
-            await eliminarGasto(gasto.id);
+            await eliminarGasto(gastoAEliminar.id);
             onAviso('success', 'Gasto eliminado');
         } catch (e) {
             onAviso('error', e.message);
         }
+        setGastoAEliminar(null);
     };
 
     const columnas = [
@@ -35,7 +39,7 @@ export default function TablaGastos ({ filtros, pagina, onCambiarPagina, onEdita
 
     const acciones = [
         { texto: 'Editar',   onClick: onEditar },
-        { texto: 'Eliminar', onClick: eliminar },
+        { texto: 'Eliminar', onClick: setGastoAEliminar },
     ];
 
     // Solo la primera carga reemplaza a la tabla; despues se conserva la pagina anterior hasta que llega la nueva
@@ -48,6 +52,11 @@ export default function TablaGastos ({ filtros, pagina, onCambiarPagina, onEdita
             <div className="mt-3">
                 <Paginacion pagina={datos.pagina} totalPaginas={datos.totalPaginas} onCambiar={onCambiarPagina} />
             </div>
+
+            {gastoAEliminar && (
+                <ModalConfirmacion titulo="¿Eliminar este gasto?" textoConfirmar="Sí, eliminar" onConfirmar={eliminar} onCancelar={() => setGastoAEliminar(null)}
+                    texto={`Se quitará el gasto «${gastoAEliminar.descripcion}» del ${formatoFecha(gastoAEliminar.fecha)} por ${formatoPesos(gastoAEliminar.monto)} de los reportes. Esta acción no se puede deshacer.`} />
+            )}
         </>
     )
 }
