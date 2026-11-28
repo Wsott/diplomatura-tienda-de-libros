@@ -43,6 +43,14 @@ export default function PanelLateralPedido ({ pedido }) {
             <Button url={`${RUTAS.panelPedidosContinuar}/${pedido.id}`} anchoCompleto>
                 {terminado ? 'Ver pedido' : 'Continuar con pedido'}
             </Button>
+
+            {/* Solo se puede reclamar o devolver un pedido que ya se entrego */}
+            {terminado && (
+                <div className="d-flex flex-column gap-2 mt-2">
+                    <Button variante="outline" anchoCompleto url={`${RUTAS.panelSolicitudNueva}?tipo=reclamo&pedido=${pedido.id}`}>Registrar reclamo</Button>
+                    <Button variante="outline" anchoCompleto url={`${RUTAS.panelSolicitudNueva}?tipo=devolucion&pedido=${pedido.id}`}>Iniciar devolución</Button>
+                </div>
+            )}
         </PanelCard>
     )
 }

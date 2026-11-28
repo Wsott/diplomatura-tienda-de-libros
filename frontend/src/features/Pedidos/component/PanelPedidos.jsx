@@ -1,5 +1,7 @@
 import { useState } from "react"
-import Text from "../../../shared/components/atoms/text/Text"
+import { useLocation } from "react-router"
+import Toast from "../../../shared/components/molecules/toast/Toast"
+import PanelSolicitudes from "../../Solicitudes/component/PanelSolicitudes"
 import FilterBar from "../../../shared/components/organisms/filterBar/FilterBar"
 import Pestanias from "../../../shared/components/molecules/pestanias/Pestanias"
 import { TODOS_LOS_ESTADOS } from "../api/pedidosApi"
@@ -10,7 +12,7 @@ import TablaPedidos from "./TablaPedidos"
 // Filtros con los que arranca la pantalla: sin filtrar nada
 const FILTROS_INICIALES = { busqueda: '', estado: TODOS_LOS_ESTADOS, desde: '' };
 
-// Pestanias de la pantalla. Reclamos y Devoluciones todavia no existen: muestran un aviso.
+// Pestanias de la pantalla: Reclamos y Devoluciones muestran el listado de la feature Solicitudes.
 const PESTANIAS = [
     { clave: 'pedidos', texto: 'Pedidos' },
     { clave: 'reclamos', texto: 'Reclamos' },
@@ -28,7 +30,10 @@ const CAMPOS = [
 // a la derecha, la informacion basica del pedido elegido. Guarda la pestania, los filtros aplicados,
 // la pagina y el pedido seleccionado.
 export default function PanelPedidos () {
-    const [pestania, setPestania] = useState('pedidos');
+    // Al volver de guardar un reclamo o devolucion, la ruta trae la pestania a abrir y el aviso a mostrar
+    const { state } = useLocation();
+    const [pestania, setPestania] = useState(state?.pestania ?? 'pedidos');
+    const [aviso, setAviso] = useState(state?.aviso ? { id: 'desde-formulario', mensaje: state.aviso } : null);
     const [filtros, setFiltros] = useState(FILTROS_INICIALES);
     const [pagina, setPagina] = useState(1);
     const [seleccionado, setSeleccionado] = useState(null); // el pedido elegido (fila completa), o null
@@ -44,11 +49,8 @@ export default function PanelPedidos () {
         <>
             <Pestanias pestanias={PESTANIAS} activa={pestania} onCambiar={setPestania} />
 
-            {pestania !== 'pedidos' && (
-                <Text secundario>
-                    La sección de {PESTANIAS.find(p => p.clave === pestania).texto.toLowerCase()} todavía no está disponible.
-                </Text>
-            )}
+            {pestania === 'reclamos' && <PanelSolicitudes key="reclamo" tipo="reclamo" />}
+            {pestania === 'devoluciones' && <PanelSolicitudes key="devolucion" tipo="devolucion" />}
 
             {pestania === 'pedidos' && (
                 <>
@@ -64,6 +66,8 @@ export default function PanelPedidos () {
                     </div>
                 </>
             )}
+
+            {aviso && <Toast key={aviso.id} tipo="success" mensaje={aviso.mensaje} onCerrar={() => setAviso(null)} />}
         </>
     )
 }

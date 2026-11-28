@@ -6,6 +6,8 @@ export const RUTAS = {
     panelDeposito: '/panel/deposito',
     panelPedidos: '/panel/pedidos',
     panelPedidosContinuar: '/panel/pedidos/continuar', // formulario del pedido, se usa con el id: /panel/pedidos/continuar/:id
+    panelSolicitudNueva: '/panel/pedidos/solicitudes/nueva', // alta de reclamo o devolucion; acepta ?tipo=reclamo|devolucion y ?pedido=id
+    panelSolicitudEditar: '/panel/pedidos/solicitudes/editar', // gestion, se usa con el id: /panel/pedidos/solicitudes/editar/:id
     panelAdminReportes: '/panel/admin/reportes',
     panelAdminGastos: '/panel/admin/gastos',
     panelAdminRoles: '/panel/admin/roles',
