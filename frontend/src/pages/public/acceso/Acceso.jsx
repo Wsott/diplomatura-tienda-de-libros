@@ -28,6 +28,10 @@ export function Auth() {
           <Link to={RUTAS.recuperar}>¿Olvidaste tu contraseña?</Link>
         </p>
         <Button>Ingresar</Button>
+        {/* Acceso directo solo para desarrollo, hasta que exista el login real */}
+        <p>
+          <Link to={RUTAS.panelInicio}>Dev: Ir al panel de gestión interna</Link>
+        </p>
       </form>
       <form className="pv-box" onSubmit={(e) => e.preventDefault()}>
         <h2>Crear cuenta</h2>

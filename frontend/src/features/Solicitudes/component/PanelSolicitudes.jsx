@@ -11,7 +11,7 @@ const OPCIONES_ESTADO = opcionesDe(ESTADOS, 'Todos');
 
 // Campos de la barra de filtros
 const CAMPOS = [
-    { id: 'sol-busqueda', nombre: 'busqueda', label: 'Buscar por N° de solicitud, pedido o cliente', tipo: 'text', placeholder: 'Ej. S-0002, 1003 o Ana' },
+    { id: 'sol-busqueda', nombre: 'busqueda', label: 'Buscar N° de solicitud, pedido o cliente', tipo: 'text', placeholder: 'Ej. S-0002, 1003 o Ana' },
     { id: 'sol-estado',   nombre: 'estado',   label: 'Estado', tipo: 'select', opciones: OPCIONES_ESTADO },
     { id: 'sol-desde',    nombre: 'desde',    label: 'Desde',  tipo: 'date' },
 ];

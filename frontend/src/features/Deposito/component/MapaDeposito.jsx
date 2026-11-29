@@ -1,5 +1,4 @@
 import Badge from "../../../shared/components/atoms/badge/Badge"
-import Text from "../../../shared/components/atoms/text/Text"
 import EstadoCarga from "../../../shared/components/molecules/estadoCarga/EstadoCarga"
 import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
 import { useMapaDeposito } from "../hooks/useDeposito"
@@ -33,7 +32,6 @@ export default function MapaDeposito ({ zonaElegida, onElegir }) {
                     })}
                 </div>
             )}
-            <Text pequenho secundario>Esquema simplificado de zonas; no es un plano real.</Text>
         </PanelCard>
     )
 }

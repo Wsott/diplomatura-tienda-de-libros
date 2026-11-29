@@ -1,3 +1,4 @@
+import styles from "../../atoms/button/Button.module.css";
 import Label from '../../atoms/label/Label';
 import Select from '../../atoms/select/Select';
 
@@ -18,7 +19,7 @@ export default function SelectConAlta ({ id, name, label, opciones = [], valor, 
             <div className="input-group">
                 <Select id={id} name={name} options={[{ valor: '', etiqueta: placeholder }, ...opciones]}
                     value={valor ?? ''} onChange={onChange} />
-                <button type="button" className="btn btn-light border fw-bold px-3" aria-label={textoAgregar} title={textoAgregar} onClick={onAgregar}>+</button>
+                <button type="button" className={`btn ${styles.light} fw-bold px-3`} aria-label={textoAgregar} title={textoAgregar} onClick={onAgregar}>+</button>
             </div>
             {error && <div className="invalid-feedback d-block">{error}</div>}
         </div>

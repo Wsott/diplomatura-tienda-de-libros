@@ -166,7 +166,7 @@ function Formulario ({ libro, catalogos }) {
                                     : <div className="d-flex align-items-center justify-content-center text-secondary">Portada</div>}
                             </div>
                             <FormField id="libro-portada" name="portada" label="Subir imagen" tipo="file" accept="image/*" clase="mb-0"
-                                onChange={elegirImagen} ayuda="Es solo una vista previa: por ahora la imagen no se guarda." />
+                                onChange={elegirImagen} />
                         </PanelCard>
 
                         <PanelCard titulo="Precio y stock">

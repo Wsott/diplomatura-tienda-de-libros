@@ -29,20 +29,57 @@
     font-size: 16px;
   } */
 
-  --color-primary: #3d2c8d;
-  --color-primary-hover: #2f2270;
-  --color-primary-active: #261b5a;
-  --color-light: #f4efe6;
-  --color-light-border: #e2d9c8;
-  --color-text: #3b3b3b;
+  /* Paleta de la libreria (ver Referencias / paleta-libreria.md) */
+  /* Marca */
+  --color-primary: #8a3324;
+  --color-primary-hover: #6e281c;
+  --color-primary-active: #541e15;
+  --color-accent: #d9a441; /* dorado: siempre con texto oscuro encima */
 
-  --private-navbar: #bae;
+  /* Superficies */
+  --color-light: #faf5ec;
+  --color-light-border: #e4d8c3;
+  --color-white: #ffffff;
 
-  --warning: #b7791f;
-  --error: #c0392b;
-  --okay: #2f855a;
-  --info: #2b6cb0;
-  --no-important: #7a7480;
+  /* Texto */
+  --color-text: #2b2118;
+  --color-text-secondary: #6b5a4a;
+
+  /* Barra superior del panel interno */
+  --private-navbar: #2e2320;
+
+  /* Estados (fondo de etiqueta con texto blanco) */
+  --warning: #8a5300;
+  --error: #b3261e;
+  --okay: #2e6b3a;
+  --info: #1f5f8b;
+  --no-important: #6b6258;
+
+  /* Bootstrap lee estas variables --bs-*. Los valores "-rgb" no admiten var():
+     si cambia el primario hay que cambiar tambien --bs-primary-rgb (138, 51, 36 = #8a3324). */
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 138, 51, 36;
+  --bs-body-color: var(--color-text);
+  --bs-body-bg: var(--color-light);
+  --bs-secondary-color: var(--color-text-secondary);
+  --bs-border-color: var(--color-light-border);
+  --bs-link-color: var(--color-primary);
+  --bs-link-color-rgb: 138, 51, 36;
+  --bs-link-hover-color: var(--color-primary-hover);
+  --bs-success: var(--okay);
+  --bs-danger: var(--error);
+  --bs-warning: var(--warning);
+  --bs-info: var(--info);
+}
+
+/* Los botones de Bootstrap traen sus propias variables: se sobrescriben aparte */
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-primary-active);
+  --bs-btn-active-border-color: var(--color-primary-active);
 }
 
 /* Offcanvas responsive: al volverse estático (Bootstrap) actúa como sidebar de

@@ -3,6 +3,7 @@ import Badge from "../../atoms/badge/Badge";
 import Button from "../../atoms/button/Button"
 import styles from './PrivateNavBar.module.css';
 import Text from "../../atoms/text/Text";
+import { RUTAS } from "../../../../app/router/rutas";
 
 export default function PrivateNavBar ({}) {
 
@@ -16,7 +17,7 @@ export default function PrivateNavBar ({}) {
                 <div className="d-flex align-items-center gap-3">
                     <span>Nombre Apellido</span>
                     <Badge tipo={'no-important'}>Rol: Administrador</Badge>
-                    <Button url={'#'}>Cerrar</Button>
+                    <Button url={RUTAS.home}>Cerrar</Button>
                 </div>
             </div>
         </nav>

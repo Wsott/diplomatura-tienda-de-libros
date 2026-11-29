@@ -1,3 +1,10 @@
+/* Barra oscura: todo el texto va claro. Se pisan las variables de Bootstrap (marca, texto)
+   y el texto secundario, que por defecto es gris oscuro y no se lee sobre este fondo. */
 .privateNavBar {
     background-color: var(--private-navbar);
+    color: var(--color-white);
+    --bs-navbar-color: var(--color-white);
+    --bs-navbar-brand-color: var(--color-white);
+    --bs-navbar-brand-hover-color: var(--color-white);
+    --bs-secondary-color: var(--color-light-border);
 }
