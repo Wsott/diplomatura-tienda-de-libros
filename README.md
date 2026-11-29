@@ -49,6 +49,15 @@ npm run build      # build de producción
 npm run lint       # revisar el código
 ```
 
+## Direcciones de la aplicación
+
+Al correr `npm run dev`, la terminal muestra la dirección local (`http://localhost:[puerto]`).
+
+| Parte | Dirección |
+|---|---|
+| Pública (tienda) | `http://localhost:[puerto]/` |
+| Privada (panel interno) | `http://localhost:[puerto]/panel` |
+
 ## Estructura del proyecto
 
 ```
