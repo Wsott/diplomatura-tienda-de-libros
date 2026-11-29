@@ -1,0 +1,63 @@
+# Grupo 3 – Tienda de libros
+
+Proyecto de la Diplomatura. Es una aplicación web para una librería, con:
+
+- una **parte pública**, que es la tienda: catálogo, carrito, mi cuenta y ayuda;
+- una **parte privada**, que es el panel interno: stock, depósito, pedidos, reclamos y reportes de administración.
+
+El diseño sigue los wireframes de la carpeta [`Referencias/`](Referencias/) (versiones Web, Tablet y Mobile).
+
+> **Estado:** en desarrollo. Todavía no hay backend. Los datos son de ejemplo.
+
+## Integrantes
+
+- Emiliano Gómez Olivera
+- Gianfranco Ferrero
+- Franco Santich
+- Facundo Riffo
+
+## Tareas realizadas
+
+| Tarea | Responsable |
+|---|---|
+| Sección de gestion interna: panel del personal y panel de administración | Emiliano Gómez Olivera |
+| Paleta de colores global | Emiliano Gómez Olivera |
+| Pantallas públicas 01 a 16 (inicio, catálogo, detalle, carrito, acceso, mi cuenta…) | Gianfranco Ferrero |
+
+## Pendientes
+
+- Pantallas públicas 17 a 21: seguimiento de envío, reclamos, consultas, ayuda y contacto.
+
+## Tecnologías
+
+- React 19 (con React Compiler)
+- Vite
+- React Router
+- Bootstrap 5 (por CDN) y CSS Modules
+- Recharts (gráficos)
+- ESLint
+
+## Cómo correrlo
+
+Requisitos: Node.js 20 o superior.
+
+```bash
+cd frontend
+npm install
+npm run dev        # servidor de desarrollo
+npm run build      # build de producción
+npm run lint       # revisar el código
+```
+
+## Estructura del proyecto
+
+```
+Referencias/          Wireframes (Web, Tablet, Mobile; público y privado)
+frontend/
+  public/json/        Datos de ejemplo
+  src/
+    app/              Router, rutas y layouts
+    pages/            Una página por ruta (solo compone)
+    features/         Lógica y componentes por tema de negocio
+    shared/           Componentes, modelos, api y utilidades reutilizables
+```
