@@ -24,11 +24,11 @@ El diseño sigue los wireframes de la carpeta [`Referencias/`](Referencias/) (ve
 | Paleta de colores global | Emiliano Gómez Olivera |
 | Pantallas públicas 01 a 16 (inicio, catálogo, detalle, carrito, acceso, mi cuenta…) | Gianfranco Ferrero |
 | Pantallas públicas 17 a 21 (seguimiento de pedido, consultas y reclamos, ayuda, contacto y 404) | Franco Santich |
+| Tokens de tipografía y espaciado, y limpieza del CSS heredado | Franco Santich |
 
 ## Pendientes
 
 - Conectar las pantallas a un backend real (login, pedidos, pagos y solicitudes).
-- Completar los tokens de tipografía y espaciado, y limpiar el CSS heredado.
 
 ## Tecnologías
 
