@@ -96,7 +96,9 @@ export default function Cuenta({ vista }) {
                   <tbody>
                     {["Pendiente", "En preparación", "Entregado"].map((x) => (
                       <tr key={x}>
-                        <td># ──</td>
+                        <td>
+                          <Link to={RUTAS.pedidoEjemplo}># ──</Link>
+                        </td>
                         <td>[FECHA]</td>
                         <td>{x}</td>
                         <td>$ ──</td>

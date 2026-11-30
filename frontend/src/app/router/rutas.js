@@ -13,6 +13,10 @@ export const RUTAS = {
     cuenta: '/mi-cuenta',
     datos: '/mi-cuenta/datos',
     listas: '/mi-cuenta/listas',
+    pedido: '/mi-cuenta/pedido/:id', // detalle y seguimiento de un pedido
+    pedidoEjemplo: '/mi-cuenta/pedido/1',
+    solicitud: '/mi-cuenta/pedido/:id/consultar', // consultar o reclamar por un pedido
+    solicitudEjemplo: '/mi-cuenta/pedido/1/consultar',
     ayuda: '/ayuda',
     contacto: '/contacto',
     panelInicio: '/panel',

@@ -23,10 +23,12 @@ El diseño sigue los wireframes de la carpeta [`Referencias/`](Referencias/) (ve
 | Sección de gestion interna: panel del personal y panel de administración | Emiliano Gómez Olivera |
 | Paleta de colores global | Emiliano Gómez Olivera |
 | Pantallas públicas 01 a 16 (inicio, catálogo, detalle, carrito, acceso, mi cuenta…) | Gianfranco Ferrero |
+| Pantallas públicas 17 a 21 (seguimiento de pedido, consultas y reclamos, ayuda, contacto y 404) | Franco Santich |
 
 ## Pendientes
 
-- Pantallas públicas 17 a 21: seguimiento de envío, reclamos, consultas, ayuda y contacto.
+- Conectar las pantallas a un backend real (login, pedidos, pagos y solicitudes).
+- Completar los tokens de tipografía y espaciado, y limpiar el CSS heredado.
 
 ## Tecnologías
 

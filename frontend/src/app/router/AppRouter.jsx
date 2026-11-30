@@ -6,6 +6,11 @@ import Detalle from "../../pages/public/catalogo/Detalle"
 import { Cart, Confirmacion } from "../../pages/public/carrito/Carrito"
 import { Auth, Recuperar } from "../../pages/public/acceso/Acceso"
 import Cuenta from "../../pages/public/cuenta/Cuenta"
+import SeguimientoPedido from "../../pages/public/pedidos/SeguimientoPedido"
+import ConsultarReclamar from "../../pages/public/solicitudes/ConsultarReclamar"
+import Ayuda from "../../pages/public/ayuda/Ayuda"
+import Contacto from "../../pages/public/contacto/Contacto"
+import NoEncontrado from "../../pages/public/NoEncontrado"
 import PublicInicio from "../../pages/public/PublicInicio"
 import PrivateInicio from "../../pages/private/PrivateInicio"
 import PrivateReporteVentas from "../../pages/private/PrivateReporteVentas"
@@ -41,6 +46,11 @@ export default function AppRouter () {
                 <Route path={RUTAS.cuenta} element={<Cuenta vista="cuenta" />} />
                 <Route path={RUTAS.datos} element={<Cuenta vista="datos" />} />
                 <Route path={RUTAS.listas} element={<Cuenta vista="listas" />} />
+                <Route path={RUTAS.pedido} element={<SeguimientoPedido />} />
+                <Route path={RUTAS.solicitud} element={<ConsultarReclamar />} />
+                <Route path={RUTAS.ayuda} element={<Ayuda />} />
+                <Route path={RUTAS.contacto} element={<Contacto />} />
+                <Route path="*" element={<NoEncontrado />} />
             </Route>
 
             {/* <Route element = {<RequireAuth/>}> */}

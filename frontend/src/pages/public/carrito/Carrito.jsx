@@ -156,7 +156,7 @@ export function Confirmacion() {
           <p>Título del libro $ ──</p>
           <strong>Total $ ──</strong>
         </div>
-        <Button href={RUTAS.cuenta}>Ver mi pedido</Button>{" "}
+        <Button href={RUTAS.pedidoEjemplo}>Ver mi pedido</Button>{" "}
         <Button href={RUTAS.catalogo} secondary>
           Seguir comprando
         </Button>
