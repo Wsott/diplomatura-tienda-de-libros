@@ -1,0 +1,18 @@
+/* Paginado de Bootstrap con los colores del sitio: botones separados, bordes redondeados y la pagina actual en el color primario. */
+.paginacion {
+    --bs-pagination-color: var(--color-text);
+    --bs-pagination-hover-color: var(--color-text);
+    --bs-pagination-focus-color: var(--color-text);
+    --bs-pagination-active-bg: var(--color-primary);
+    --bs-pagination-active-border-color: var(--color-primary);
+    --bs-pagination-focus-box-shadow: none;
+    gap: 0.5rem;
+}
+
+/* Bootstrap pega los botones y solo redondea los de las puntas: aca todos van separados y redondeados */
+.paginacion :global(.page-item) :global(.page-link) {
+    min-width: 2.75rem;
+    text-align: center;
+    margin-left: 0;
+    border-radius: 0.5rem;
+}

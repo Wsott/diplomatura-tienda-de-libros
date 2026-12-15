@@ -7,3 +7,8 @@ table.tabla {
 .tabla tbody tr:last-child td {
     border-bottom-width: 0;
 }
+
+/* Todos los botones de accion miden lo mismo, sin importar el largo del texto (Editar, Parar, Cancelar) */
+.accion {
+    min-width: 5.5rem;
+}

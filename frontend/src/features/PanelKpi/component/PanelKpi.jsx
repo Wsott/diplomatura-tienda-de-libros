@@ -1,17 +1,13 @@
 import KpiCard from "../../../shared/components/molecules/kpicard/KpiCard";
 import { usePanelKpi } from "../hooks/usePanelKpi";
+import EstadoCarga from "../../../shared/components/molecules/estadoCarga/EstadoCarga"
 
 // Fila de KpiCard del inicio del panel.
 // Pide los datos con el hook y se los pasa a cada KpiCard; KpiCard solo los dibuja.
 export default function PanelKpi({}) {
     const { datos, cargando, error } = usePanelKpi();
 
-    if (cargando) return (
-        <p>Cargando...</p>
-    )
-    if (error) return (
-        <p>Ocurrio un error</p>
-    )
+    if (cargando || error) return <EstadoCarga cargando={cargando} error={error} textoError="Ocurrió un error al cargar los indicadores" />
 
     return (
         // row-cols: 2 cards por fila en pantallas chicas, 4 desde lg. g-4 es el espacio entre cards.

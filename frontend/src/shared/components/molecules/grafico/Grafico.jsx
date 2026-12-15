@@ -23,8 +23,8 @@ const BASES = { barras: BarChart, lineas: LineChart, area: AreaChart };
 const SERIES = { barras: Bar, lineas: Line, area: Area };
 
 // Props propias de cada tipo de serie
-function propsSerie (tipo, color) {
-    if (tipo === 'barras') return { fill: color, radius: [4, 4, 0, 0] };
+function propsSerie (tipo, color, horizontal) {
+    if (tipo === 'barras') return { fill: color, radius: horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0] };
     if (tipo === 'lineas') return { type: 'monotone', stroke: color, strokeWidth: 2 };
     return { type: 'monotone', stroke: color, fill: color, fillOpacity: 0.2, strokeWidth: 2 };
 }
@@ -40,10 +40,11 @@ function propsSerie (tipo, color) {
 //   Si no se pasa, el tooltip muestra el valor del eje X.
 // - leyenda: true/false. Por defecto se muestra en la torta y cuando hay mas de una serie.
 // - etiqueta: texto para lectores de pantalla que describe el grafico.
+// - horizontal: solo para 'barras'. Las barras se acuestan: las categorias van a la izquierda y los valores abajo.
 //
 // El contenido del tooltip sale de tres lugares:
 //   titulo -> formatoEtiqueta | nombre de cada serie -> series[].nombre | valor -> formatoValor
-export default function Grafico ({ tipo = 'barras', datos = [], ejeX, series = [], alto = 260, formatoValor = (v) => v, formatoEtiqueta, leyenda, etiqueta, clase = '' }) {
+export default function Grafico ({ tipo = 'barras', datos = [], ejeX, series = [], alto = 260, formatoValor = (v) => v, formatoEtiqueta, leyenda, etiqueta, horizontal = false, clase = '' }) {
     if (datos.length === 0) return <Text secundario clase={clase}>Sin datos para mostrar</Text>
 
     const colorDe = (i) => series[i]?.color ?? COLORES[i % COLORES.length];
@@ -72,15 +73,25 @@ export default function Grafico ({ tipo = 'barras', datos = [], ejeX, series = [
         const Base = BASES[tipo];
         const Serie = SERIES[tipo];
 
+        const acostado = horizontal && tipo === 'barras'; // en horizontal los ejes se intercambian
         grafico = (
-            <Base data={datos}>
-                <CartesianGrid vertical={false} strokeDasharray="3 3" />
-                <XAxis dataKey={ejeX} tickLine={false} />
-                <YAxis tickFormatter={formatoValor} tickLine={false} axisLine={false} width="auto" />
+            <Base data={datos} layout={acostado ? 'vertical' : undefined}>
+                <CartesianGrid vertical={acostado} horizontal={!acostado} strokeDasharray="3 3" />
+                {acostado ? (
+                    <>
+                        <XAxis type="number" tickFormatter={formatoValor} tickLine={false} axisLine={false} />
+                        <YAxis type="category" dataKey={ejeX} tickLine={false} width="auto" />
+                    </>
+                ) : (
+                    <>
+                        <XAxis dataKey={ejeX} tickLine={false} />
+                        <YAxis tickFormatter={formatoValor} tickLine={false} axisLine={false} width="auto" />
+                    </>
+                )}
                 {tooltip}
                 {verLeyenda && <Legend />}
                 {series.map((s, i) => (
-                    <Serie key={s.clave} dataKey={s.clave} name={s.nombre ?? s.clave} {...propsSerie(tipo, colorDe(i))} />
+                    <Serie key={s.clave} dataKey={s.clave} name={s.nombre ?? s.clave} {...propsSerie(tipo, colorDe(i), acostado)} />
                 ))}
             </Base>
         );

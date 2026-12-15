@@ -10,7 +10,7 @@ export default function PrivateNavBar ({}) {
         <nav className={`navbar ${styles.privateNavBar} px-2`}>
             <div className="container-fluid d-flex justify-content-between align-items-center">
                 <div className="d-flex gap-3 align-items-center">
-                    <Logo imagen={'../../../../../public/logo.svg'} texto={'Lorem Ipsum'} />
+                    <Logo imagen={'/logo.svg'} texto={'Lorem Ipsum'} />
                     <Text as="span" clase="pt-1">Gestion interna</Text>
                 </div>
                 <div className="d-flex align-items-center gap-3">
