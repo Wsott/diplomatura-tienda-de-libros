@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Link, Outlet, useNavigate } from "react-router";
-import { useCarrito } from "../../features/Carrito/useCarrito";
+import { useCarrito } from "../../features/carrito";
 import { Brand, Lines } from "../../shared/components/public/PublicVisual";
 import { MENU_PUBLICO as menu, RUTAS } from "../router/rutas";
-import "../../pages/public/PublicInicio.css";
-import "../../pages/public/PublicVistas.css";
+import "../../shared/styles/PublicInicio.css";
+import "../../shared/styles/PublicVistas.css";
 
 export default function PublicLayout() {
   const [menuAbierto, setMenuAbierto] = useState(false);

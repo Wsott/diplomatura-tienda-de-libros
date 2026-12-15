@@ -1,7 +1,7 @@
 import { RUTAS } from "../../../app/router/rutas";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { useCarrito } from "../../../features/Carrito/useCarrito";
+import { useCarrito } from "../hooks/useCarrito";
 import { Link } from "react-router";
 import { Button, Books, Field, Empty, Steps } from "../../../shared/components/public/PublicWidgets";
 import { Placeholder } from "../../../shared/components/public/PublicVisual";

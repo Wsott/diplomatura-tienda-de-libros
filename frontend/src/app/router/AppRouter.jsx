@@ -1,13 +1,10 @@
 import PublicLayout from "../layout/PublicLayout"
-import CarritoProvider from "../../features/Carrito/CarritoProvider"
-import Catalogo from "../../pages/public/catalogo/Catalogo"
-import Detalle from "../../pages/public/catalogo/Detalle"
-import { Cart, Confirmacion } from "../../pages/public/carrito/Carrito"
-import { Auth, Recuperar } from "../../pages/public/acceso/Acceso"
-import Cuenta from "../../pages/public/cuenta/Cuenta"
-import PublicInicio from "../../pages/public/PublicInicio"
+import { CarritoProvider, Cart, Confirmacion } from "../../features/carrito"
+import { Catalogo, Detalle } from "../../features/catalogo"
+import { Auth, Recuperar } from "../../features/acceso"
+import { Cuenta } from "../../features/cuenta"
+import { PublicInicio } from "../../features/inicio"
 import PrivateInicio from "../../pages/private/PrivateInicio"
-import PrivatePlaceholder from "../../pages/private/PrivatePlaceholder"
 import PrivateLayout from "../layout/PrivateLayout"
 import { RUTAS } from "./rutas"
 import { Routes, Route } from "react-router"
@@ -34,13 +31,6 @@ export default function AppRouter () {
             {/* <Route element = {<RequireAuth/>}> */}
                 <Route element = {<PrivateLayout/>}>
                     <Route path = {RUTAS.panelInicio} element = {<PrivateInicio/>}/>
-                    <Route path = {RUTAS.panelStock} element = {<PrivatePlaceholder/>}/>
-                    <Route path = {RUTAS.panelDeposito} element = {<PrivatePlaceholder/>}/>
-                    <Route path = {RUTAS.panelPedidos} element = {<PrivatePlaceholder/>}/>
-                    <Route path = {RUTAS.panelAdminReportes} element = {<PrivatePlaceholder/>}/>
-                    <Route path = {RUTAS.panelAdminGastos} element = {<PrivatePlaceholder/>}/>
-                    <Route path = {RUTAS.panelAdminRoles} element = {<PrivatePlaceholder/>}/>
-                    <Route path = {RUTAS.panelAdminPromociones} element = {<PrivatePlaceholder/>}/>
                 </Route>
             {/* </Route> */}
         </Routes>

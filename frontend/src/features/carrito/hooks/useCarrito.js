@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { CarritoContext } from './CarritoContext'
+import { CarritoContext } from '../CarritoContext'
 
 export function useCarrito() {
   const carrito = useContext(CarritoContext)

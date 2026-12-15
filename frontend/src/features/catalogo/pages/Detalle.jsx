@@ -1,6 +1,6 @@
 import { RUTAS } from "../../../app/router/rutas";
 import { useState } from "react";
-import { useCarrito } from "../../../features/Carrito/useCarrito";
+import { useCarrito } from "../../../features/carrito";
 import { Button, Books } from "../../../shared/components/public/PublicWidgets";
 import { Lines, Placeholder } from "../../../shared/components/public/PublicVisual";
 export default function Detalle() {

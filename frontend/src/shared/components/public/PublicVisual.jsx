@@ -1,6 +1,6 @@
 import { RUTAS } from "../../../app/router/rutas";
 import { Link } from "react-router";
-import { useCarrito } from "../../../features/Carrito/useCarrito";
+import { useCarrito } from "../../../features/carrito/hooks/useCarrito";
 
 export function Placeholder({ label, className = "" }) {
   return (

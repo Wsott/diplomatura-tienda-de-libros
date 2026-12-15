@@ -1,7 +1,7 @@
-import { RUTAS } from "../../app/router/rutas";
+import { RUTAS } from "../../../app/router/rutas";
 import { Link } from "react-router";
-import { BookCard, Lines, Placeholder } from "../../shared/components/public/PublicVisual";
-import { CATEGORIAS } from "../../shared/components/public/datosPublicos";
+import { BookCard, Lines, Placeholder } from "../../../shared/components/public/PublicVisual";
+import { CATEGORIAS } from "../../../shared/components/public/datosPublicos";
 
 export default function PublicInicio() {
   const categorias = CATEGORIAS;
