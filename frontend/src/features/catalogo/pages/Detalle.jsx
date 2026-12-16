@@ -1,84 +1,22 @@
-import { RUTAS } from "../../../app/router/rutas";
-import { useState } from "react";
-import { useCarrito } from "../../../features/carrito";
-import { Button, Books } from "../../../shared/components/public/PublicWidgets";
-import { Lines, Placeholder } from "../../../shared/components/public/PublicVisual";
+import { useState } from 'react'
+import { Link, useParams } from 'react-router'
+import { useCatalogo } from '../hooks/useCatalogo'
+import { useCarrito } from '../../carrito/hooks/useCarrito'
+
 export default function Detalle() {
-  const { agregar } = useCarrito();
-  const [cantidad, setCantidad] = useState(1);
-  return (
-    <div className="public-container pv-page">
-      <p className="pv-crumb">Inicio / Catálogo / Novela / Título del libro</p>
-      <div className="pv-detail">
-        <div>
-          <Placeholder className="pv-detail-cover" label="Portada" />
-          <div className="pv-thumbs">
-            <Placeholder />
-            <Placeholder />
-            <Placeholder />
-          </div>
-        </div>
-        <div>
-          <h1>Título del libro</h1>
-          <p>por Autor/a · Editorial [EDITORIAL] · ISBN [ISBN]</p>
-          <h2>
-            $ ── <del>$ ──</del>
-          </h2>
-          <p>En stock · Quedan [N] ejemplares</p>
-          <div className="pv-quantity">
-            Cantidad{" "}
-            <button onClick={() => setCantidad(Math.max(1, cantidad - 1))}>
-              −
-            </button>
-            <span>{cantidad}</span>
-            <button onClick={() => setCantidad(cantidad + 1)}>+</button>
-          </div>
-          <div className="pv-actions">
-            <Button onClick={() => agregar(cantidad)}>Agregar al carrito</Button>
-            <Button href={RUTAS.listas} secondary>
-              Agregar a lista de deseos
-            </Button>
-          </div>
-          <div className="pv-box">
-            <strong>Preventa · salida estimada: [FECHA]</strong>
-            <p>Reservá tu ejemplar</p>
-            <Button onClick={() => agregar(cantidad)}>Reservar ejemplar</Button>
-          </div>
-          <div className="pv-box">
-            Retiro en el local: [DISPONIBILIDAD]
-            <br />
-            Envío a domicilio: [COSTO Y PLAZO]
-            <br />
-            Medios de pago: [MEDIOS]
-          </div>
-        </div>
-      </div>
-      <div className="pv-detail-info">
-        <nav>Sinopsis Ficha técnica Envíos y devoluciones</nav>
-        <h2>Sinopsis</h2>
-        <Lines />
-        <Lines />
-        <h2>Ficha técnica</h2>
-        <table>
-          <tbody>
-            {[
-              "Autor",
-              "Editorial",
-              "Fecha de publicación",
-              "Páginas",
-              "Idioma",
-              "ISBN",
-            ].map((x) => (
-              <tr key={x}>
-                <th>{x}</th>
-                <td>[{x.toUpperCase()}]</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <h2>Más del mismo autor</h2>
-        <Books />
-      </div>
-    </div>
-  );
+  const { id } = useParams()
+  const { datos, cargando, error } = useCatalogo()
+  const { agregar } = useCarrito()
+  const [cantidad, setCantidad] = useState(1)
+  if (cargando) return <p>Cargando libro...</p>
+  if (error) return <p>No se pudo cargar el libro.</p>
+  const libro = datos.find(l => String(l.id) === id)
+  if (!libro) return <div className="public-container pv-page"><h1>Libro no encontrado</h1><Link to="/catalogo">Volver al catálogo</Link></div>
+  return <div className="public-container pv-page"><div className="pv-detail">
+    <img src={libro.portadaUrl} alt={`Portada de ${libro.titulo}`} style={{maxWidth:'100%'}} />
+    <div><h1>{libro.titulo}</h1><p>{libro.autor} · {libro.editorial} · ISBN {libro.isbn}</p>
+    <h2>$ {libro.precioActual.toLocaleString('es-AR')}</h2><p>{libro.enPreventa ? 'Preventa no disponible' : `Disponibles: ${libro.stock.actual}`}</p>
+    <label>Cantidad <input type="number" min="1" max={Math.max(1, libro.stock.actual)} value={cantidad} onChange={e => setCantidad(Math.max(1, Math.min(libro.stock.actual || 1, Number(e.target.value) || 1)))} /></label>
+    <button className="public-button" disabled={!libro.stock.actual || libro.enPreventa} onClick={() => agregar(libro, cantidad)}>Agregar al carrito</button></div></div>
+    <h2>Sinopsis</h2><p>{libro.sinopsis}</p><p>Idioma: {libro.idioma} · Páginas: {libro.paginas}</p></div>
 }

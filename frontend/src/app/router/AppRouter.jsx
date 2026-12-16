@@ -1,3 +1,5 @@
+import RequireAuth from '../../features/acceso/components/RequireAuth'
+import NotFound, { EnConstruccion } from '../../shared/pages/NotFound'
 import PublicLayout from "../layout/PublicLayout"
 import { CarritoProvider, Cart, Confirmacion } from "../../features/carrito"
 import { Catalogo, Detalle } from "../../features/catalogo"
@@ -36,9 +38,13 @@ export default function AppRouter () {
                 <Route path={RUTAS.confirmacion} element={<Confirmacion />} />
                 <Route path={RUTAS.ingresar} element={<Auth />} />
                 <Route path={RUTAS.recuperar} element={<Recuperar />} />
+                <Route element={<RequireAuth />}>
                 <Route path={RUTAS.cuenta} element={<Cuenta vista="cuenta" />} />
                 <Route path={RUTAS.datos} element={<Cuenta vista="datos" />} />
                 <Route path={RUTAS.listas} element={<Cuenta vista="listas" />} />
+                </Route>
+                <Route path={RUTAS.ayuda} element={<EnConstruccion />} />
+                <Route path={RUTAS.contacto} element={<EnConstruccion />} />
             </Route>
 
             {/* <Route element = {<RequireAuth/>}> */}
@@ -63,6 +69,7 @@ export default function AppRouter () {
                     <Route path = {`${RUTAS.panelAdminPromocionesEditar}/:id`} element = {<PrivateEditarPromocion/>}/>
                 </Route>
             {/* </Route> */}
+            <Route path="*" element={<NotFound />} />
         </Routes>
     )
 }

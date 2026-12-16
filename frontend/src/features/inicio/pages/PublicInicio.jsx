@@ -1,6 +1,7 @@
+import Books from "../../catalogo/components/Books";
 import { RUTAS } from "../../../app/router/rutas";
 import { Link } from "react-router";
-import { BookCard, Lines, Placeholder } from "../../../shared/components/public/PublicVisual";
+import { Lines, Placeholder } from "../../../shared/components/public/PublicVisual";
 import { CATEGORIAS } from "../../../shared/components/public/datosPublicos";
 
 export default function PublicInicio() {
@@ -84,11 +85,7 @@ export default function PublicInicio() {
                   <h2>Más vendidos</h2>
                   <Link to={RUTAS.catalogo}>Ver todos</Link>
                 </div>
-                <div className="public-books">
-                  {Array.from({ length: 4 }, (_, i) => (
-                    <BookCard key={i} oferta={i === 1} />
-                  ))}
-                </div>
+                <Books count={4} tipo="Más vendidos" />
               </div>
             </section>
             <section className="public-section">
@@ -114,11 +111,7 @@ export default function PublicInicio() {
                   <h2>Preventa: reservá tu ejemplar</h2>
                   <Link to={RUTAS.preventa}>Ver todas</Link>
                 </div>
-                <div className="public-books">
-                  {Array.from({ length: 4 }, (_, i) => (
-                    <BookCard key={i} preventa />
-                  ))}
-                </div>
+                <Books count={4} tipo="Preventa" />
               </div>
             </section>
   </>;

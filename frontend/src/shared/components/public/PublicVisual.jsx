@@ -1,6 +1,5 @@
 import { RUTAS } from "../../../app/router/rutas";
 import { Link } from "react-router";
-import { useCarrito } from "../../../features/carrito/hooks/useCarrito";
 
 export function Placeholder({ label, className = "" }) {
   return (
@@ -25,35 +24,6 @@ export function Brand() {
       <Placeholder className="public-brand-icon" />
       <strong>Librería [NOMBRE]</strong>
     </Link>
-  );
-}
-
-export function BookCard({ preventa, oferta }) {
-  const { agregar } = useCarrito();
-  return (
-    <article className="public-book">
-      <div className="public-book-cover">
-        <Placeholder />
-        {(preventa || oferta) && (
-          <span className="public-badge">
-            {preventa ? "Preventa" : "Oferta"}
-          </span>
-        )}
-      </div>
-      <Link to={RUTAS.libroEjemplo}>
-        <strong>Título del libro</strong>
-      </Link>
-      <span className="public-muted">Autor/a</span>
-      <div className="public-price">$ ── {oferta && <del>$ ──</del>}</div>
-      <button
-        className={
-          preventa ? "public-button public-button-outline" : "public-button"
-        }
-        onClick={() => agregar()}
-      >
-        {preventa ? "Reservar" : "Agregar al carrito"}
-      </button>
-    </article>
   );
 }
 

@@ -1,113 +1,32 @@
-import { RUTAS } from "../../../app/router/rutas";
-import { useState } from "react";
-import { useLocation } from "react-router";
-import { CATEGORIAS } from "../../../shared/components/public/datosPublicos";
-import { Link } from "react-router";
-import { Button, Books, Field, Empty } from "../../../shared/components/public/PublicWidgets";
-import { Placeholder } from "../../../shared/components/public/PublicVisual";
-function Filter() {
-  return (
-    <form className="pv-filter" onSubmit={(e) => e.preventDefault()}>
-      <strong>Categorías</strong>
-      {CATEGORIAS.slice(0, 6).map((c) => (
-        <label key={c}>
-          <input type="checkbox" /> {c}
-        </label>
-      ))}
-      <Link to={RUTAS.catalogo}>Ver más categorías</Link>
-      <strong>Rango de precios</strong>
-      <div className="pv-row">
-        <Field label="Mínimo" placeholder="$ —" />
-        <Field label="Máximo" placeholder="$ —" />
-      </div>
-      <label>
-        Autor
-        <select>
-          <option>Todos los autores</option>
-        </select>
-      </label>
-      <label>
-        Editorial
-        <select>
-          <option>Todas las editoriales</option>
-        </select>
-      </label>
-      <label>
-        <input type="checkbox" /> Solo libros en oferta
-      </label>
-      <label>
-        <input type="checkbox" /> Solo con stock disponible
-      </label>
-      <Button disabled>Aplicar filtros</Button>
-      <small>Filtros disponibles al conectar el catálogo.</small>
-      <button type="reset" className="public-button public-button-outline">
-        Limpiar filtros
-      </button>
-    </form>
-  );
-}
+import { useState } from 'react'
+import { useLocation } from 'react-router'
+import { useCatalogo } from '../hooks/useCatalogo'
+import BookCard from '../components/BookCard'
+import { useCarrito } from '../../carrito/hooks/useCarrito'
+
+const normalizar = valor => String(valor || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 export default function Catalogo({ tipo }) {
-  const [filtros, setFiltros] = useState(false);
-  const q = new URLSearchParams(useLocation().search).get("q");
-  return (
-    <div className="public-container pv-page">
-      <p className="pv-crumb">Inicio / {tipo}</p>
-      <h1>
-        {q ? `Resultados para «${q}»` : tipo}{" "}
-        <small>[N] libros encontrados</small>
-      </h1>
-      {tipo !== "Catálogo" && tipo !== "Preventa" && (
-        <Placeholder
-          className="pv-banner"
-          label={`Banner: ${tipo.toLowerCase()} de la semana`}
-        />
-      )}{" "}
-      {tipo === "Preventa" && (
-        <div className="pv-presale">
-          ① Reservá tu ejemplar ② Te avisamos cuando llegue ③ Retirá o recibí en
-          casa
-        </div>
-      )}
-      <button
-        className="public-button public-button-outline pv-filter-toggle"
-        onClick={() => setFiltros(!filtros)}
-        aria-expanded={filtros}
-      >
-        Filtros
-      </button>
-      <div className="pv-catalog">
-        <aside className={filtros ? "pv-filter-open" : ""}>
-          <Filter />
-        </aside>
-        <div>
-          <div className="pv-sort">
-            <span>{tipo === "Catálogo" ? "Todos los libros" : tipo}</span>
-            <label>
-              Ordenar por{" "}
-              <select>
-                <option>Más vendidos</option>
-                <option>Más recientes</option>
-                <option>Menor precio</option>
-              </select>
-            </label>
-          </div>
-          {q ? (
-            <Empty
-              title="No encontramos libros que coincidan"
-              text="Revisá que el título, autor o ISBN estén bien escritos."
-              action="Ver todo el catálogo"
-              href={RUTAS.catalogo}
-            />
-          ) : (
-            <>
-              <Books count={12} tipo={tipo} />
-              <div className="pv-pagination">
-                ‹ <b>1</b> 2 3 … 8 ›
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+  const { datos, cargando, error } = useCatalogo()
+  const { agregar } = useCarrito()
+  const parametros = new URLSearchParams(useLocation().search)
+  const [categoria, setCategoria] = useState('')
+  const [autor, setAutor] = useState('')
+  const [editorial, setEditorial] = useState('')
+  const [minimo, setMinimo] = useState('')
+  const [maximo, setMaximo] = useState('')
+  const [stock, setStock] = useState(false)
+  const [orden, setOrden] = useState('vendidos')
+  const q = normalizar(parametros.get('q'))
+  if (cargando) return <p>Cargando catálogo...</p>
+  if (error) return <p>No se pudo cargar el catálogo.</p>
+  const opciones = clave => [...new Set(datos.map(l => l[clave]).filter(Boolean))].sort()
+  const seleccion = categoria || parametros.get('categoria') || ''
+  const libros = datos.filter(l => (!q || [l.titulo,l.autor,l.isbn].some(v => normalizar(v).includes(q))) && (!seleccion || seleccion === 'todas' || l.categoria === seleccion) && (!autor || l.autor === autor) && (!editorial || l.editorial === editorial) && (!minimo || l.precioActual >= Number(minimo)) && (!maximo || l.precioActual <= Number(maximo)) && (!stock || l.stock.actual > 0) && (tipo !== 'Novedades' || l.esNovedad) && (tipo !== 'Preventa' || l.enPreventa) && (tipo !== 'Ofertas' || l.precioActual < l.precio))
+  libros.sort((a,b) => orden === 'precio' ? a.precioActual - b.precioActual : orden === 'recientes' ? b.fechaCreacion.localeCompare(a.fechaCreacion) : Number(b.masVendido) - Number(a.masVendido))
+  return <div className="public-container pv-page"><h1>{tipo}</h1><p>{libros.length} libros encontrados</p><div className="pv-catalog"><aside className="pv-filter">
+    <label>Categoría <select value={seleccion || 'todas'} onChange={e => setCategoria(e.target.value || 'todas')}><option value="todas">Todas</option>{opciones('categoria').map(x => <option key={x}>{x}</option>)}</select></label>
+    <label>Autor <select value={autor} onChange={e => setAutor(e.target.value)}><option value="">Todos</option>{opciones('autor').map(x => <option key={x}>{x}</option>)}</select></label>
+    <label>Editorial <select value={editorial} onChange={e => setEditorial(e.target.value)}><option value="">Todas</option>{opciones('editorial').map(x => <option key={x}>{x}</option>)}</select></label>
+    <label>Precio mínimo <input type="number" min="0" value={minimo} onChange={e => setMinimo(e.target.value)} /></label><label>Precio máximo <input type="number" min="0" value={maximo} onChange={e => setMaximo(e.target.value)} /></label><label><input type="checkbox" checked={stock} onChange={e => setStock(e.target.checked)} /> Solo con stock</label>
+    </aside><div><label>Ordenar <select value={orden} onChange={e => setOrden(e.target.value)}><option value="vendidos">Más vendidos</option><option value="recientes">Más recientes</option><option value="precio">Menor precio</option></select></label>{libros.length ? <div className="public-books">{libros.map(libro => <BookCard key={libro.id} libro={libro} onAgregar={agregar} />)}</div> : <p>No encontramos libros que coincidan.</p>}</div></div></div>
 }

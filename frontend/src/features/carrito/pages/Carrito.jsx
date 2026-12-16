@@ -1,166 +1,33 @@
-import { RUTAS } from "../../../app/router/rutas";
-import { useState } from "react";
-import { useNavigate } from "react-router";
-import { useCarrito } from "../hooks/useCarrito";
-import { Link } from "react-router";
-import { Button, Books, Field, Empty, Steps } from "../../../shared/components/public/PublicWidgets";
-import { Placeholder } from "../../../shared/components/public/PublicVisual";
+import { useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { useCarrito } from '../hooks/useCarrito'
+import { useCatalogo } from '../../catalogo/hooks/useCatalogo'
+import { RUTAS } from '../../../app/router/rutas'
+
+const pesos = n => `$ ${n.toLocaleString('es-AR')}`
 export function Cart() {
-  const { cantidad: count, actualizar: change } = useCarrito();
-  const [checkout, setCheckout] = useState(false);
-  const navigate = useNavigate();
-  return (
-    <div className="public-container pv-page">
-      <p className="pv-crumb">Inicio / Carrito</p>
-      <Steps active={checkout ? 2 : 1} />
-      {count === 0 ? (
-        <>
-          <Empty
-            title="Tu carrito está vacío"
-            text="Todavía no agregaste libros. Explorá el catálogo o revisá tu lista de deseos."
-            action="Explorar el catálogo"
-            href={RUTAS.catalogo}
-          />
-          <h2>Más vendidos</h2>
-          <Books />
-        </>
-      ) : (
-        <>
-          <h1>
-            {checkout ? "Paso 2 · Datos, entrega y pago" : "Paso 1 · Carrito"}
-          </h1>
-          <div className="pv-cart-layout">
-            <div>
-              {checkout ? (
-                <form
-                  id="checkout"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    change(0);
-                    navigate(RUTAS.confirmacion);
-                  }}
-                >
-                  <div className="pv-box">
-                    <h3>Datos de contacto</h3>
-                    <div className="pv-row">
-                      <Field label="Nombre" required />
-                      <Field label="Apellido" required />
-                      <Field label="Email" type="email" required />
-                      <Field label="Teléfono" />
-                    </div>
-                  </div>
-                  <div className="pv-box">
-                    <h3>Entrega</h3>
-                    <label>
-                      <input type="radio" name="entrega" defaultChecked />{" "}
-                      Retiro en el local
-                    </label>
-                    <br />
-                    <label>
-                      <input type="radio" name="entrega" /> Envío a domicilio
-                    </label>
-                    <Field label="Dirección" />
-                    <div className="pv-row">
-                      <Field label="Ciudad" />
-                      <Field label="Código postal" />
-                    </div>
-                  </div>
-                  <div className="pv-box">
-                    <h3>Pago</h3>
-                    {[
-                      "Tarjeta de crédito o débito",
-                      "Transferencia bancaria",
-                      "Efectivo al retirar",
-                    ].map((p, i) => (
-                      <div key={p}>
-                        <label>
-                          <input
-                            type="radio"
-                            name="pago"
-                            defaultChecked={i === 0}
-                          />{" "}
-                          {p}
-                        </label>
-                      </div>
-                    ))}
-                  </div>
-                </form>
-              ) : (
-                <>
-                  <div className="pv-box pv-cart-item">
-                    <Placeholder />
-                    <div>
-                      <strong>Título del libro</strong>
-                      <p>
-                        Autor/a
-                        <br />$ ──
-                      </p>
-                    </div>
-                    <div className="pv-quantity">
-                      <button onClick={() => change(count - 1)}>−</button>
-                      <span>{count}</span>
-                      <button onClick={() => change(count + 1)}>+</button>
-                    </div>
-                    <button onClick={() => change(0)}>Quitar</button>
-                  </div>
-                  <Field label="Código de descuento" placeholder="[CÓDIGO]" />
-                </>
-              )}
-            </div>
-            <aside className="pv-box">
-              <h3>Resumen</h3>
-              <p>
-                Subtotal <span className="pv-right">$ ──</span>
-              </p>
-              <p>
-                Descuento <span className="pv-right">$ ──</span>
-              </p>
-              <p>
-                Entrega <span className="pv-right">A definir</span>
-              </p>
-              <hr />
-              <strong>
-                Total <span className="pv-right">$ ──</span>
-              </strong>
-              <div className="pv-actions">
-                {checkout ? (
-                  <Button type="submit" form="checkout">
-                    Ver confirmación de ejemplo
-                  </Button>
-                ) : (
-                  <Button onClick={() => setCheckout(true)}>
-                    Finalizar compra
-                  </Button>
-                )}
-                <Link to={RUTAS.catalogo}>Seguir comprando</Link>
-              </div>
-            </aside>
-          </div>
-        </>
-      )}
-    </div>
-  );
+  const { items, actualizar, quitar, vaciar } = useCarrito()
+  const { datos, cargando, error } = useCatalogo()
+  const [checkout, setCheckout] = useState(false)
+  const navigate = useNavigate()
+  if (cargando) return <p>Cargando carrito...</p>
+  if (error) return <p>No se pudo cargar el carrito.</p>
+  const lineas = items.map(item => ({ ...item, libro: datos.find(l => l.id === item.id) }))
+  const invalido = lineas.some(x => !x.libro || x.libro.enPreventa || x.cantidad > x.libro.stock.actual)
+  const total = lineas.reduce((n, x) => n + (x.libro?.precioActual || 0) * x.cantidad, 0)
+  return <div className="public-container pv-page"><h1>Carrito</h1>{!items.length ? <p>Tu carrito está vacío. <Link to={RUTAS.catalogo}>Explorar catálogo</Link></p> : <>
+    {lineas.map(({ id, cantidad, libro }) => <div className="pv-box pv-cart-item" key={id}>
+      {libro?.portadaUrl && <img src={libro.portadaUrl} alt="" width="70" />}
+      <div><strong>{libro?.titulo || 'Libro no disponible'}</strong><p>{libro ? `${libro.autor} · ${pesos(libro.precioActual)} por unidad` : 'Este libro ya no está disponible.'}</p>{libro && cantidad > libro.stock.actual && <p>Stock disponible: {libro.stock.actual}</p>}</div>
+      {libro && libro.stock.actual > 0 && <label>Cantidad <input type="number" min="1" max={libro.stock.actual} value={cantidad} onChange={e => actualizar(id, Number(e.target.value) || 1, libro.stock.actual)} /></label>}
+      <button onClick={() => quitar(id)}>Quitar</button></div>)}
+    <p>Subtotal: <strong>{pesos(total)}</strong></p><p>Envío y descuentos no incluidos.</p>
+    {invalido && <p>Revisá la disponibilidad y las cantidades antes de continuar.</p>}
+    {!checkout ? <button className="public-button" disabled={invalido} onClick={() => setCheckout(true)}>Continuar</button> : <form onSubmit={e => { e.preventDefault(); navigate(RUTAS.confirmacion, { state: { lineas: lineas.map(x => ({ titulo: x.libro.titulo, cantidad: x.cantidad, precio: x.libro.precioActual })), total } }); vaciar() }}>
+      <p>Demostración: no se registrará un pedido ni se realizará un pago.</p><label>Nombre <input required /></label> <label>Email <input type="email" required /></label> <button className="public-button" disabled={invalido}>Ver confirmación de ejemplo</button></form>}
+    </>}</div>
 }
 export function Confirmacion() {
-  return (
-    <div className="public-container pv-page">
-      <Steps active={4} />
-      <div className="pv-empty">
-        <div className="pv-check">✓</div>
-        <h1>Confirmación de ejemplo</h1>
-        <p>
-          Vista de demostración: no se registró ningún pedido ni se realizó un pago.
-        </p>
-        <div className="pv-box">
-          <strong>Resumen del pedido</strong>
-          <p>Título del libro $ ──</p>
-          <strong>Total $ ──</strong>
-        </div>
-        <Button href={RUTAS.cuenta}>Ver mi pedido</Button>{" "}
-        <Button href={RUTAS.catalogo} secondary>
-          Seguir comprando
-        </Button>
-      </div>
-    </div>
-  );
+  const { state } = useLocation()
+  return <div className="public-container pv-page"><h1>Confirmación de ejemplo</h1><p>No se registró ningún pedido ni se realizó un pago.</p>{state?.lineas?.map((x,i) => <p key={i}>{x.titulo} × {x.cantidad}: {pesos(x.precio * x.cantidad)}</p>)}{state && <strong>Subtotal: {pesos(state.total)}</strong>}<p><Link to={RUTAS.catalogo}>Seguir comprando</Link></p></div>
 }

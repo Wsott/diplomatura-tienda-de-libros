@@ -1,22 +1,8 @@
 import { RUTAS } from "../../../app/router/rutas";
 import ButtonBase from "../atoms/button/Button";
-import { BookCard } from "./PublicVisual";
 
 export function Button({ children, href, secondary, ...props }) {
   return <ButtonBase url={href} variante={secondary ? "outline" : "solid"} clase={`public-button ${secondary ? "public-button-outline" : ""}`} {...props}>{children}</ButtonBase>;
-}
-export function Books({ count = 4, tipo }) {
-  return (
-    <div className="public-books">
-      {Array.from({ length: count }, (_, i) => (
-        <BookCard
-          key={i}
-          preventa={tipo === "Preventa"}
-          oferta={tipo === "Ofertas"}
-        />
-      ))}
-    </div>
-  );
 }
 export function Field({ label, type = "text", placeholder, required = false }) {
   return (

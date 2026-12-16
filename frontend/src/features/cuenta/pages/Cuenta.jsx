@@ -1,15 +1,17 @@
+import { useAuth } from '../../acceso/hooks/useAuth';
+import Books from "../../catalogo/components/Books";
 import { RUTAS } from "../../../app/router/rutas";
 import { Link } from "react-router";
-import { Button, Books, Field } from "../../../shared/components/public/PublicWidgets";
+import { Button, Field } from "../../../shared/components/public/PublicWidgets";
 const accountLinks = [
   ["Mis pedidos", RUTAS.cuenta],
   ["Listas de deseos", RUTAS.listas],
   ["Favoritos", RUTAS.listas],
   ["Reservas en preventa", RUTAS.cuenta],
   ["Mis datos", RUTAS.datos],
-  ["Cerrar sesión", RUTAS.home],
 ];
 export default function Cuenta({ vista }) {
+  const { usuario, salir } = useAuth();
   return (
     <div className="public-container pv-page">
       <p className="pv-crumb">
@@ -19,7 +21,8 @@ export default function Cuenta({ vista }) {
       </p>
       <div className="pv-account">
         <aside className="pv-box">
-          <strong>Hola, [Nombre]</strong>
+          <strong>Hola, {usuario.nombre}</strong>
+          <button onClick={salir}>Cerrar sesión</button>
           {accountLinks.map(([label, url]) => (
             <Link
               className={
