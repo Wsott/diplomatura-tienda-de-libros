@@ -1,10 +1,10 @@
 .solid {
   --bs-btn-bg: var(--color-primary);
   --bs-btn-border-color: var(--color-primary);
-  --bs-btn-color: #fff;
+  --bs-btn-color: var(--color-white);
   --bs-btn-hover-bg: var(--color-primary-hover);
   --bs-btn-hover-border-color: var(--color-primary-hover);
-  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-color: var(--color-white);
   --bs-btn-active-bg: var(--color-primary-active);
   --bs-btn-active-border-color: var(--color-primary-active);
 }
@@ -14,12 +14,26 @@
   --bs-btn-border-color: var(--color-primary);
   --bs-btn-hover-bg: var(--color-primary);
   --bs-btn-hover-border-color: var(--color-primary);
-  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-primary-active);
+  --bs-btn-active-border-color: var(--color-primary-active);
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-disabled-color: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
 }
 
+/* Secundario: blanco con borde del papel. Al pasar el mouse se tine de primario. */
 .light {
-  --bs-btn-bg: var(--color-light);
+  --bs-btn-bg: var(--color-white);
   --bs-btn-border-color: var(--color-light-border);
   --bs-btn-color: var(--color-text);
-  --bs-btn-hover-bg: var(--color-light-border);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-primary-active);
+  --bs-btn-active-border-color: var(--color-primary-active);
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-disabled-bg: var(--color-white);
+  --bs-btn-disabled-color: var(--color-text-secondary);
+  --bs-btn-disabled-border-color: var(--color-light-border);
 }
