@@ -1,6 +1,6 @@
 import { obtenerAutores, obtenerCategorias, obtenerEditoriales } from '../../../shared/api/catalogoLibros'
 import { repoPromociones } from '../../../shared/api/repositorios'
-import { calcularPrecioFinal } from '../../Promociones/utils/precioPromocion'
+import { calcularPrecioFinal } from '../../promociones'
 import { obtenerLibrosConStock } from '../../../shared/api/librosConStock'
 
 export async function obtenerCatalogo() {
