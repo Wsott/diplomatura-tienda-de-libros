@@ -1,5 +1,8 @@
 import RequireAuth from '../../features/acceso/components/RequireAuth'
-import NotFound, { EnConstruccion } from '../../shared/pages/NotFound'
+import NotFound from '../../shared/pages/NotFound'
+import { Ayuda } from '../../features/ayuda'
+import { Contacto } from '../../features/contacto'
+import { SeguimientoPedido, ConsultarReclamar } from '../../features/pedidos'
 import PublicLayout from "../layout/PublicLayout"
 import { CarritoProvider, Cart, Confirmacion } from "../../features/carrito"
 import { Catalogo, Detalle } from "../../features/catalogo"
@@ -42,9 +45,11 @@ export default function AppRouter () {
                 <Route path={RUTAS.cuenta} element={<Cuenta vista="cuenta" />} />
                 <Route path={RUTAS.datos} element={<Cuenta vista="datos" />} />
                 <Route path={RUTAS.listas} element={<Cuenta vista="listas" />} />
+                <Route path={RUTAS.pedido} element={<SeguimientoPedido />} />
+                <Route path={RUTAS.solicitud} element={<ConsultarReclamar />} />
                 </Route>
-                <Route path={RUTAS.ayuda} element={<EnConstruccion />} />
-                <Route path={RUTAS.contacto} element={<EnConstruccion />} />
+                <Route path={RUTAS.ayuda} element={<Ayuda />} />
+                <Route path={RUTAS.contacto} element={<Contacto />} />
             </Route>
 
             {/* <Route element = {<RequireAuth/>}> */}

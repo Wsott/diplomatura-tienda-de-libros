@@ -86,6 +86,7 @@ export default function Cuenta({ vista }) {
           ) : (
             <>
               <h1>Mis pedidos</h1>
+              <p>Los pedidos que aparecen a continuación son de ejemplo.</p>
               <div className="pv-box">
                 <table>
                   <thead>
@@ -99,7 +100,9 @@ export default function Cuenta({ vista }) {
                   <tbody>
                     {["Pendiente", "En preparación", "Entregado"].map((x) => (
                       <tr key={x}>
-                        <td># ──</td>
+                        <td>
+                          <Link to={RUTAS.pedidoEjemplo}># ──</Link>
+                        </td>
                         <td>[FECHA]</td>
                         <td>{x}</td>
                         <td>$ ──</td>

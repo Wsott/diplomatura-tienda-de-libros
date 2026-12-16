@@ -1,3 +1,42 @@
-import { Link } from 'react-router'
-export default function NotFound() { return <main className="public-container pv-page"><h1>Página no encontrada</h1><p>La dirección no existe.</p><Link to="/">Volver al inicio</Link></main> }
-export function EnConstruccion() { return <main className="public-container pv-page"><h1>Sección en construcción</h1><p>Esta sección estará disponible próximamente.</p><Link to="/">Volver al inicio</Link></main> }
+import { RUTAS } from "../../app/router/rutas";
+import { useNavigate } from "react-router";
+import { Button } from "../components/public/PublicWidgets";
+
+export default function NoEncontrado() {
+  const navigate = useNavigate();
+
+  return (
+    <div className="public-container pv-page">
+      <div className="pv-404">
+        <div className="pv-empty-icon">?</div>
+        <h1>No encontramos la página que buscabas</h1>
+        <p>
+          Puede que el enlace haya cambiado o que el libro ya no esté
+          disponible.
+        </p>
+        <form
+          className="public-search"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const q = new FormData(event.currentTarget).get("q").trim();
+            navigate(
+              q
+                ? `${RUTAS.catalogo}?${new URLSearchParams({ q })}`
+                : RUTAS.catalogo
+            );
+          }}
+        >
+          <input
+            name="q"
+            aria-label="Buscar libros"
+            placeholder="Título, autor o ISBN"
+          />
+          <Button type="submit">Buscar</Button>
+        </form>
+        <Button href={RUTAS.catalogo} secondary>
+          Ver el catálogo
+        </Button>
+      </div>
+    </div>
+  );
+}

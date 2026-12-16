@@ -1,3 +1,5 @@
 export { default as PrivatePedidos } from './pages/PrivatePedidos'
 export { default as PrivateContinuarPedido } from './pages/PrivateContinuarPedido'
 export { default as PrivateFormSolicitud } from './pages/PrivateFormSolicitud'
+export { default as SeguimientoPedido } from './pages/SeguimientoPedido'
+export { default as ConsultarReclamar } from './pages/ConsultarReclamar'
