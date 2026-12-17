@@ -68,7 +68,10 @@ frontend/
   public/json/        Datos de ejemplo
   src/
     app/              Router, rutas y layouts
-    pages/            Una página por ruta (solo compone)
-    features/         Lógica y componentes por tema de negocio
+    features/         Módulos con sus páginas, componentes y lógica
     shared/           Componentes, modelos, api y utilidades reutilizables
 ```
+
+Más información sobre la organización anterior y la nueva: [Cambio de estructura del frontend](docs/cambio-estructura-frontend.md).
+
+Propuesta para el servidor: [Arquitectura del backend](docs/arquitectura-backend.md).
