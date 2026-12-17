@@ -379,6 +379,22 @@
   font-size: var(--text-sm);
 }
 
+/* Aviso con las credenciales de prueba: recuadro suave, más chico que el cuerpo */
+.pv-hint {
+  background: var(--color-light);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  padding: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-4);
+}
+
+/* Enlace "¿Olvidaste tu contraseña?" */
+.pv-auth-link {
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
 .pv-recovery {
   grid-template-columns: minmax(0, 400px);
   justify-content: center;

@@ -24,10 +24,12 @@ export function Auth() {
             {error}
           </div>
         )}
-        <label>Email <input name="email" type="email" required /></label>
-        <label>Contraseña <input name="password" type="password" required /></label>
-        <p>Acceso de prueba: demo@libreria.test / demo1234</p>
-        <p>
+        {/* Mismas clases que <Field> (pv-field) para que se vea igual que "Crear cuenta";
+            no se usa <Field> porque no admite `name`, necesario para leer el FormData. */}
+        <label className="pv-field">Email <input name="email" type="email" autoComplete="email" required /></label>
+        <label className="pv-field">Contraseña <input name="password" type="password" autoComplete="current-password" required /></label>
+        <p className="pv-hint">Acceso de prueba: demo@libreria.test / demo1234</p>
+        <p className="pv-auth-link">
           <Link to={RUTAS.recuperar}>¿Olvidaste tu contraseña?</Link>
         </p>
         <Button>Ingresar</Button>
