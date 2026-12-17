@@ -336,7 +336,12 @@
   gap: var(--space-7);
 }
 
+/* Card en columna: junto con el margin-top:auto del botón, lo deja siempre al pie
+   aunque el título ocupe 1 o 2 líneas. El mismo alto entre cards lo da la grilla
+   (.public-books estira cada card al alto de la fila). */
 .public-book {
+  display: flex;
+  flex-direction: column;
   padding: var(--space-4);
 }
 
@@ -381,6 +386,7 @@
 
 .public-book .public-button {
   width: 100%;
+  margin-top: auto; /* empuja el botón al fondo de la card */
 }
 
 .public-promos {
