@@ -1,0 +1,67 @@
+import { useNavigate } from "react-router"
+import Badge from "../../../shared/components/atoms/badge/Badge"
+import FilterBar from "../../../shared/components/organisms/filterBar/FilterBar"
+import MiniLibro from "../../../shared/components/molecules/miniLibro/MiniLibro"
+import TablaPaginada from "../../../shared/components/molecules/tablaPaginada/TablaPaginada"
+import { useAviso } from "../../../shared/hooks/useAviso"
+import { useFiltrosPaginados } from "../../../shared/hooks/useFiltrosPaginados"
+import { RUTAS } from "../../../app/router/rutas"
+import { TODAS_CATEGORIAS, TODOS_ESTADOS } from "../services/catalogoStockService"
+import { useCatalogoStock, useCategoriasStock } from "../hooks/useCatalogoStock"
+import { ESTADOS_STOCK } from "../../../shared/utils/estadoStock"
+
+// Filtros con los que arranca la pantalla: sin filtrar nada
+const FILTROS_INICIALES = { busqueda: '', categoria: TODAS_CATEGORIAS, estado: TODOS_ESTADOS };
+
+// Opciones del filtro Estado: 'Todos' y despues el texto de cada estado
+const OPCIONES_ESTADO = [TODOS_ESTADOS, ...Object.values(ESTADOS_STOCK).map(e => e.texto)];
+
+// Texto de la ubicacion de un libro: 'Pasillo A · Estante 1'. La ubicacion es opcional: puede ser null
+// o tener solo uno de los dos datos. Sin nada devuelve un guion.
+const textoUbicacion = (ubicacion) => {
+    const partes = [ubicacion?.zona, ubicacion?.estante ? `Estante ${ubicacion.estante}` : null].filter(Boolean);
+    return partes.length ? partes.join(' · ') : '—';
+};
+
+// Consulta del stock actual: barra de filtros + tabla de libros + paginado.
+// Este componente guarda el estado de la consulta (filtros aplicados y pagina) y se lo pasa a useCatalogoStock;
+// la tabla y el paginado son genericos y solo muestran lo que reciben.
+export default function CatalogoStock () {
+    const { filtros, pagina, buscar, setPagina } = useFiltrosPaginados(FILTROS_INICIALES);
+    const { datos: categorias } = useCategoriasStock();
+    const { datos, cargando, error } = useCatalogoStock(filtros, pagina);
+    const { avisoToast } = useAviso(); // al volver de guardar un libro, la ruta trae el aviso a mostrar
+    const navigate = useNavigate(); // va antes de los return: los hooks no pueden llamarse despues de uno condicional
+
+    // Mientras llegan las categorias el select solo tiene 'Todas'
+    const campos = [
+        { id: 'fil-busqueda',  nombre: 'busqueda',  label: 'Buscar',    placeholder: 'Título o ISBN' },
+        { id: 'fil-categoria', nombre: 'categoria', label: 'Categoría', tipo: 'select', opciones: categorias ?? [TODAS_CATEGORIAS] },
+        { id: 'fil-estado',    nombre: 'estado',    label: 'Estado',    tipo: 'select', opciones: OPCIONES_ESTADO },
+    ];
+
+    const columnas = [
+        { titulo: 'Libro',     render: l => <MiniLibro titulo={l.titulo} autor={l.autor} portada={l.portadaUrl} /> },
+        { titulo: 'ISBN',      clave: 'isbn' },
+        { titulo: 'Stock',     render: l => <span className="fw-bold">{l.stock}</span> },
+        { titulo: 'Ubicación', render: l => textoUbicacion(l.ubicacion) },
+        { titulo: 'Estado',    render: l => <Badge tipo={ESTADOS_STOCK[l.estado].tipoBadge} clase="rounded-pill">{ESTADOS_STOCK[l.estado].texto}</Badge> },
+    ]
+
+    const acciones = [
+        // todavia no existe la pantalla de edicion: lleva a una pagina de relleno
+        { texto: 'Editar', onClick: libro => navigate(`${RUTAS.panelStockEditar}/${libro.id}`) },
+    ]
+
+    return (
+        <>
+            <FilterBar campos={campos} etiquetaEnvio="Buscar" onBuscar={buscar} />
+
+            <TablaPaginada datos={datos} cargando={cargando} error={error} textoError="Ocurrió un error al cargar el stock"
+                columnas={columnas} acciones={acciones} onCambiarPagina={setPagina}
+                vacio="No hay libros que coincidan con la búsqueda" />
+
+            {avisoToast}
+        </>
+    )
+}

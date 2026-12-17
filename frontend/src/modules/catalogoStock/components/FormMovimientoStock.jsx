@@ -1,0 +1,91 @@
+import { useState } from "react"
+import Button from "../../../shared/components/atoms/button/Button"
+import FormField from "../../../shared/components/molecules/formField/FormField"
+import PanelCard from "../../../shared/components/molecules/panelCard/PanelCard"
+import { useAviso } from "../../../shared/hooks/useAviso"
+import { registrarMovimiento } from "../services/movimientosStockService"
+import { useLibrosConStock } from "../hooks/useMovimientosStock"
+import { TIPOS, motivosPara } from "../utils/motivos"
+
+// Valores con los que arranca (y vuelve a quedar) el formulario
+const VALORES_INICIALES = { libroId: '', tipo: 'ingreso', cantidad: '', motivo: 'compra_proveedor', observaciones: '' };
+
+// Formulario "Movimiento de stock": registra un ingreso o un egreso de un libro.
+// Hoy la app es de solo lectura: al registrar, el servicio avisa con un Error (cuando haya API, la tabla y los ultimos movimientos se actualizarian).
+// El resultado (bien o mal) se avisa con un Toast.
+export default function FormMovimientoStock () {
+    const [valores, setValores] = useState(VALORES_INICIALES);
+    const [errores, setErrores] = useState({}); // un mensaje por campo con problema: { libroId?, cantidad? }
+    const [enviando, setEnviando] = useState(false);
+    const { mostrarAviso, avisoToast } = useAviso();
+    const { datos: libros } = useLibrosConStock();
+
+    // Opciones del select de libros: la primera es el "no elegido"
+    const opcionesLibros = [
+        { valor: '', etiqueta: 'Seleccionar libro...' },
+        ...(libros ?? []).map(l => ({ valor: String(l.id), etiqueta: l.titulo })),
+    ];
+    const libroElegido = (libros ?? []).find(l => String(l.id) === valores.libroId);
+
+    // Devuelve un manejador que guarda lo escrito en el campo `campo` y borra su error
+    const cambiar = (campo) => (evento) => {
+        setValores(anteriores => ({ ...anteriores, [campo]: evento.target.value }));
+        setErrores(anteriores => ({ ...anteriores, [campo]: undefined }));
+    };
+
+    // Al cambiar de ingreso a egreso (o al reves) los motivos posibles cambian: se vuelve al primero de la lista
+    const cambiarTipo = (tipo) => {
+        setValores(anteriores => ({ ...anteriores, tipo, motivo: motivosPara(tipo)[0].valor }));
+    };
+
+    const enviar = async (evento) => {
+        evento.preventDefault();
+        setEnviando(true);
+        try {
+            const movimiento = await registrarMovimiento({ ...valores, cantidad: Number(valores.cantidad) });
+            setValores(VALORES_INICIALES);
+            setErrores({});
+            mostrarAviso('success', `${TIPOS[movimiento.tipo]} registrado: ${movimiento.cantidad} u. de «${movimiento.titulo}»`);
+        } catch (error) {
+            setErrores(error.errores ?? {}); // si el error no es de validacion no hay campo que marcar
+            mostrarAviso('error', error.message);
+        } finally {
+            setEnviando(false);
+        }
+    };
+
+    return (
+        <PanelCard titulo="Movimiento de stock">
+            <form onSubmit={enviar} noValidate>
+                <FormField
+                    id="mov-libro" name="libroId" label="Libro" tipo="select"
+                    opciones={opcionesLibros} valor={valores.libroId} onChange={cambiar('libroId')}
+                    error={errores.libroId} ayuda={libroElegido && `Stock actual: ${libroElegido.stock.actual}`}
+                />
+
+                <FormField
+                    id="mov-tipo" name="tipo" label="Tipo de movimiento" tipo="radio"
+                    opciones={Object.entries(TIPOS).map(([valor, etiqueta]) => ({ valor, etiqueta }))}
+                    valor={valores.tipo} onChange={(evento) => cambiarTipo(evento.target.value)}
+                />
+
+                <FormField
+                    id="mov-cantidad" name="cantidad" label="Cantidad" tipo="number" placeholder="0" minimo="1" step="1"
+                    valor={valores.cantidad} onChange={cambiar('cantidad')} error={errores.cantidad}
+                />
+                <FormField
+                    id="mov-motivo" name="motivo" label="Motivo" tipo="select"
+                    opciones={motivosPara(valores.tipo)} valor={valores.motivo} onChange={cambiar('motivo')}
+                />
+                <FormField
+                    id="mov-observaciones" name="observaciones" label="Observaciones" tipo="textarea" placeholder="Opcional"
+                    valor={valores.observaciones} onChange={cambiar('observaciones')}
+                />
+
+                <Button type="submit" anchoCompleto disabled={enviando}>Registrar movimiento</Button>
+            </form>
+
+            {avisoToast}
+        </PanelCard>
+    )
+}
