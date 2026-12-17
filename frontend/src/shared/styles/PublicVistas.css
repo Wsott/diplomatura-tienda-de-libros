@@ -90,7 +90,10 @@
   width: auto;
 }
 
+/* Los inputs numéricos del filtro (precio mínimo/máximo) comparten el estilo de los
+   selects para que todos los campos del panel se vean iguales. */
 .pv-filter select,
+.pv-filter input[type="number"],
 .pv-sort select,
 .pv-field input,
 .pv-field select,
@@ -100,6 +103,20 @@
   border: 1px solid var(--color-light-border);
   border-radius: var(--radius-sm);
   background: var(--color-white);
+}
+
+/* Foco visible con el color de la marca (el outline por defecto se veía desentonado) */
+.pv-filter select:focus-visible,
+.pv-filter input[type="number"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* Checkbox nativo con el color primario y centrado respecto del texto de su label */
+.pv-filter input[type="checkbox"] {
+  accent-color: var(--color-primary);
+  vertical-align: middle;
+  margin: 0 var(--space-2) 0 0;
 }
 
 .pv-field textarea {
@@ -120,6 +137,31 @@
 .pv-sort select {
   display: block;
   min-width: 200px;
+}
+
+/* En el catálogo el selector de orden va alineado a la derecha, sobre la grilla */
+.pv-catalog .pv-sort {
+  justify-content: flex-end;
+}
+
+/* Filtros fijos al hacer scroll (solo escritorio; por debajo de 1024px el panel
+   se abre y cierra con un botón, y ahí sticky estorbaría).
+   - align-self: start evita que la grilla estire el panel al alto de los libros,
+     así "abraza" su contenido.
+   - sticky se mantiene dentro de .pv-catalog, por eso nunca pisa el footer; el
+     header no es fijo, así que tampoco hay navbar que pisar.
+   - max-height + overflow: si el panel es más alto que la pantalla, scrollea por
+     dentro y no se corta. */
+@media (min-width: 1024px) {
+  .pv-catalog > .pv-filter {
+    align-self: start;
+    position: sticky;
+    top: var(--space-5);
+    max-height: calc(100vh - 2 * var(--space-5));
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-light-border) transparent;
+  }
 }
 
 .pv-filter-toggle {
